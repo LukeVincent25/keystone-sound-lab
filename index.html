@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#05050a" />
+<title>Keystone Sound Lab — Complete Catalog &amp; Live Visualizer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05050a; color: #f2f2f7; }
+  body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+  button { -webkit-tap-highlight-color: transparent; }
+  * { -webkit-tap-highlight-color: transparent; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+
+/* ---- Minimal React-compatible runtime (no dependencies) ---- */
+var __hooks = [], __hi = 0, __dirty = false, __scheduled = false, __pendingEffects = [], __root = null, __App = null, __mounted = null;
+
+function __schedule() {
+  if (__scheduled) return;
+  __scheduled = true;
+  Promise.resolve().then(function () { __scheduled = false; if (__dirty) __render(); });
+}
+function useState(init) {
+  var i = __hi++;
+  if (!(i in __hooks)) __hooks[i] = { v: typeof init === "function" ? init() : init };
+  var slot = __hooks[i];
+  if (!slot.set) slot.set = function (u) {
+    var nv = typeof u === "function" ? u(slot.v) : u;
+    if (!Object.is(nv, slot.v)) { slot.v = nv; __dirty = true; __schedule(); }
+  };
+  return [slot.v, slot.set];
+}
+function useRef(init) {
+  var i = __hi++;
+  if (!(i in __hooks)) __hooks[i] = { current: init };
+  return __hooks[i];
+}
+function __depsChanged(a, b) {
+  if (!a || !b || a.length !== b.length) return true;
+  for (var k = 0; k < a.length; k++) if (!Object.is(a[k], b[k])) return true;
+  return false;
+}
+function useMemo(fn, deps) {
+  var i = __hi++;
+  var h = __hooks[i];
+  if (!h || __depsChanged(h.deps, deps)) { h = __hooks[i] = { v: fn(), deps: deps }; }
+  return h.v;
+}
+function useCallback(fn, deps) { return useMemo(function () { return fn; }, deps); }
+function useEffect(fn, deps) {
+  var i = __hi++;
+  var h = __hooks[i];
+  if (!h) { h = __hooks[i] = { deps: undefined, cleanup: null, first: true }; }
+  var changed = h.first || deps === undefined || __depsChanged(h.deps, deps);
+  h.first = false;
+  h.deps = deps;
+  if (changed) __pendingEffects.push({ h: h, fn: fn });
+}
+
+function h(type, props) {
+  props = props || {};
+  var children = [];
+  for (var i = 2; i < arguments.length; i++) __flat(arguments[i], children);
+  var key = props.key !== undefined && props.key !== null ? String(props.key) : null;
+  return { type: type, props: props, children: children, key: key };
+}
+function __flat(c, out) {
+  if (c === null || c === undefined || c === false || c === true) return;
+  if (Array.isArray(c)) { for (var i = 0; i < c.length; i++) __flat(c[i], out); return; }
+  if (typeof c === "object") { out.push(c); return; }
+  out.push({ type: "#text", text: String(c), key: null });
+}
+
+var UNITLESS = { opacity: 1, zIndex: 1, flex: 1, flexGrow: 1, flexShrink: 1, fontWeight: 1, lineHeight: 1, order: 1, zoom: 1 };
+function __kebab(s) { return s.replace(/[A-Z]/g, function (m) { return "-" + m.toLowerCase(); }); }
+function __setStyle(el, prev, next) {
+  prev = prev || {}; next = next || {};
+  for (var k in prev) if (!(k in next)) el.style[k] = "";
+  for (var k2 in next) {
+    var v = next[k2];
+    if (prev[k2] === v) continue;
+    if (v === null || v === undefined || v === false) { el.style[k2] = ""; continue; }
+    if (typeof v === "number" && !UNITLESS[k2] && k2.indexOf("--") !== 0) v = v + "px";
+    el.style[k2] = v;
+  }
+}
+var EVENT_ALIAS = { onDoubleClick: "dblclick" };
+function __eventName(p) {
+  if (EVENT_ALIAS[p]) return EVENT_ALIAS[p];
+  return p.slice(2).toLowerCase();
+}
+function __isEvent(p) { return p.length > 2 && p[0] === "o" && p[1] === "n" && p[2] === p[2].toUpperCase(); }
+
+function __setProp(el, name, prev, next) {
+  if (name === "key" || name === "children" || name === "ref") return;
+  if (name === "style") { __setStyle(el, prev, next); return; }
+  if (__isEvent(name)) {
+    var ev = __eventName(name);
+    if (!el.__listeners) el.__listeners = {};
+    if (!el.__handlers) el.__handlers = {};
+    el.__handlers[ev] = next;
+    if (!el.__listeners[ev]) {
+      el.__listeners[ev] = function (e) { var f = el.__handlers[ev]; if (f) f(e); };
+      el.addEventListener(ev, el.__listeners[ev]);
+    }
+    return;
+  }
+  if (name === "className") name = "class";
+  if (prev === next) return;
+  if (name in el && name !== "list" && name !== "form" && typeof next !== "object" && !(el instanceof SVGElement)) {
+    try { el[name] = next === null || next === undefined ? (typeof el[name] === "boolean" ? false : "") : next; return; } catch (e) {}
+  }
+  if (next === null || next === undefined || next === false) el.removeAttribute(name);
+  else el.setAttribute(name, next === true ? "" : String(next));
+}
+function __removeProp(el, name, prev) {
+  if (name === "key" || name === "children") return;
+  if (name === "ref") { __setRef(prev, null); return; }
+  if (name === "style") { __setStyle(el, prev, null); return; }
+  if (__isEvent(name)) { if (el.__handlers) el.__handlers[__eventName(name)] = null; return; }
+  if (name === "className") name = "class";
+  try { if (name in el) el[name] = typeof el[name] === "boolean" ? false : ""; } catch (e) {}
+  el.removeAttribute(name);
+}
+function __setRef(ref, val) {
+  if (!ref) return;
+  if (typeof ref === "function") ref(val);
+  else ref.current = val;
+}
+
+function __createDom(vn) {
+  if (vn.type === "#text") { var tn = document.createTextNode(vn.text); vn.dom = tn; return tn; }
+  var el = document.createElement(vn.type);
+  vn.dom = el;
+  var p = vn.props;
+  for (var k in p) __setProp(el, k, undefined, p[k]);
+  for (var i = 0; i < vn.children.length; i++) el.appendChild(__createDom(vn.children[i]));
+  if (p.ref) __setRef(p.ref, el);
+  return el;
+}
+function __same(a, b) {
+  return a.type === b.type && a.key === b.key;
+}
+function __patch(parent, dom, oldVn, newVn) {
+  if (oldVn.type === "#text") {
+    if (oldVn.text !== newVn.text) dom.nodeValue = newVn.text;
+    newVn.dom = dom;
+    return dom;
+  }
+  var op = oldVn.props, np = newVn.props;
+  for (var k in op) if (!(k in np)) __removeProp(dom, k, op[k]);
+  for (var k2 in np) {
+    if (k2 === "ref") continue;
+    if (!(k2 in op) || op[k2] !== np[k2]) __setProp(dom, k2, op[k2], np[k2]);
+  }
+  if (op.ref !== np.ref) { if (op.ref) __setRef(op.ref, null); if (np.ref) __setRef(np.ref, dom); }
+  newVn.dom = dom;
+  __patchChildren(dom, oldVn.children, newVn.children);
+  return dom;
+}
+function __patchChildren(parent, olds, news) {
+  var keyed = {};
+  for (var i = 0; i < olds.length; i++) if (olds[i].key !== null) keyed[olds[i].type + "#" + olds[i].key] = olds[i];
+  var used = [];
+  var result = [];
+  for (var j = 0; j < news.length; j++) {
+    var nv = news[j], ov = null;
+    if (nv.key !== null) {
+      var cand = keyed[nv.type + "#" + nv.key];
+      if (cand && used.indexOf(cand) < 0) ov = cand;
+    } else {
+      var o = olds[j];
+      if (o !== undefined && used.indexOf(o) < 0 && o.key === null && __same(o, nv)) ov = o;
+    }
+    if (ov) { used.push(ov); result.push(__patch(parent, ov.dom, ov, nv)); }
+    else { var d = __createDom(nv); result.push(d); }
+  }
+  for (var m = 0; m < olds.length; m++) {
+    if (used.indexOf(olds[m]) < 0 && olds[m].dom && olds[m].dom.parentNode === parent) parent.removeChild(olds[m].dom);
+  }
+  for (var n = 0; n < result.length; n++) {
+    if (parent.childNodes[n] !== result[n]) parent.insertBefore(result[n], parent.childNodes[n] || null);
+  }
+  while (parent.childNodes.length > result.length) parent.removeChild(parent.lastChild);
+}
+
+function __render() {
+  __dirty = false;
+  __hi = 0;
+  __pendingEffects = [];
+  var vn = __App();
+  if (!__mounted) { __root.appendChild(__createDom(vn)); }
+  else if (__same(__mounted, vn)) { __patch(__root, __mounted.dom, __mounted, vn); }
+  else { __root.removeChild(__mounted.dom); __root.appendChild(__createDom(vn)); }
+  __mounted = vn;
+  var effs = __pendingEffects;
+  __pendingEffects = [];
+  for (var i = 0; i < effs.length; i++) {
+    var e = effs[i];
+    if (typeof e.h.cleanup === "function") { try { e.h.cleanup(); } catch (err) { console.error(err); } }
+    var c = e.fn();
+    e.h.cleanup = typeof c === "function" ? c : null;
+  }
+}
+function mountApp(App, root) {
+  __App = App; __root = root;
+  __dirty = true;
+  __render();
+}
+
+/* ---- Keystone Sound Lab app (ported from the Canvas page) ---- */
+const TRACKS = [{ "id": "rave-1", "collection": "rave", "title": "Chrome Overdose", "subtitle": "Acid Techno \xD7 Industrial Hard-Rave", "asset": "./rave-swarm-v1/01_chrome_overdose_acid_rave.mp3", "bpm": 145, "key": "F# minor", "durationSec": 211.86, "lufs": -9, "theme": { "primary": "#ff1e56", "secondary": "#00f5d4", "bg": "#07050a" }, "defaultEngine": "tunnel", "sections": [["Cinematic Warehouse Intro", 0, 39.72], ["Buildup 1 & Fakeout Slam", 39.72, 66.21], ["Drop 1: Acid Warehouse Inferno", 66.21, 119.17], ["Hypnotic Breakdown & Buildup 2", 119.17, 152.28], ["Drop 2: Zaag x Acid-Octave Switch-Up", 152.28, 192], ["Outro: DJ Ride-Out & Decay", 192, 211.86]], "lyrics": [], "credits": [] }, { "id": "rave-2", "collection": "rave", "title": "Hyperion Fracture", "subtitle": "Neurofunk DnB \xD7 Tearout Bass", "asset": "./rave-swarm-v1/02_hyperion_fracture_neuro_dnb.mp3", "bpm": 174, "key": "E minor", "durationSec": 204.14, "lufs": -9, "theme": { "primary": "#00ff87", "secondary": "#60efff", "bg": "#040a08" }, "defaultEngine": "tunnel", "sections": [["Epic Sci-Fi Intro", 0, 38.62], ["Buildup 1 \u2014 Hyperion Charge", 38.62, 60.69], ["Drop 1A \u2014 Half-Time Tearout Fakeout", 60.69, 71.72], ["Drop 1B \u2014 174 BPM Neurofunk Explosion", 71.72, 115.86], ["Atmospheric Breakdown", 115.86, 132.41], ["Buildup 2 \u2014 Singularity Ignition", 132.41, 148.97], ["Drop 2 \u2014 Double-Time Neuro-Laser Frenzy", 148.97, 193.1], ["Outro \u2014 Shimmer Ride-Out", 193.1, 204.14]], "lyrics": [], "credits": [] }, { "id": "rave-3", "collection": "rave", "title": "Solar Euphoria", "subtitle": "Hyper-Trance \xD7 Hardstyle Festival Anthem", "asset": "./rave-swarm-v1/03_solar_euphoria_hard_trance.mp3", "bpm": 150, "key": "G minor / Bb major", "durationSec": 214.4, "lufs": -9, "theme": { "primary": "#ffb703", "secondary": "#fb5607", "bg": "#0a0704" }, "defaultEngine": "tunnel", "sections": [["Epic Festival Intro", 0, 41.6], ["Buildup 1", 41.6, 67.2], ["Drop 1: Euphoric Hardstyle", 67.2, 118.4], ["Emotional Breakdown & Buildup 2", 118.4, 156.8], ["Drop 2: Psy-Trance Triplet & Climax", 156.8, 198.4], ["Festival Outro", 198.4, 214.4]], "lyrics": [], "credits": [] }, { "id": "rave-4", "collection": "rave", "title": "Neon Leviathan", "subtitle": "Alien Dubstep \xD7 Color-Bass / Riddim", "asset": "./rave-swarm-v1/04_neon_leviathan_color_dubstep.mp3", "bpm": 150, "key": "D minor", "durationSec": 203.7, "lufs": -9.2, "theme": { "primary": "#c77dff", "secondary": "#00f5d4", "bg": "#07040e" }, "defaultEngine": "tunnel", "sections": [["Mysterious Alien Intro", 0, 38.4], ["Buildup 1 & Tape-Stop Fakeout", 38.4, 64], ["Drop 1: Headbanging Color-Bass x Riddim Groove", 64, 115.2], ["Crystalline Breakdown & Buildup 2", 115.2, 147.2], ["Drop 2: Double-Time Drumstep / Tearout Switch-Up", 147.2, 188.8], ["Outro: Crystalline Alien Chimes & Sub Decay", 188.8, 203.2]], "lyrics": [], "credits": [] }, { "id": "altar-1", "collection": "altar", "title": "Ashen Vow", "subtitle": "Ritual Ballad \u2192 Djent Collapse", "asset": "./sleep-token-v3/01_ashen_vow_ritual_djent.mp3", "bpm": 76, "key": "E minor", "durationSec": 198.95, "lufs": -11.2, "theme": { "primary": "#d4a259", "secondary": "#e85d3f", "bg": "#0b0a0e" }, "defaultEngine": "eclipse", "sections": [["Felt Ritual", 0, 18.95], ["Fragile Vow", 18.95, 56.84], ["Vacuum Drop", 56.84, 66.32], ["Djent Collapse", 66.32, 104.21], ["Ash & Cello", 104.21, 132.63], ["Cathedral Wall", 132.63, 176.84], ["Dying Embers", 176.84, 198.95]], "lyrics": [[19.58, 25.44, "I'm wistfully dreaming of a blue sky and peace"], [32.21, 37.97, "My heart is with the people who rise innocently"], [45.79, 49.01, "To stand against the tyrant"], [50.53, 54.01, "And with those who've been forced to flee"], [60, 63.1, "Say something, my love"], [69.47, 73.51, "History's repeating, feels like"], [75.79, 78.65, "I can't do nothing to stop"], [82.11, 86.15, "History's repeating, gotta speak up"], [90, 93.1, "Say something, my love"], [108.95, 112.95, "With a different face and a different name"], [118.42, 122.68, "We're an endless field of flowers rising"], [135.79, 140.49, "History's repeating, can't sit here"], [143.68, 146.28, "Do nothing to stop"], [150, 154.34, "History's repeating, gotta speak up"], [159.47, 162.47, "Say something, my love"], [181.58, 184.76, "My love"]], "credits": ['Madam Snowflake \u2014 "Never Again (pell)" (CC BY 3.0, ccMixter #64819)'] }, { "id": "altar-2", "collection": "altar", "title": "Velvet Offering", "subtitle": "Neo-Soul R&B \u2192 Post-Metal Wall", "asset": "./sleep-token-v3/02_velvet_offering_neosoul_metal.mp3", "bpm": 96, "key": "A minor", "durationSec": 200, "lufs": -11.2, "theme": { "primary": "#e04f6d", "secondary": "#9b2c5c", "bg": "#0c090d" }, "defaultEngine": "eclipse", "sections": [["Velvet Smoke", 0, 15], ["Obsidian Soul", 15, 55], ["Choir & Cello Swell", 55, 65], ["Post-Metal Wall", 65, 105], ["Quiet Confession", 105, 135], ["Second Choir Swell", 135, 145], ["Crimson Catharsis", 145, 185], ["Vinyl Fade", 185, 200]], "lyrics": [[17.5, 19.88, "Cause what's the alternative?"], [23.75, 26.59, "To watch your heart grow black"], [30.5, 34.7, "Like you're dripping in obsidian"], [38.75, 46.07, "And displacing all the crimson"], [66.25, 77.3, "Cause I believe in the good that's inside your heart"], [83.75, 90.45, "And I believe nothing can dull that bright spark"], [108.75, 112.3, "There's so much inside ourselves"], [115.5, 118.36, "That we can heal within"], [122, 126.75, "Don't watch your heart go black"], [146.25, 155.95, "I believe in the love that's inside your heart"], [162.5, 169.25, "I believe nothing can dull that bright spark"], [187.5, 190.36, "That we can heal within"]], "credits": ['DustyZonda feat. Ashes and Dreams \u2014 "I Believe (main vocal)" (CC BY 3.0, ccMixter #64438)'] }, { "id": "altar-3", "collection": "altar", "title": "Obsidian Hymn", "subtitle": "Dark-Wave Goth \u2192 Poly-Metric Crush", "asset": "./sleep-token-v3/03_obsidian_hymn_darkwave_polymetric.mp3", "bpm": 132, "key": "G Phrygian / G minor", "durationSec": 196.36, "lufs": -11.3, "theme": { "primary": "#8b5cf6", "secondary": "#c4b5fd", "bg": "#080810" }, "defaultEngine": "eclipse", "sections": [["Pale Moonlight", 0, 14.55], ["Feral Attraction", 14.55, 50.91], ["Taiko Impact", 50.91, 58.18], ["5+5+6 Poly-Metric Crush", 58.18, 94.55], ["Goth Cathedral", 94.55, 123.64], ["Second Taiko Boom", 123.64, 130.91], ["Into the Night", 130.91, 174.55], ["Thunder & Bells", 174.55, 196.36]], "lyrics": [[16.36, 18.1, "And it begins again"], [20.91, 22.17, "Feral attraction"], [25.45, 27.61, "It's just a matter of when"], [30.91, 32.36, "A chain reaction"], [36.36, 39.45, "A silver bullet can't stop me now"], [43.64, 46.47, "It's getting late and the sun's gone down"], [60, 61.25, "Into the night"], [65.45, 70.37, "A cold chill runs down your spine"], [75.45, 76.82, "Into the night"], [80.91, 83.55, "Dance with the devil in pale moonlight"], [87.27, 91.84, "Into the night"], [100, 102.16, "And I can't keep it in"], [107.27, 109.43, "It's breaking through my skin"], [114.55, 118.47, "I'll run as fast as I can"], [132.73, 134.45, "Into the night"], [139.09, 144.11, "A cold chill runs down your spine"], [150, 152.64, "Dance with the devil in pale moonlight"], [158.18, 159.52, "Into the night"], [179.09, 180.34, "Into the night"]], "credits": ['Thespinwires \u2014 "Into the Night" (CC BY 3.0, ccMixter #65589)'] }, { "id": "altar-4", "collection": "altar", "title": "Gilded Fracture", "subtitle": "Intimate Ambient \u2192 Gospel-Rock Catharsis", "asset": "./sleep-token-v3/04_gilded_fracture_ambient_gospel_rock.mp3", "bpm": 108, "key": "A minor \u2192 A Dorian (D major IV lift)", "durationSec": 204.44, "lufs": -11.2, "theme": { "primary": "#2dd4bf", "secondary": "#f59e0b", "bg": "#070c0f" }, "defaultEngine": "eclipse", "sections": [["Night Rain", 0, 17.78], ["Fortress of Air", 17.78, 62.22], ["Tribal Tom Swell", 62.22, 71.11], ["Dorian Lift", 71.11, 106.67], ["Sold My Soul", 106.67, 142.22], ["Second Tom Swell", 142.22, 151.11], ["Gospel-Rock Catharsis", 151.11, 191.11], ["Rain & Harp", 191.11, 204.44]], "lyrics": [[20, 25.28, "I was a solemn hero of fault"], [28.89, 34.18, "In my own private atmosphere"], [38.89, 44.33, "I was a young thing caught in a deep rain"], [48.89, 53.77, "I was a fortress made out of air"], [73.33, 78.75, "I was a Sunday, a bleak afternoon"], [84.44, 89.62, "Oh, lost, lost, lost"], [94.44, 99.56, "Oh, lost, lost, lost"], [110, 114.64, "I wanted so bad to stand for something"], [120, 125.8, "I would've sold my soul just to be held"], [131.11, 135.67, "I called the spirit and it gave me nothing"], [154.44, 160.24, "I would've sold my soul just to be held"], [165.56, 170.74, "Oh, lost, lost, lost"], [176.67, 181.79, "Oh, lost, lost, lost"], [193.33, 198.21, "I was a fortress made out of air"]], "credits": ['queeniemusic \u2014 "Lost (Pella)" (CC BY 3.0, ccMixter #65508)'] }, { "id": "vocal-1", "collection": "vocal", "title": "Velvet Static", "subtitle": "Liquid Jungle / DnB", "asset": "./vocal-batch-v2/01_velvet_static_v2_liquid_dnb.mp3", "bpm": 172, "key": "F minor", "durationSec": 178.6, "lufs": -11, "theme": { "primary": "#38e8ff", "secondary": "#7c5cff", "bg": "#04070f" }, "defaultEngine": "nebula", "sections": [["Intro", 0, 22.33], ["Verse", 22.33, 44.65], ["Build", 44.65, 55.81], ["Drop 1", 55.81, 100.47], ["Breakdown", 100.47, 128.37], ["Build 2", 128.37, 133.95], ["Drop 2", 133.95, 167.44], ["Outro", 167.44, 178.6]], "lyrics": [], "credits": ["queeniemusic \u2013 \u201CLost (Pella)\u201D (CC BY 3.0)", "SackJo22 \u2013 \u201CLamadio Tiado Vocals\u201D (CC BY 3.0)"] }, { "id": "vocal-2", "collection": "vocal", "title": "Night Current", "subtitle": "Atmospheric Jungle / Rollers", "asset": "./vocal-batch-v2/02_night_current_v2_jungle_rollers.mp3", "bpm": 170, "key": "D minor", "durationSec": 175.06, "lufs": -11.2, "theme": { "primary": "#ffb347", "secondary": "#ff4d6d", "bg": "#0a0606" }, "defaultEngine": "nebula", "sections": [["Intro", 0, 22.59], ["Half-Time", 22.59, 45.18], ["Build", 45.18, 56.47], ["Rollers Drop 1", 56.47, 101.65], ["Breakdown", 101.65, 124.24], ["Build 2", 124.24, 129.88], ["Drop 2", 129.88, 163.76], ["Outro", 163.76, 175.06]], "lyrics": [], "credits": ["Ascension feat. Rhiannon \u2013 \u201COnce Upon A Time (Acapella)\u201D (CC BY 3.0)", "queeniemusic \u2013 \u201CLost (Pella)\u201D (CC BY 3.0)"] }, { "id": "vocal-3", "collection": "vocal", "title": "Afterglow", "subtitle": "Melodic House (Fred again.. / Bicep vibe)", "asset": "./vocal-batch-v2/03_afterglow_v2_melodic_house.mp3", "bpm": 126, "key": "A minor", "durationSec": 194.29, "lufs": -11.5, "theme": { "primary": "#ff9ecf", "secondary": "#ffd166", "bg": "#0b060a" }, "defaultEngine": "nebula", "sections": [["Intro", 0, 30.48], ["Groove", 30.48, 53.33], ["Build", 53.33, 68.57], ["Drop 1", 68.57, 118.1], ["Breakdown", 118.1, 148.57], ["Drop 2", 148.57, 182.86], ["Outro", 182.86, 194.29]], "lyrics": [], "credits": ["Ascension feat. Rhiannon \u2013 \u201CHolding Tighter (Acapella)\u201D (CC BY 3.0)", "queeniemusic \u2013 \u201CLost (Pella)\u201D (CC BY 3.0)"] }, { "id": "vocal-4", "collection": "vocal", "title": "Hollow Altar", "subtitle": "Dark Atmospheric Electronic Rock (Sleep Token vibe)", "asset": "./vocal-batch-v2/04_hollow_altar_v2_dark_rock.mp3", "bpm": 120, "key": "C# minor", "durationSec": 200, "lufs": -11.4, "theme": { "primary": "#b08cff", "secondary": "#ff5c8a", "bg": "#07050c" }, "defaultEngine": "nebula", "sections": [["Cathedral Intro", 0, 32], ["Verse", 32, 60], ["Build", 60, 72], ["Chorus Wall", 72, 124], ["Breakdown", 124, 152], ["Final Chorus", 152, 188], ["Outro", 188, 200]], "lyrics": [], "credits": ["Ascension feat. Rhiannon \u2013 \u201COnce Upon A Time (Acapella)\u201D (CC BY 3.0)", "SackJo22 \u2013 \u201CLamadio Tiado Vocals\u201D (CC BY 3.0)"] }, { "id": "vocal-5", "collection": "vocal", "title": "Chrome Horizon", "subtitle": "Midnight Synthwave / Dreamwave", "asset": "./vocal-batch-v2/05_chrome_horizon_v2_synthwave.mp3", "bpm": 112, "key": "E minor", "durationSec": 184.29, "lufs": -11.7, "theme": { "primary": "#ff4fd8", "secondary": "#3fd8ff", "bg": "#080414" }, "defaultEngine": "nebula", "sections": [["Intro", 0, 25.71], ["Verse", 25.71, 47.14], ["Build", 47.14, 55.71], ["Chorus", 55.71, 92.14], ["Lead Section", 92.14, 111.43], ["Verse 2", 111.43, 126.43], ["Breakdown", 126.43, 141.43], ["Final Chorus", 141.43, 171.43], ["Outro", 171.43, 184.29]], "lyrics": [], "credits": ["SackJo22 feat. Anchor, Mejan & Snowflake \u2013 \u201CCome Up for Air (Vox)\u201D (CC BY 3.0)", "queeniemusic \u2013 \u201CLost (Pella)\u201D (CC BY 3.0)"] }, { "id": "vocal-6", "collection": "vocal", "title": "Ghost Signal", "subtitle": "Dark Future Garage / Wave (Burial vibe)", "asset": "./vocal-batch-v2/06_ghost_signal_v2_future_garage.mp3", "bpm": 138, "key": "G minor", "durationSec": 177.39, "lufs": -11.5, "theme": { "primary": "#7fe3c4", "secondary": "#5b7cfa", "bg": "#04080a" }, "defaultEngine": "nebula", "sections": [["Vinyl Intro", 0, 20.87], ["Hook", 20.87, 48.7], ["Verse", 48.7, 76.52], ["Hook 2", 76.52, 104.35], ["Breakdown", 104.35, 132.17], ["Final Hook", 132.17, 163.48], ["Outro", 163.48, 177.39]], "lyrics": [], "credits": ["queeniemusic \u2013 \u201CLost (Pella)\u201D (CC BY 3.0)", "SackJo22 \u2013 \u201CLamadio Tiado Vocals\u201D (CC BY 3.0)"] }, { "id": "alv4-01", "collection": "alv4c1", "title": "Rain On The Felt", "subtitle": "UKG & 2-Step Euphoria \xB7 Felt Upright Piano, Voice-Memo Rain & Room Air, Swung 2-Step UKG Drums", "asset": "./actual-life-v4/ch01_ukg_euphoria/01_rain_on_the_felt.mp3", "bpm": 130, "key": "D minor", "durationSec": 192, "lufs": -9.7, "theme": { "primary": "#E8C59E", "secondary": "#4A6FA5", "bg": "#18202C" }, "defaultEngine": "matrix", "sections": [["Piano & Rain Cold Open", 0, 29.5], ["2-Step Groove Entry", 29.5, 73.8], ["Stripped Vocal Breath", 73.8, 103.4], ["Euphoric Chop Bloom", 103.4, 162.5], ["Warm Felt Fade", 162.5, 192]], "lyrics": [], "credits": ["CiggiBurns"] }, { "id": "alv4-02", "collection": "alv4c1", "title": "Neon Shuffle (134)", "subtitle": "UKG & 2-Step Euphoria \xB7 Juno-60 BBD Chorus Stabs, Gliding 808 Sine Sub, Crisp 909 Garage Shuffle", "asset": "./actual-life-v4/ch01_ukg_euphoria/02_neon_shuffle_134.mp3", "bpm": 134, "key": "E minor", "durationSec": 168.358, "lufs": -10.1, "theme": { "primary": "#FF6B9D", "secondary": "#5CE1E6", "bg": "#161329" }, "defaultEngine": "matrix", "sections": [["Immediate Percussive Hook", 0, 28.7], ["Garage Shuffle Verse", 28.7, 71.6], ["Filter-Sweep Tension Bridge", 71.6, 100.3], ["Double-Time Hat Lift Drop", 100.3, 157.6], ["Abrupt Clean Outro", 157.6, 168.358]], "lyrics": [], "credits": ["SmoJos"] }, { "id": "alv4-03", "collection": "alv4c1", "title": "Dusk Line (Subway)", "subtitle": "UKG & 2-Step Euphoria \xB7 Rhodes Electric Piano, Plucked Acoustic Guitar Harmonics, Late-Night Subway Dusk Bed", "asset": "./actual-life-v4/ch01_ukg_euphoria/03_dusk_line_subway.mp3", "bpm": 128, "key": "G minor", "durationSec": 202.5, "lufs": -9.7, "theme": { "primary": "#F4A261", "secondary": "#2A9D8F", "bg": "#121820" }, "defaultEngine": "matrix", "sections": [["Subway Dusk & Rhodes Intro", 0, 30], ["Guitar Harmonics & Build", 30, 60], ["Sub & Breakbeat Swell", 60, 90], ["Massive Emotional Payoff", 90, 150], ["Hypnotic Groove Outro", 150, 202.5]], "lyrics": [], "credits": ["ScOmBer"] }, { "id": "alv4-04", "collection": "alv4c1", "title": "All The Time (Organ Dub)", "subtitle": "UKG & 2-Step Euphoria \xB7 Percussive FM Organ Chords, Skippy UKG Warp Bass, Crisp Claps & Finger Snaps", "asset": "./actual-life-v4/ch01_ukg_euphoria/04_all_the_time_organ_dub.mp3", "bpm": 132, "key": "A minor", "durationSec": 183.636, "lufs": -10.1, "theme": { "primary": "#FFD166", "secondary": "#EF476F", "bg": "#1B1B2F" }, "defaultEngine": "matrix", "sections": [["Acapella & Snap Hook", 0, 18.2], ["Bouncy Organ Dub Verse", 18.2, 76.4], ["Organ & Voice Breakdown", 76.4, 112.7], ["Ecstatic String Chorus", 112.7, 170.9], ["Clean Resolve", 170.9, 183.636]], "lyrics": [], "credits": ["SackJo22"] }, { "id": "alv4-05", "collection": "alv4c1", "title": "Velvet Glass", "subtitle": "UKG & 2-Step Euphoria \xB7 Bowed Cello & Strings, Detuned Analog Synth Bells, Halftime-to-2-Step Drum Switch", "asset": "./actual-life-v4/ch01_ukg_euphoria/05_velvet_glass.mp3", "bpm": 136, "key": "Eb minor", "durationSec": 197.647, "lufs": -10.1, "theme": { "primary": "#A78BFA", "secondary": "#F472B6", "bg": "#0F1020" }, "defaultEngine": "matrix", "sections": [["Ambient Orchestral Prelude", 0, 35.3], ["Halftime Emotional Verse", 35.3, 91.8], ["Sudden 2-Step Euphoric Release", 91.8, 162.4], ["Quiet Piano Coda", 162.4, 197.647]], "lyrics": [], "credits": ["i_rebel"] }, { "id": "alv4-06", "collection": "alv4c2", "title": "Sand on the Keys", "subtitle": "Melodic & Piano House \xB7 warm upright house piano, congas, shakers", "asset": "./actual-life-v4/ch02_melodic_house/06_sand_on_the_keys_piano_house.mp3", "bpm": 122, "key": "F minor", "durationSec": 185.984, "lufs": -10.77, "theme": { "primary": "#F4A259", "secondary": "#F7D9A0", "bg": "#5B3A8E" }, "defaultEngine": "nebula", "sections": [["Solo piano + vocal verse", 0, 31.48], ["Percussion bloom", 31.48, 62.95], ["Sunset chorus", 62.95, 110.16], ["Piano & claps bridge", 110.16, 133.77], ["Radiant finale", 133.77, 173.11], ["Outro", 173.11, 185.984]], "lyrics": [], "credits": ["Modra (Lax-o-mat feat. Modra)"] }, { "id": "alv4-07", "collection": "alv4c2", "title": "Dusk Tide", "subtitle": "Melodic & Piano House \xB7 lush Rhodes Mk1, muted trumpet/brass swell, brushed house groove", "asset": "./actual-life-v4/ch02_melodic_house/07_dusk_tide_rhodes_house.mp3", "bpm": 120, "key": "A minor", "durationSec": 190, "lufs": -10.05, "theme": { "primary": "#2E5984", "secondary": "#F2A65A", "bg": "#E8D5B7" }, "defaultEngine": "nebula", "sections": [["Beach dusk intro", 0, 16], ["Laid Rhodes & vocal", 16, 48], ["Hypnotic rolling groove", 48, 112], ["Breakdown: vocal harmony stack", 112, 144], ["Warm rolling outro", 144, 176], ["Dusk fade", 176, 190]], "lyrics": [], "credits": ["Kara Square (mindmapthat)"] }, { "id": "alv4-08", "collection": "alv4c2", "title": "Stille Nacht, Warm Sand", "subtitle": "Melodic & Piano House \xB7 plucked nylon acoustic guitar, marimba counter-melody, deep warm sub-house kick", "asset": "./actual-life-v4/ch02_melodic_house/08_stille_nacht_warm_sand_nylon_house.mp3", "bpm": 118, "key": "B-flat major", "durationSec": 193.119, "lufs": -10.87, "theme": { "primary": "#E9C46A", "secondary": "#2A9D8F", "bg": "#264653" }, "defaultEngine": "nebula", "sections": [["Guitar & voice intro", 0, 32.54], ["Subtle four-on-the-floor pulse", 32.54, 48.81], ["Groove builds", 48.81, 65.08], ["Vocal hook", 65.08, 85.42], ["Rhythmic vocal-chop climax", 85.42, 97.63], ["Hook reprise", 97.63, 130.17], ["Gentle acoustic reprise", 130.17, 170.85], ["Outro", 170.85, 193.119]], "lyrics": [], "credits": ["cuajitoben"] }, { "id": "alv4-09", "collection": "alv4c2", "title": "Spiral Into Light", "subtitle": "Melodic & Piano House \xB7 brassy Prophet-5 analog chords, arpeggiated warm bell synth, crisp organic house hats", "asset": "./actual-life-v4/ch02_melodic_house/09_spiral_into_light_progressive.mp3", "bpm": 124, "key": "C major", "durationSec": 191.806, "lufs": -10.55, "theme": { "primary": "#FF6B6B", "secondary": "#FFD166", "bg": "#1B1F3B" }, "defaultEngine": "nebula", "sections": [["Progressive ascent", 0, 30.97], ["Tension builds", 30.97, 46.45], ["Driving build", 46.45, 77.42], ["Silent bar", 77.42, 79.35], ["Euphoric chord bloom", 79.35, 108.39], ["Stripped percussive jam", 108.39, 139.35], ["Final vocal lift", 139.35, 174.19], ["Outro", 174.19, 191.806]], "lyrics": [], "credits": ["Kara Square (mindmapthat)"] }, { "id": "alv4-10", "collection": "alv4c2", "title": "Holy Night House Party", "subtitle": "Melodic & Piano House \xB7 warm Hammond drawbar organ with Leslie, Wurlitzer electric piano, fingered & slap electric bass", "asset": "./actual-life-v4/ch02_melodic_house/10_holy_night_house_party_organ.mp3", "bpm": 126, "key": "C major", "durationSec": 188.857, "lufs": -11.36, "theme": { "primary": "#D4A017", "secondary": "#7B2D26", "bg": "#F3E9D2" }, "defaultEngine": "nebula", "sections": [["Acapella cold open", 0, 11.43], ["Organ enters", 11.43, 30.48], ["Chunky house groove", 30.48, 76.19], ["Gospel lift", 76.19, 106.67], ["Organ solo & modulating bridge", 106.67, 137.14], ["Joyous layered finale", 137.14, 175.24], ["Outro", 175.24, 188.857]], "lyrics": [], "credits": ["Admiral Bob (admiralbob77)"] }, { "id": "alv4-11", "collection": "alv4c3", "title": "Stay for This Moment", "subtitle": "Liquid DnB & Breakbeat \xB7 Felt piano arpeggios, Warm pad, Rolling brushed breakbeat (brushed snare, ghost notes, shaker, hats, brush swirl)", "asset": "./actual-life-v4/ch03_liquid_breaks/11_stay_for_this_moment_liquid_dnb.mp3", "bpm": 172, "key": "E minor", "durationSec": 194.768, "lufs": -9.7, "theme": { "primary": "#1f3b57", "secondary": "#d9a066", "bg": "#f2e8d5" }, "defaultEngine": "scope", "sections": [["Dreamy Piano & Vocal Intro", 0, 22.33], ["Crisp Drum-Roll Entry", 22.33, 33.49], ["Rolling Liquid Main", 33.49, 78.14], ["Half-Time Emotional Bridge", 78.14, 100.47], ["Rolling Liquid Return", 100.47, 122.79], ["Soaring Final Roll", 122.79, 167.44], ["Outro", 167.44, 194.768]], "lyrics": [], "credits": ["snowflake (Madam Snowflake) (CC BY 3.0)"] }, { "id": "alv4-12", "collection": "alv4c3", "title": "Hot Core", "subtitle": "Liquid DnB & Breakbeat \xB7 Chopped syncopated Amen-style break, Chorused clean electric guitar & flageolet harmonics, Warm dub chord skanks with dub delay", "asset": "./actual-life-v4/ch03_liquid_breaks/12_hot_core_atmospheric_jungle.mp3", "bpm": 164, "key": "E minor", "durationSec": 192.317, "lufs": -9.6, "theme": { "primary": "#0f2a2e", "secondary": "#3f8f7a", "bg": "#e8c872" }, "defaultEngine": "scope", "sections": [["Guitar & Rain Ambience", 0, 23.41], ["Chopped Break Drop", 23.41, 70.24], ["Deep Sub-Only Hypnotic Pocket", 70.24, 93.66], ["Lush Chord Bloom", 93.66, 140.49], ["Fading Breakbeat", 140.49, 175.61], ["Outro", 175.61, 192.317]], "lyrics": [], "credits": ["snowflake (Madam Snowflake) (CC BY 3.0)"] }, { "id": "alv4-13", "collection": "alv4c3", "title": "Growth Comes", "subtitle": "Liquid DnB & Breakbeat \xB7 Rhodes electric piano with tremolo, Upright-style warm acoustic bass (walking), Crisp ghost-note snare breaks, ride, hats, rim clicks", "asset": "./actual-life-v4/ch03_liquid_breaks/13_growth_comes_jazz_liquid.mp3", "bpm": 168, "key": "A minor", "durationSec": 193.571, "lufs": -9.6, "theme": { "primary": "#3b2a4a", "secondary": "#b5654a", "bg": "#e9d8a6" }, "defaultEngine": "scope", "sections": [["Jazzy Chord Intro", 0, 22.86], ["Smooth Rolling Verse", 22.86, 85.71], ["Stripped Rhodes & Voice Interlude", 85.71, 108.57], ["Double-Tracked Vocal Finale", 108.57, 177.14], ["Outro", 177.14, 193.571]], "lyrics": [], "credits": ["mykleanthony (CC BY 3.0)"] }, { "id": "alv4-14", "collection": "alv4c3", "title": "Baptism", "subtitle": "Liquid DnB & Breakbeat \xB7 Warm string ensemble swells (cello, violins), Crisp organic breakbeat (snare, shaker, hats, tambourine, fills), Heartbeat kick intro", "asset": "./actual-life-v4/ch03_liquid_breaks/14_baptism_emotional_breakbeat.mp3", "bpm": 160, "key": "G minor", "durationSec": 192, "lufs": -9.7, "theme": { "primary": "#1c1f33", "secondary": "#6d5a8c", "bg": "#f1c27d" }, "defaultEngine": "scope", "sections": [["Intimate Vocal Monologue & Strings", 0, 30], ["Gradual Breakbeat Swell", 30, 84], ["Cathartic Full-Band Peak", 84, 150], ["Serene String Coda", 150, 192]], "lyrics": [], "credits": ["debbizo (CC BY 3.0)"] }, { "id": "alv4-15", "collection": "alv4c3", "title": "Cup of Kindness", "subtitle": "Liquid DnB & Breakbeat \xB7 Warm woody marimba plucks, Harp plucks, Soft warm pad", "asset": "./actual-life-v4/ch03_liquid_breaks/15_cup_of_kindness_minimal_roller.mp3", "bpm": 174, "key": "F major", "durationSec": 198.103, "lufs": -9.5, "theme": { "primary": "#f4efe6", "secondary": "#c98b5a", "bg": "#2f4858" }, "defaultEngine": "scope", "sections": [["Hypnotic Minimal Groove", 0, 22.07], ["Evolving Layers", 22.07, 110.34], ["Atmospheric Breakdown", 110.34, 132.41], ["Tight Rolling Climax", 132.41, 176.55], ["Outro", 176.55, 198.103]], "lyrics": [], "credits": ["SackJo22 (CC BY 3.0)"] }, { "id": "alv4-16", "collection": "alv4c4", "title": "Rain On Glass", "subtitle": "Dark UK Bass & Future Garage \xB7 Rain-on-glass & distant street foley, Vinyl crackle, Swung off-grid rimshot/foley 2-step kit", "asset": "./actual-life-v4/ch04_future_garage/16_rain_on_glass_future_garage.mp3", "bpm": 134, "key": "A minor", "durationSec": 184.105, "lufs": -10.3, "theme": { "primary": "#1b2a41", "secondary": "#4f7cac", "bg": "#c9d6df" }, "defaultEngine": "eclipse", "sections": [["Rain + Vocal Cold Open", 0, 14.33], ["Sparse Sub-and-Rim Groove", 14.33, 57.31], ["Lush Emotional Swell", 57.31, 128.96], ["Hushed Nocturnal Fade", 128.96, 184.105]], "lyrics": [], "credits": ['spinningmerkaba (jlbrock44) - "Hope Is (Like A River)" (CC BY 3.0 (ccMixter))'] }, { "id": "alv4-17", "collection": "alv4c4", "title": "Kalimba River", "subtitle": "Dark UK Bass & Future Garage \xB7 Plucked kalimba / thumb piano (layered octaves), Deep meditative mono sub, Crisp half-time snare", "asset": "./actual-life-v4/ch04_future_garage/17_kalimba_river_post_dubstep.mp3", "bpm": 138, "key": "D minor", "durationSec": 192.826, "lufs": -9.8, "theme": { "primary": "#2b1d3a", "secondary": "#7b4b94", "bg": "#e0b15a" }, "defaultEngine": "eclipse", "sections": [["Solo Kalimba + Voice", 0, 27.83], ["Deep Half-Time Drop", 27.83, 83.48], ["Stripped Dub-Echo Bridge", 83.48, 111.3], ["Hypnotic Layered Finale", 111.3, 192.826]], "lyrics": [], "credits": ['gurdonark - "Freedom to Share" (CC BY 3.0 (ccMixter))'] }, { "id": "alv4-18", "collection": "alv4c4", "title": "Harp Lights", "subtitle": "Dark UK Bass & Future Garage \xB7 Warm concert harp arpeggios, Acoustic guitar harmonics, Nylon guitar plucks", "asset": "./actual-life-v4/ch04_future_garage/18_harp_lights_folktronica.mp3", "bpm": 132, "key": "B minor", "durationSec": 186.818, "lufs": -9.9, "theme": { "primary": "#f2c57c", "secondary": "#d9824b", "bg": "#3b5249" }, "defaultEngine": "eclipse", "sections": [["Acoustic Loop Build", 0, 29.09], ["Crisp Groove Lock", 29.09, 80], ["Polyrhythmic Middle", 80, 130.91], ["Warm Glowing Resolution", 130.91, 186.818]], "lyrics": [], "credits": ['Admiral Bob (admiralbob77) - "Put the Needle Down" (CC BY 3.0 (ccMixter))'] }, { "id": "alv4-19", "collection": "alv4c4", "title": "Brass Shadows", "subtitle": "Dark UK Bass & Future Garage \xB7 Resonant filtered analog brass/bass stabs, Tight crisp UK percussion (kick, snare, rim, hats), Dark atmospheric choir pad (oo/oh vowels)", "asset": "./actual-life-v4/ch04_future_garage/19_brass_shadows_dark_uk_bass.mp3", "bpm": 140, "key": "A minor", "durationSec": 189.143, "lufs": -9.8, "theme": { "primary": "#0d0d12", "secondary": "#5a1f2b", "bg": "#b87333" }, "defaultEngine": "eclipse", "sections": [["Brooding Tension Intro", 0, 27.43], ["Surgical Minimal Bass Drop", 27.43, 75.43], ["Vocal Breakdown + Sub Rumble", 75.43, 102.86], ["Heavy Second Groove", 102.86, 189.143]], "lyrics": [], "credits": [`Admiral Bob (admiralbob77) - "The Remixin' Blues" (CC BY 3.0 (ccMixter))`] }, { "id": "alv4-20", "collection": "alv4c4", "title": "Midnight Tape Piano", "subtitle": "Dark UK Bass & Future Garage \xB7 Soft detuned tape piano (wow/flutter), Subtle mono sub-bass pulse, Soft kick", "asset": "./actual-life-v4/ch04_future_garage/20_midnight_tape_piano_garage.mp3", "bpm": 136, "key": "A minor", "durationSec": 189.529, "lufs": -10, "theme": { "primary": "#101a2b", "secondary": "#3d5a80", "bg": "#e6d3a3" }, "defaultEngine": "eclipse", "sections": [["Gentle Rise", 0, 28.24], ["Groove Unfolds", 28.24, 98.82], ["Luminous Peak", 98.82, 162.35], ["Quiet Rain Outro", 162.35, 189.529]], "lyrics": [], "credits": ['spinningmerkaba (jlbrock44) - "We Three Kings" (lead vocal) (CC BY 3.0 (ccMixter))'] }, { "id": "alv4-21", "collection": "alv4c5", "title": "Embers on the Hillside", "subtitle": "Indie Electronic & Downtempo \xB7 fingerpicked steel-string acoustic guitar (Karplus-Strong), warm cello drone, bowed string ensemble", "asset": "./actual-life-v4/ch05_indie_downtempo/21_embers_on_the_hillside_indie_folk.mp3", "bpm": 94, "key": "B minor", "durationSec": 195.547, "lufs": -10.5, "theme": { "primary": "#C8843C", "secondary": "#5E3A24", "bg": "#E9D8A6" }, "defaultEngine": "nebula", "sections": [["Intro \u2014 Fingerpicked Guitar", 0, 10.21], ["Verse 1 \u2014 Acoustic", 10.21, 51.06], ["Chorus \u2014 Warm Sub & Glitch Percussion", 51.06, 91.91], ["Verse 2", 91.91, 132.77], ["Bridge \u2014 Soaring Strings", 132.77, 163.4], ["Outro \u2014 Stripped Guitar", 163.4, 195.547]], "lyrics": [], "credits": ["Madam Snowflake (CC BY)"] }, { "id": "alv4-22", "collection": "alv4c5", "title": "Multiplying Light", "subtitle": "Indie Electronic & Downtempo \xB7 warm fingerstyle electric bass guitar, muted electric guitar chords & strums, crisp indie drum kit", "asset": "./actual-life-v4/ch05_indie_downtempo/22_multiplying_light_alt_pop.mp3", "bpm": 106, "key": "E major", "durationSec": 165.723, "lufs": -10.3, "theme": { "primary": "#F2B134", "secondary": "#E4572E", "bg": "#2E4057" }, "defaultEngine": "nebula", "sections": [["Cold Open \u2014 Hook", 0, 9.06], ["Verse 1", 9.06, 27.17], ["Pre-Chorus 1", 27.17, 36.23], ["Chorus 1", 36.23, 54.34], ["Verse 2", 54.34, 72.45], ["Pre-Chorus 2", 72.45, 81.51], ["Chorus 2", 81.51, 99.62], ["Bridge \u2014 Halftime Synth-Brass", 99.62, 117.74], ["Final Chorus", 117.74, 153.96], ["Outro", 153.96, 165.723]], "lyrics": [], "credits": ["copperhead (CC BY)"] }, { "id": "alv4-23", "collection": "alv4c5", "title": "Just Fine (Felt Piano)", "subtitle": "Indie Electronic & Downtempo \xB7 felt piano, grand piano, sub-bass swells", "asset": "./actual-life-v4/ch05_indie_downtempo/23_just_fine_felt_piano_ballad.mp3", "bpm": 88, "key": "C minor", "durationSec": 169.636, "lufs": -10.2, "theme": { "primary": "#3D405B", "secondary": "#81B29A", "bg": "#F4F1DE" }, "defaultEngine": "nebula", "sections": [["Intimate Piano Ballad", 0, 10.91], ["Verse \u2014 Piano & Voice", 10.91, 43.64], ["Slow Sub & Ambient Bloom", 43.64, 76.36], ["Cathartic Emotional Peak", 76.36, 125.45], ["Whisper-Quiet Piano Ending", 125.45, 169.636]], "lyrics": [], "credits": ["Mr_Yesterday (CC BY)"] }, { "id": "alv4-24", "collection": "alv4c5", "title": "Lucky Guess", "subtitle": "Indie Electronic & Downtempo \xB7 octave disco electric bass guitar, funky muted Rhodes, analog clav/pluck", "asset": "./actual-life-v4/ch05_indie_downtempo/24_lucky_guess_indie_disco.mp3", "bpm": 112, "key": "A minor", "durationSec": 179.288, "lufs": -10.8, "theme": { "primary": "#F6AE2D", "secondary": "#F26419", "bg": "#33658A" }, "defaultEngine": "nebula", "sections": [["Cold Open \u2014 Bass & Drums", 0, 17.14], ["Verse", 17.14, 51.43], ["Breakdown \u2014 Handclaps & Voice", 51.43, 68.57], ["Sunny Layered Chorus", 68.57, 111.43], ["Verse Reprise", 111.43, 128.57], ["Final Chorus", 128.57, 162.86], ["Outro Groove", 162.86, 179.288]], "lyrics": [], "credits": ["Mr_Yesterday (CC BY)"] }, { "id": "alv4-25", "collection": "alv4c5", "title": "Sixty Years", "subtitle": "Indie Electronic & Downtempo \xB7 warm wooden vibraphone (motor tremolo), celesta, deep rounded 808 pulse", "asset": "./actual-life-v4/ch05_indie_downtempo/25_sixty_years_glitch_soul.mp3", "bpm": 98, "key": "A minor", "durationSec": 167.633, "lufs": -10.2, "theme": { "primary": "#264653", "secondary": "#2A9D8F", "bg": "#E9C46A" }, "defaultEngine": "nebula", "sections": [["Hypnotic Floating Loop", 0, 19.59], ["Intimate Verse", 19.59, 68.57], ["Lush Swelling Chorus", 68.57, 117.55], ["Deconstructed Ambient Tape-Fade Outro", 117.55, 167.633]], "lyrics": [], "credits": ["Mr_Yesterday (CC BY)"] }, { "id": "alv4-26", "collection": "alv4c6", "title": "Here She Comes (Stutter House Euphoria)", "subtitle": "Festival & Genre-Bending Hybrids \xB7 Felt Piano (gated stutter chords), Warm Analog Pad, Bright Drawbar Organ Stabs", "asset": "./actual-life-v4/ch06_festival_hybrids/26_here_she_comes_stutter_house.mp3", "bpm": 136, "key": "B-flat minor", "durationSec": 193.088, "lufs": -9, "theme": { "primary": "#FF4FA3", "secondary": "#FFC857", "bg": "#1B1035" }, "defaultEngine": "tunnel", "sections": [["Stripped Vocal + Felt Piano", 0, 28.24], ["Rhythmic Stutter Acceleration", 28.24, 56.47], ["Explosive Joyous Drop", 56.47, 112.94], ["Acapella Crowd Singalong Break", 112.94, 134.12], ["Hands-in-the-Air Finale", 134.12, 176.47], ["Piano Outro", 176.47, 193.088]], "lyrics": [], "credits": ["Thespinwires (Creative Commons Attribution-NonCommercial 3.0 (ccMixter))"] }, { "id": "alv4-27", "collection": "alv4c6", "title": "Gotta Change (Speed Garage Bassline)", "subtitle": "Festival & Genre-Bending Hybrids \xB7 Warped UK Speed-Garage Bass (filtered saw/square + saturation), Shuffled Swung Hi-Hats, 2-Step Kick & Snare", "asset": "./actual-life-v4/ch06_festival_hybrids/27_gotta_change_speed_garage.mp3", "bpm": 138, "key": "G minor", "durationSec": 169.696, "lufs": -9, "theme": { "primary": "#00E0C6", "secondary": "#FFB000", "bg": "#121A2B" }, "defaultEngine": "tunnel", "sections": [["Immediate DJ-Friendly Groove", 0, 27.83], ["Vocal Chop Hook", 27.83, 83.48], ["Fakeout: 1-Bar Silence", 83.48, 85.22], ["Heavy Bassline Switch-Up", 85.22, 154.78], ["Clean DJ Outro", 154.78, 169.696]], "lyrics": [], "credits": ["GadManDubs (Creative Commons Attribution-NonCommercial 3.0 (ccMixter))"] }, { "id": "alv4-28", "collection": "alv4c6", "title": "How Do We Come Back (Rumble Minimal Bass Weapon)", "subtitle": "Festival & Genre-Bending Hybrids \xB7 Sparse Tribal Toms, Tight Minimal Kick, Cavernous Sub-Bass Growl", "asset": "./actual-life-v4/ch06_festival_hybrids/28_how_do_we_come_back_rumble_minimal.mp3", "bpm": 142, "key": "E minor", "durationSec": 177.775, "lufs": -9, "theme": { "primary": "#B11226", "secondary": "#3A3F58", "bg": "#0A0A0F" }, "defaultEngine": "tunnel", "sections": [["Tense Whispered Vocal + Sub Intro", 0, 27.04], ["Brutal Minimal Pocket Drop", 27.04, 81.13], ["Atmospheric Vocal Echo Bridge", 81.13, 108.17], ["Double-Energy Second Drop", 108.17, 162.25], ["Outro", 162.25, 177.775]], "lyrics": [], "credits": ["Kraftamt (Karstenholymoly) (Creative Commons Attribution-NonCommercial 3.0 (ccMixter))"] }, { "id": "alv4-29", "collection": "alv4c6", "title": "Take Me Higher (Acid Breakbeat Rave)", "subtitle": "Festival & Genre-Bending Hybrids \xB7 Resonant 303 Acid Line (slides & accents), Live-Feel Breakbeat (ghost snares & fills), Euphoric Warm Pad Chords", "asset": "./actual-life-v4/ch06_festival_hybrids/29_take_me_higher_acid_breaks.mp3", "bpm": 146, "key": "E minor", "durationSec": 179.534, "lufs": -9, "theme": { "primary": "#A6FF00", "secondary": "#FF6B00", "bg": "#101820" }, "defaultEngine": "tunnel", "sections": [["Breakbeat + Vocal Intro", 0, 26.3], ["Acid Line Creeping Up", 26.3, 65.75], ["Euphoric Rave Breakdown", 65.75, 105.21], ["Acid + Breaks + Chords Climax", 105.21, 164.38], ["Outro", 164.38, 179.534]], "lyrics": [], "credits": ["softmartin (Creative Commons Attribution-NonCommercial 3.0 (ccMixter))"] }, { "id": "alv4-30", "collection": "alv4c6", "title": "Remember What We Were (Half-Time to Trance-Garage Finale)", "subtitle": "Festival & Genre-Bending Hybrids \xB7 Lush Emotional Strings, Warm Synth Harp Arpeggios, Felt Piano Accents", "asset": "./actual-life-v4/ch06_festival_hybrids/30_remember_what_we_were_trance_garage_finale.mp3", "bpm": 150, "key": "A minor", "durationSec": 169.4, "lufs": -9.1, "theme": { "primary": "#7B61FF", "secondary": "#FFD6A5", "bg": "#0D1B2A" }, "defaultEngine": "tunnel", "sections": [["Cinematic Emotional Opening (Half-Time)", 0, 38.4], ["Soaring Vocal Build (No Snare Roll)", 38.4, 89.6], ["Sudden Euphoric 150 BPM Trance-Garage Release", 89.6, 147.2], ["Warm Emotional Cooldown", 147.2, 169.4]], "lyrics": [], "credits": ["mikethebee (Creative Commons Attribution-NonCommercial 3.0 (ccMixter))"] }];
+const ENGINES = [
+  { id: "tunnel", label: "Rave Laser Tunnel", key: "1" },
+  { id: "matrix", label: "Hyperspace Strobe Matrix", key: "2" },
+  { id: "eclipse", label: "Eclipse Altar", key: "3" },
+  { id: "nebula", label: "Nebula Ribbon", key: "4" },
+  { id: "scope", label: "Ritual Oscilloscope", key: "5" }
+];
+const COLLECTIONS = [
+  { id: "all", label: "All (44)" },
+  { id: "alv4", label: "New: Actual Life v4 (30)" },
+  { id: "alv4c1", label: "Ch 1 \xB7 UKG & 2-Step (5)" },
+  { id: "alv4c2", label: "Ch 2 \xB7 Melodic & Piano House (5)" },
+  { id: "alv4c3", label: "Ch 3 \xB7 Liquid DnB & Breaks (5)" },
+  { id: "alv4c4", label: "Ch 4 \xB7 Future Garage & UK Bass (5)" },
+  { id: "alv4c5", label: "Ch 5 \xB7 Indie & Downtempo (5)" },
+  { id: "alv4c6", label: "Ch 6 \xB7 Festival Hybrids (5)" },
+  { id: "rave", label: "Rave Swarm (4)" },
+  { id: "altar", label: "Altar Sessions (4)" },
+  { id: "vocal", label: "Vocal Sessions (6)" }
+];
+const COLLECTION_NAME = {
+  rave: "Rave Swarm",
+  altar: "Altar Sessions v3",
+  vocal: "Organic Vocal Sessions v2",
+  alv4c1: "Actual Life v4 \xB7 Ch 1: UKG & 2-Step Euphoria",
+  alv4c2: "Actual Life v4 \xB7 Ch 2: Melodic & Piano House",
+  alv4c3: "Actual Life v4 \xB7 Ch 3: Liquid DnB & Breakbeat",
+  alv4c4: "Actual Life v4 \xB7 Ch 4: Dark UK Bass & Future Garage",
+  alv4c5: "Actual Life v4 \xB7 Ch 5: Indie Electronic & Downtempo",
+  alv4c6: "Actual Life v4 \xB7 Ch 6: Festival & Genre-Bending Hybrids"
+};
+const inFilter = (t, f) => f === "all" ? true : f === "alv4" ? t.collection.startsWith("alv4") : t.collection === f;
+const clipOf = (t) => {
+  var _a;
+  return (_a = t.clipStart) != null ? _a : 0;
+};
+function hexToRgb(hex) {
+  const h2 = hex.replace("#", "");
+  const n = parseInt(h2.length === 3 ? h2.split("").map((c) => c + c).join("") : h2, 16);
+  return [n >> 16 & 255, n >> 8 & 255, n & 255];
+}
+function rgba(c, a) {
+  return "rgba(" + (c[0] | 0) + "," + (c[1] | 0) + "," + (c[2] | 0) + "," + a + ")";
+}
+function mix(a, b, t) {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+function lerp(a, b, t) {
+  a[0] += (b[0] - a[0]) * t;
+  a[1] += (b[1] - a[1]) * t;
+  a[2] += (b[2] - a[2]) * t;
+}
+function fmtTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" + s : String(s));
+}
+function bandAvg(data, binHz, lo, hi) {
+  const s = Math.max(0, Math.floor(lo / binHz));
+  const e = Math.min(data.length, Math.max(s + 1, Math.ceil(hi / binHz)));
+  let sum = 0;
+  for (let i = s; i < e; i++) sum += data[i];
+  return sum / ((e - s) * 255);
+}
+const graphs = /* @__PURE__ */ new WeakMap();
+function makeStars(n) {
+  const out = [];
+  for (let i = 0; i < n; i++) out.push({ x: Math.random(), y: Math.random(), z: Math.random(), s: 0.4 + Math.random() * 1.4 });
+  return out;
+}
+function drawTunnel(ctx, vs, f) {
+  const { w, h: h2 } = f;
+  const cx = w / 2, cy = h2 / 2;
+  const maxR = Math.hypot(w, h2) * 0.62;
+  ctx.globalCompositeOperation = "source-over";
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR);
+  g.addColorStop(0, rgba(mix(f.bg, f.p, 0.12 + f.sub * 0.2), 1));
+  g.addColorStop(1, rgba(f.bg, 1));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h2);
+  vs.tunnelZ += f.dt * (0.35 + f.sub * 1.9 + f.beatEnv * 0.8 + (f.playing ? 0.25 : 0.05));
+  vs.rot += f.dt * (0.15 + f.lowMid * 0.6);
+  const sides = 8;
+  const rings = 26;
+  ctx.globalCompositeOperation = "lighter";
+  const binCount = f.freq.length;
+  for (let i = rings; i >= 1; i--) {
+    const z = i / rings + vs.tunnelZ % (1 / rings) * 0 + vs.tunnelZ % 1;
+    const zz = (i - vs.tunnelZ % 1) / rings;
+    const depth = Math.max(0.015, zz);
+    const r = maxR * 0.045 / depth;
+    if (r > maxR * 1.4) continue;
+    const fade = Math.min(1, depth * 3.2) * Math.min(1, (maxR * 1.4 - r) / (maxR * 0.4));
+    const bin = Math.floor(i / rings * binCount * 0.35);
+    const amp = f.freq[bin] / 255;
+    const col = i % 2 === 0 ? f.p : f.q;
+    const twist = vs.rot + depth * 2.2 + z * 0;
+    ctx.beginPath();
+    for (let k = 0; k <= sides; k++) {
+      const a = twist + k / sides * Math.PI * 2;
+      const rr = r * (1 + amp * 0.22 * Math.sin(k * 2 + vs.t * 3));
+      const x = cx + Math.cos(a) * rr;
+      const y = cy + Math.sin(a) * rr * 0.92;
+      if (k === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = rgba(col, fade * (0.25 + amp * 0.7));
+    ctx.lineWidth = (0.6 + (1 - depth) * 3.2) * (1 + f.beatEnv * 0.8);
+    ctx.shadowColor = rgba(col, 0.9);
+    ctx.shadowBlur = 10 + f.sub * 18;
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  for (let k = 0; k < sides; k++) {
+    const a = vs.rot + k / sides * Math.PI * 2 + 0;
+    const a2 = vs.rot + 2.2 + k / sides * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a2) * maxR * 0.045 / 1, cy + Math.sin(a2) * maxR * 0.045 * 0.92);
+    ctx.lineTo(cx + Math.cos(a) * maxR * 1.3, cy + Math.sin(a) * maxR * 1.3 * 0.92);
+    ctx.strokeStyle = rgba(k % 2 ? f.q : f.p, 0.08 + f.air * 0.25);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  const streaks = 70;
+  for (let i = 0; i < streaks; i++) {
+    const seed = i * 2.39996;
+    const a = seed % (Math.PI * 2);
+    const ph = (vs.tunnelZ * 0.9 + i * 0.137) % 1;
+    const r0 = ph * ph * maxR * 1.2;
+    const r1 = r0 + 6 + ph * 60 * (1 + f.sub * 2);
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.92);
+    ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * 0.92);
+    ctx.strokeStyle = rgba(i % 3 === 0 ? f.q : [255, 255, 255], (0.05 + ph * 0.35) * (0.4 + f.air));
+    ctx.lineWidth = 0.6 + ph * 1.6;
+    ctx.stroke();
+  }
+  const corners = [[0, 0], [w, 0], [0, h2], [w, h2]];
+  const laserI = Math.min(1, f.beatEnv * 0.9 + f.sub * 0.5 + f.drop * 0.8);
+  if (laserI > 0.05) {
+    for (let c = 0; c < 4; c++) {
+      const [ox, oy] = corners[c];
+      const base = Math.atan2(cy - oy, cx - ox);
+      const beams = 5;
+      for (let b = 0; b < beams; b++) {
+        const sweep = Math.sin(vs.t * (0.7 + c * 0.13) + b * 0.9 + vs.laserSeed) * 0.55;
+        const a = base + sweep + (b - (beams - 1) / 2) * 0.11;
+        const len = maxR * 2;
+        const col = (b + c) % 2 === 0 ? f.p : f.q;
+        const grd = ctx.createLinearGradient(ox, oy, ox + Math.cos(a) * len, oy + Math.sin(a) * len);
+        grd.addColorStop(0, rgba(col, 0.75 * laserI));
+        grd.addColorStop(1, rgba(col, 0));
+        ctx.strokeStyle = grd;
+        ctx.lineWidth = 1.2 + f.beatEnv * 3;
+        ctx.shadowColor = rgba(col, 1);
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ox + Math.cos(a) * len, oy + Math.sin(a) * len);
+        ctx.stroke();
+      }
+    }
+    ctx.shadowBlur = 0;
+  }
+  const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, maxR * (0.08 + f.sub * 0.12));
+  core.addColorStop(0, rgba([255, 255, 255], 0.55 + f.beatEnv * 0.4));
+  core.addColorStop(0.35, rgba(f.q, 0.35 + f.vocal * 0.3));
+  core.addColorStop(1, rgba(f.p, 0));
+  ctx.fillStyle = core;
+  ctx.beginPath();
+  ctx.arc(cx, cy, maxR * (0.08 + f.sub * 0.12), 0, Math.PI * 2);
+  ctx.fill();
+  for (const s of vs.shocks) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, s.r, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(s.hue > 0.5 ? f.q : f.p, s.a);
+    ctx.lineWidth = s.w;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx - 3, cy, s.r, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,40,90," + s.a * 0.35 + ")";
+    ctx.lineWidth = s.w * 0.6;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + 3, cy, s.r, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(40,220,255," + s.a * 0.35 + ")";
+    ctx.lineWidth = s.w * 0.6;
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function drawMatrix(ctx, vs, f) {
+  const { w, h: h2 } = f;
+  const horizon = h2 * 0.46;
+  ctx.globalCompositeOperation = "source-over";
+  const sky = ctx.createLinearGradient(0, 0, 0, h2);
+  sky.addColorStop(0, rgba(mix(f.bg, f.q, 0.08), 1));
+  sky.addColorStop(0.46, rgba(mix(f.bg, f.p, 0.22 + f.lowMid * 0.15), 1));
+  sky.addColorStop(0.47, rgba(f.bg, 1));
+  sky.addColorStop(1, rgba(mix(f.bg, [0, 0, 0], 0.5), 1));
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, w, h2);
+  ctx.globalCompositeOperation = "lighter";
+  for (const s of vs.stars) {
+    const tw = 0.4 + 0.6 * Math.abs(Math.sin(vs.t * 1.5 + s.z * 20));
+    ctx.fillStyle = "rgba(255,255,255," + (0.25 + tw * 0.5 * (0.5 + f.air)) + ")";
+    ctx.fillRect(s.x * w, s.y * horizon * 0.95, s.s, s.s);
+  }
+  const sunR = Math.min(w, h2) * (0.16 + f.sub * 0.05 + f.beatEnv * 0.02);
+  const sx = w / 2, sy = horizon - sunR * 0.15;
+  const halo = ctx.createRadialGradient(sx, sy, sunR * 0.6, sx, sy, sunR * 2.6);
+  halo.addColorStop(0, rgba(f.p, 0.45 + f.vocal * 0.3));
+  halo.addColorStop(1, rgba(f.p, 0));
+  ctx.fillStyle = halo;
+  ctx.fillRect(sx - sunR * 3, sy - sunR * 3, sunR * 6, sunR * 6);
+  const sun = ctx.createLinearGradient(0, sy - sunR, 0, sy + sunR);
+  sun.addColorStop(0, rgba(mix(f.q, [255, 255, 220], 0.5), 1));
+  sun.addColorStop(0.55, rgba(f.p, 1));
+  sun.addColorStop(1, rgba(mix(f.p, f.q, 0.6), 1));
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(sx, sy, sunR, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.fillStyle = sun;
+  ctx.fillRect(sx - sunR, sy - sunR, sunR * 2, sunR * 2);
+  ctx.globalCompositeOperation = "source-over";
+  for (let i = 0; i < 7; i++) {
+    const yy = sy + sunR * (0.05 + i * 0.14) + vs.t * 12 % (sunR * 0.14);
+    const thick = 1.5 + i * 1.1;
+    ctx.fillStyle = rgba(f.bg, 0.85);
+    ctx.fillRect(sx - sunR, yy, sunR * 2, thick);
+  }
+  ctx.restore();
+  ctx.globalCompositeOperation = "lighter";
+  vs.terrScroll += f.dt * (0.55 + f.sub * 1.6 + (f.playing ? 0.2 : 0));
+  const rows = 28;
+  const cols = 32;
+  const scroll = vs.terrScroll % 1;
+  const camH = h2 * 0.42;
+  const project = (gx, gz) => {
+    const persp = 1 / (1 + gz * 7);
+    const x = w / 2 + gx * w * 1.6 * persp;
+    const y = horizon + camH * persp * 1.25;
+    return [x, y];
+  };
+  ctx.lineWidth = 1;
+  for (let r = 0; r < rows; r++) {
+    const gz = (r + scroll) / rows;
+    const a = Math.max(0, 1 - gz) * 0.75;
+    ctx.strokeStyle = rgba(f.p, a * (0.5 + f.lowMid * 0.6));
+    ctx.beginPath();
+    let prev = null;
+    for (let c = 0; c <= cols; c++) {
+      const gx = c / cols - 0.5;
+      const [x, y0] = project(gx, gz);
+      const idx = Math.floor(Math.abs(gx) * 2 * f.freq.length * 0.25);
+      const amp = f.freq[Math.min(f.freq.length - 1, idx)] / 255;
+      const edge = Math.min(1, Math.abs(gx) * 2.4);
+      const y = y0 - amp * edge * h2 * 0.16 * (1 - gz * 0.6);
+      if (prev) ctx.lineTo(x, y);
+      else ctx.moveTo(x, y);
+      prev = [x, y];
+    }
+    ctx.stroke();
+  }
+  for (let c = 0; c <= cols; c++) {
+    const gx = c / cols - 0.5;
+    ctx.strokeStyle = rgba(f.q, 0.18 + f.air * 0.3);
+    ctx.beginPath();
+    for (let r = 0; r <= rows; r++) {
+      const gz = (r + scroll) / rows;
+      if (gz > 1.05) break;
+      const [x, y0] = project(gx, Math.min(1, gz));
+      const idx = Math.floor(Math.abs(gx) * 2 * f.freq.length * 0.25);
+      const amp = f.freq[Math.min(f.freq.length - 1, idx)] / 255;
+      const edge = Math.min(1, Math.abs(gx) * 2.4);
+      const y = y0 - amp * edge * h2 * 0.16 * (1 - gz * 0.6);
+      if (r === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  const mono = 18;
+  for (let side = -1; side <= 1; side += 2) {
+    for (let i = 0; i < mono; i++) {
+      const gz = (i + 0.5) / mono;
+      const gx = side * (0.3 + 0);
+      const [x, y] = project(gx * (1 + 0), gz);
+      const persp = 1 / (1 + gz * 7);
+      const bin = Math.floor(i / mono * f.freq.length * 0.3) + 2;
+      const amp = f.freq[bin] / 255;
+      const bw = Math.max(2, w * 0.035 * persp * 2.2);
+      const bh = amp * h2 * 0.42 * persp * 2.2 + 2;
+      const col = i % 2 === 0 ? f.p : f.q;
+      const grd = ctx.createLinearGradient(0, y - bh, 0, y);
+      grd.addColorStop(0, rgba(mix(col, [255, 255, 255], 0.4), 0.9));
+      grd.addColorStop(1, rgba(col, 0.25));
+      ctx.fillStyle = grd;
+      ctx.fillRect(x - bw / 2, y - bh, bw, bh);
+      ctx.strokeStyle = rgba(col, 0.8);
+      ctx.strokeRect(x - bw / 2, y - bh, bw, bh);
+    }
+  }
+  for (const s of vs.shocks) {
+    ctx.beginPath();
+    ctx.ellipse(sx, horizon, s.r * 1.6, s.r * 0.45, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(f.q, s.a);
+    ctx.lineWidth = s.w;
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function drawEclipse(ctx, vs, f) {
+  const { w, h: h2 } = f;
+  const cx = w / 2, cy = h2 * 0.47;
+  const R = Math.min(w, h2) * (0.2 + f.sub * 0.035) * (1 - f.vacuum * 0.12);
+  ctx.globalCompositeOperation = "source-over";
+  const bg = ctx.createRadialGradient(cx, cy, R * 0.5, cx, cy, Math.hypot(w, h2) * 0.6);
+  bg.addColorStop(0, rgba(mix(f.bg, f.p, 0.1 + f.lowMid * 0.12), 1));
+  bg.addColorStop(1, rgba(mix(f.bg, [0, 0, 0], 0.4), 1));
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h2);
+  ctx.globalCompositeOperation = "lighter";
+  const N = 128;
+  const bins = f.freq.length;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2 + vs.t * 0.03;
+    const k = i < N / 2 ? i : N - i;
+    const bin = Math.floor(2 + k / (N / 2) * bins * 0.4);
+    const amp = f.freq[bin] / 255;
+    const breathe = Math.sin(a * 3 + vs.t * 0.8) * 0.02;
+    const rr = R * (1.06 + amp * (0.55 + f.vocal * 0.3) + breathe);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  const coronaPath = () => {
+    ctx.beginPath();
+    const m0x = (pts[N - 1][0] + pts[0][0]) / 2, m0y = (pts[N - 1][1] + pts[0][1]) / 2;
+    ctx.moveTo(m0x, m0y);
+    for (let i = 0; i < N; i++) {
+      const p = pts[i];
+      const n = pts[(i + 1) % N];
+      ctx.quadraticCurveTo(p[0], p[1], (p[0] + n[0]) / 2, (p[1] + n[1]) / 2);
+    }
+    ctx.closePath();
+  };
+  for (let layer = 3; layer >= 1; layer--) {
+    coronaPath();
+    ctx.strokeStyle = rgba(layer === 2 ? f.q : f.p, 0.08 * layer + f.lowMid * 0.1);
+    ctx.lineWidth = layer * 6;
+    ctx.stroke();
+  }
+  coronaPath();
+  const cg = ctx.createRadialGradient(cx, cy, R, cx, cy, R * 1.7);
+  cg.addColorStop(0, rgba(mix(f.p, [255, 255, 255], 0.3), 0.5));
+  cg.addColorStop(1, rgba(f.p, 0.02));
+  ctx.fillStyle = cg;
+  ctx.fill();
+  ctx.strokeStyle = rgba(mix(f.p, [255, 255, 255], 0.5), 0.85);
+  ctx.lineWidth = 1.4;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy, R * (1.02 + f.vocal * 0.08), 0, Math.PI * 2);
+  ctx.strokeStyle = rgba(mix(f.q, [255, 255, 255], 0.4), 0.25 + f.vocal * 0.7);
+  ctx.lineWidth = 2 + f.vocal * 8;
+  ctx.shadowColor = rgba(f.q, 1);
+  ctx.shadowBlur = 20 + f.vocal * 30;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  const ringsDef = [
+    { r: R * 1.75, n: 6, dir: 1, sp: 0.08 },
+    { r: R * 2.15, n: 3, dir: -1, sp: 0.05 },
+    { r: R * 2.55, n: 12, dir: 1, sp: 0.03 }
+  ];
+  ringsDef.forEach((rd, ri) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(vs.t * rd.sp * rd.dir);
+    ctx.strokeStyle = rgba(ri === 1 ? f.q : f.p, 0.22 + f.air * 0.35);
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(0, 0, rd.r, 0, Math.PI * 2);
+    ctx.stroke();
+    for (let k = 0; k < rd.n; k++) {
+      const a = k / rd.n * Math.PI * 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * rd.r, Math.sin(a) * rd.r, rd.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rgba(ri === 1 ? f.q : f.p, 0.07 + f.vocal * 0.08);
+      ctx.stroke();
+    }
+    ctx.restore();
+  });
+  for (const s of vs.shocks) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, R + s.r, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(f.p, s.a * 0.9);
+    ctx.lineWidth = s.w;
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+  const disc = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
+  disc.addColorStop(0, "#15121a");
+  disc.addColorStop(1, "#020204");
+  ctx.fillStyle = disc;
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = "lighter";
+  for (const e of vs.embers) {
+    const lifeT = e.life / e.max;
+    const col = e.mix > 0.5 ? f.p : mix(f.q, [200, 200, 200], 0.4);
+    ctx.fillStyle = rgba(col, Math.sin(lifeT * Math.PI) * 0.8);
+    ctx.beginPath();
+    ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function drawNebula(ctx, vs, f) {
+  const { w, h: h2 } = f;
+  ctx.globalCompositeOperation = "source-over";
+  const bg = ctx.createLinearGradient(0, 0, w, h2);
+  bg.addColorStop(0, rgba(mix(f.bg, f.q, 0.06), 1));
+  bg.addColorStop(1, rgba(mix(f.bg, f.p, 0.05), 1));
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, w, h2);
+  ctx.globalCompositeOperation = "lighter";
+  for (const s of vs.stars) {
+    s.x -= f.dt * (0.01 + f.air * 0.05) * s.s;
+    if (s.x < 0) s.x += 1;
+    const tw = 0.5 + 0.5 * Math.sin(vs.t * 2 + s.z * 30);
+    ctx.fillStyle = rgba(s.z > 0.5 ? f.q : [255, 255, 255], 0.15 + tw * 0.45);
+    ctx.beginPath();
+    ctx.arc(s.x * w, s.y * h2, s.s * (0.6 + s.z), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const layers = 7;
+  const segs = 96;
+  const bins = f.freq.length;
+  for (let L = 0; L < layers; L++) {
+    const depth = L / (layers - 1);
+    const col = mix(f.p, f.q, depth);
+    const baseY = h2 * (0.5 + (depth - 0.5) * 0.22);
+    const pts = [];
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const x = u * w;
+      const bin = Math.floor(2 + Math.pow(u, 1.4) * bins * 0.45);
+      const amp = f.freq[bin] / 255;
+      const phase = vs.t * (0.35 + depth * 0.25 + f.sub * 0.6) + L * 0.9;
+      const wave = Math.sin(u * Math.PI * (2 + L * 0.7) + phase) * h2 * (0.06 + f.lowMid * 0.12);
+      const wave2 = Math.sin(u * Math.PI * 5.3 - phase * 1.3) * h2 * 0.025;
+      const env = Math.sin(u * Math.PI);
+      const dir = L % 2 === 0 ? 1 : -1;
+      const y = baseY + (wave + wave2) * env * dir - (amp - 0.25) * h2 * 0.32 * env * (0.5 + f.vocal * 0.8) * dir;
+      pts.push([x, y]);
+    }
+    const path = () => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+        const my = (pts[i][1] + pts[i + 1][1]) / 2;
+        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+      }
+      ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+    };
+    path();
+    ctx.strokeStyle = rgba(col, 0.06 + f.level * 0.08);
+    ctx.lineWidth = 18 + f.sub * 30;
+    ctx.stroke();
+    path();
+    ctx.strokeStyle = rgba(col, 0.18);
+    ctx.lineWidth = 6 + f.sub * 8;
+    ctx.stroke();
+    path();
+    ctx.strokeStyle = rgba(mix(col, [255, 255, 255], 0.45), 0.55 + f.air * 0.3);
+    ctx.lineWidth = 1.2 + depth * 0.8;
+    ctx.stroke();
+  }
+  for (const s of vs.shocks) {
+    const fg = ctx.createRadialGradient(w / 2, h2 / 2, 0, w / 2, h2 / 2, s.r * 1.5);
+    fg.addColorStop(0, rgba(mix(f.p, [255, 255, 255], 0.5), s.a * 0.35));
+    fg.addColorStop(0.6, rgba(f.q, s.a * 0.12));
+    fg.addColorStop(1, rgba(f.p, 0));
+    ctx.fillStyle = fg;
+    ctx.fillRect(0, 0, w, h2);
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function drawScope(ctx, vs, f) {
+  const { w, h: h2 } = f;
+  const cx = w / 2, cy = h2 * 0.48;
+  const R = Math.min(w, h2) * 0.36;
+  ctx.globalCompositeOperation = "source-over";
+  ctx.fillStyle = rgba(mix(f.bg, [0, 0, 0], 0.3), 1);
+  ctx.fillRect(0, 0, w, h2);
+  ctx.globalCompositeOperation = "lighter";
+  const lines = 9;
+  for (let i = 0; i < lines; i++) {
+    const yb = h2 * (0.08 + i / (lines - 1) * 0.86);
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 6) {
+      const u = x / w;
+      const y = yb + Math.sin(u * 9 + vs.t * 0.6 + i * 0.7) * h2 * 0.02 * (1 + f.sub * 3) + Math.sin(u * 21 - vs.t * 0.9) * h2 * 8e-3;
+      if (x === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = rgba(f.p, 0.06 + f.sub * 0.12);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  for (let ring = 0; ring < 2; ring++) {
+    const rr = R * (ring === 0 ? 1.05 : 0.78);
+    const dir = ring === 0 ? 1 : -1;
+    ctx.beginPath();
+    const M = 180;
+    for (let i = 0; i <= M; i++) {
+      const a = i / M * Math.PI * 2;
+      const bin = Math.floor(2 + i % (M / 2) / (M / 2) * f.freq.length * 0.35);
+      const amp = f.freq[bin] / 255;
+      const harm = Math.sin(a * (ring === 0 ? 6 : 9) + vs.t * dir * 1.2) * 0.03;
+      const rad = rr * (1 + (amp - 0.3) * 0.28 + harm + f.sub * 0.05);
+      const x = cx + Math.cos(a + vs.t * 0.1 * dir) * rad;
+      const y = cy + Math.sin(a + vs.t * 0.1 * dir) * rad;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = rgba(ring === 0 ? f.p : f.q, 0.55 + f.vocal * 0.3);
+    ctx.lineWidth = 1.4;
+    ctx.shadowColor = rgba(ring === 0 ? f.p : f.q, 1);
+    ctx.shadowBlur = 12;
+    ctx.stroke();
+  }
+  ctx.shadowBlur = 0;
+  const n = f.tL.length;
+  ctx.beginPath();
+  for (let i = 0; i < n; i += 2) {
+    const l = (f.tL[i] - 128) / 128;
+    const r = (f.tR[i] - 128) / 128;
+    const x = cx + (l - r) * R * 1.1 + l * R * 0.2;
+    const y = cy + (l + r) * R * 0.8;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = rgba(mix(f.q, [255, 255, 255], 0.3), 0.7);
+  ctx.lineWidth = 1.3;
+  ctx.shadowColor = rgba(f.q, 1);
+  ctx.shadowBlur = 10 + f.beatEnv * 16;
+  ctx.stroke();
+  ctx.beginPath();
+  for (let i = 0; i < f.time.length; i += 2) {
+    const x = i / f.time.length * w;
+    const v = (f.time[i] - 128) / 128;
+    const y = cy + v * h2 * 0.22;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.strokeStyle = rgba(f.p, 0.85);
+  ctx.lineWidth = 2;
+  ctx.shadowColor = rgba(f.p, 1);
+  ctx.shadowBlur = 14;
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  for (const s of vs.shocks) {
+    ctx.beginPath();
+    ctx.arc(cx, cy, s.r, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(f.q, s.a * 0.7);
+    ctx.lineWidth = s.w;
+    ctx.stroke();
+  }
+  ctx.globalCompositeOperation = "source-over";
+}
+function App() {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [engineOverride, setEngineOverride] = useState(null);
+  const [filter, setFilter] = useState("all");
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(TRACKS[0].durationSec);
+  const [cinema, setCinema] = useState(false);
+  const [idle, setIdle] = useState(false);
+  const [shuffle, setShuffle] = useState(false);
+  const [loop, setLoop] = useState(false);
+  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [volume, setVolume] = useState(0.9);
+  const [audioLive, setAudioLive] = useState(false);
+  const [vw, setVw] = useState(typeof window !== "undefined" ? window.innerWidth : 1200);
+  const track = TRACKS[activeIdx];
+  const engine = engineOverride != null ? engineOverride : track.defaultEngine;
+  const stageRef = useRef(null);
+  const canvasRef = useRef(null);
+  const audioWrapRef = useRef(null);
+  const audioElRef = useRef(null);
+  const graphRef = useRef(null);
+  const engineRef = useRef(engine);
+  const trackRef = useRef(track);
+  const playingRef = useRef(false);
+  const volumeRef = useRef(volume);
+  const loopRef = useRef(loop);
+  const pendingPlayRef = useRef(false);
+  const pendingSeekRef = useRef(null);
+  const clipDoneRef = useRef(false);
+  const idleTimer = useRef(null);
+  engineRef.current = engine;
+  trackRef.current = track;
+  volumeRef.current = volume;
+  loopRef.current = loop;
+  const findAudio = useCallback(() => {
+    var _a;
+    return audioElRef.current || ((_a = audioWrapRef.current) == null ? void 0 : _a.querySelector("audio")) || null;
+  }, []);
+  const ensureGraph = useCallback((el) => {
+    try {
+      let g = graphs.get(el);
+      if (!g) {
+        const w = window;
+        const Ctx = w.AudioContext || w.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const src = ctx.createMediaElementSource(el);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.8;
+        const splitter = ctx.createChannelSplitter(2);
+        const anL = ctx.createAnalyser();
+        const anR = ctx.createAnalyser();
+        anL.fftSize = 2048;
+        anR.fftSize = 2048;
+        const gain = ctx.createGain();
+        gain.gain.value = volumeRef.current;
+        src.connect(analyser);
+        analyser.connect(splitter);
+        splitter.connect(anL, 0);
+        splitter.connect(anR, 1);
+        analyser.connect(gain);
+        gain.connect(ctx.destination);
+        g = {
+          ctx,
+          analyser,
+          splitter,
+          anL,
+          anR,
+          gain,
+          freq: new Uint8Array(analyser.frequencyBinCount),
+          time: new Uint8Array(analyser.fftSize),
+          tL: new Uint8Array(anL.fftSize),
+          tR: new Uint8Array(anR.fftSize)
+        };
+        graphs.set(el, g);
+      }
+      if (g.ctx.state !== "running") g.ctx.resume().catch(() => {
+      });
+      graphRef.current = g;
+      setAudioLive(true);
+    } catch (e) {
+      graphRef.current = null;
+    }
+  }, []);
+  useEffect(() => {
+    setCurrentTime(0);
+    setDuration(track.durationSec);
+    setIsPlaying(false);
+    playingRef.current = false;
+    clipDoneRef.current = false;
+    const wrap = audioWrapRef.current;
+    if (!wrap) return;
+    let attached = null;
+    const onPlay = () => {
+      if (attached) ensureGraph(attached);
+      setIsPlaying(true);
+      playingRef.current = true;
+    };
+    const onPause = () => {
+      setIsPlaying(false);
+      playingRef.current = false;
+    };
+    const onTime = () => {
+      if (!attached) return;
+      const t = trackRef.current;
+      const clip = clipOf(t);
+      if (t.clipStart !== void 0 && !clipDoneRef.current && attached.currentTime >= clip + t.durationSec - 0.04) {
+        if (!loopRef.current) clipDoneRef.current = true;
+        if (loopRef.current) {
+          attached.currentTime = clip;
+          setCurrentTime(0);
+          if (attached.paused) attached.play().catch(() => {
+          });
+          return;
+        }
+        attached.pause();
+        setCurrentTime(t.durationSec);
+        setIsPlaying(false);
+        playingRef.current = false;
+        advanceRef.current(1, true);
+        return;
+      }
+      setCurrentTime(Math.max(0, attached.currentTime - clip));
+      if (t.clipStart !== void 0) setDuration(t.durationSec);
+      else if (Number.isFinite(attached.duration) && attached.duration > 1) setDuration(attached.duration);
+    };
+    const onMeta = () => {
+      if (!attached) return;
+      const t = trackRef.current;
+      const clip = clipOf(t);
+      if (t.clipStart !== void 0) setDuration(t.durationSec);
+      else if (Number.isFinite(attached.duration) && attached.duration > 1) setDuration(attached.duration);
+      attached.volume = volumeRef.current;
+      if (pendingSeekRef.current !== null) {
+        attached.currentTime = clip + pendingSeekRef.current;
+        pendingSeekRef.current = null;
+      } else if (t.clipStart !== void 0 && (attached.currentTime < clip - 0.05 || attached.currentTime >= clip + t.durationSec - 0.02)) {
+        try {
+          attached.currentTime = clip;
+        } catch (e) {
+          pendingSeekRef.current = 0;
+        }
+      }
+      if (pendingPlayRef.current) {
+        pendingPlayRef.current = false;
+        ensureGraph(attached);
+        attached.play().catch(() => {
+        });
+      }
+    };
+    const onEnded = () => {
+      if (loopRef.current && attached) {
+        attached.currentTime = clipOf(trackRef.current);
+        attached.play().catch(() => {
+        });
+        return;
+      }
+      setIsPlaying(false);
+      playingRef.current = false;
+      advanceRef.current(1, true);
+    };
+    const detach = () => {
+      if (!attached) return;
+      attached.removeEventListener("play", onPlay);
+      attached.removeEventListener("pause", onPause);
+      attached.removeEventListener("timeupdate", onTime);
+      attached.removeEventListener("loadedmetadata", onMeta);
+      attached.removeEventListener("ended", onEnded);
+    };
+    const tryAttach = () => {
+      const el = wrap.querySelector("audio");
+      if (el && el !== attached) {
+        detach();
+        attached = el;
+        audioElRef.current = el;
+        el.setAttribute("playsinline", "true");
+        el.volume = volumeRef.current;
+        el.addEventListener("play", onPlay);
+        el.addEventListener("pause", onPause);
+        el.addEventListener("timeupdate", onTime);
+        el.addEventListener("loadedmetadata", onMeta);
+        el.addEventListener("ended", onEnded);
+        if (el.readyState >= 1) onMeta();
+      }
+    };
+    tryAttach();
+    const obs = new MutationObserver(tryAttach);
+    obs.observe(wrap, { childList: true, subtree: true });
+    const timer = window.setInterval(tryAttach, 300);
+    const clipTimer = window.setInterval(() => {
+      if (attached && trackRef.current.clipStart !== void 0 && !attached.paused) onTime();
+    }, 60);
+    return () => {
+      obs.disconnect();
+      window.clearInterval(timer);
+      window.clearInterval(clipTimer);
+      detach();
+    };
+  }, [activeIdx, track.asset, track.durationSec, ensureGraph]);
+  const filteredIdx = useMemo(() => {
+    return TRACKS.map((_, i) => i).filter((i) => filter === "all" || inFilter(TRACKS[i], filter));
+  }, [filter]);
+  const advance = useCallback((dir, ended) => {
+    if (ended && !autoAdvanceRef.current) return;
+    setActiveIdx((prev) => {
+      const list2 = TRACKS.map((_, i) => i).filter((i) => filterRef.current === "all" || inFilter(TRACKS[i], filterRef.current));
+      if (shuffleRef.current && list2.length > 1) {
+        let n = prev;
+        while (n === prev) n = list2[Math.floor(Math.random() * list2.length)];
+        pendingPlayRef.current = true;
+        return n;
+      }
+      const pos = list2.indexOf(prev);
+      const next = pos < 0 ? list2[0] : list2[(pos + dir + list2.length) % list2.length];
+      pendingPlayRef.current = ended ? autoAdvanceRef.current : playingRef.current || pendingPlayRef.current;
+      if (!ended) pendingPlayRef.current = playingRef.current;
+      return next;
+    });
+  }, []);
+  const advanceRef = useRef(advance);
+  advanceRef.current = advance;
+  const filterRef = useRef(filter);
+  filterRef.current = filter;
+  const shuffleRef = useRef(shuffle);
+  shuffleRef.current = shuffle;
+  const autoAdvanceRef = useRef(autoAdvance);
+  autoAdvanceRef.current = autoAdvance;
+  const selectTrack = useCallback((idx, play) => {
+    pendingPlayRef.current = play;
+    setEngineOverride(null);
+    if (idx === activeIdx) {
+      const el = findAudio();
+      if (el && play) {
+        ensureGraph(el);
+        el.play().catch(() => {
+        });
+      }
+      return;
+    }
+    setActiveIdx(idx);
+  }, [activeIdx, findAudio, ensureGraph]);
+  const togglePlay = useCallback(() => {
+    const el = findAudio();
+    if (!el) return;
+    audioElRef.current = el;
+    ensureGraph(el);
+    if (el.paused) el.play().catch(() => {
+    });
+    else el.pause();
+  }, [findAudio, ensureGraph]);
+  const seekTo = useCallback((sec, autoPlay = false) => {
+    const el = findAudio();
+    if (!el) return;
+    const clamped = Math.max(0, Math.min((duration || track.durationSec) - 0.05, sec));
+    try {
+      el.currentTime = clipOf(track) + clamped;
+    } catch (e) {
+      pendingSeekRef.current = clamped;
+    }
+    setCurrentTime(clamped);
+    if (autoPlay && el.paused) {
+      ensureGraph(el);
+      el.play().catch(() => {
+      });
+    }
+  }, [duration, track, findAudio, ensureGraph]);
+  useEffect(() => {
+    const el = findAudio();
+    if (el) el.volume = volume;
+    const g = graphRef.current;
+    if (g) g.gain.gain.value = 1;
+  }, [volume, activeIdx, findAudio]);
+  const toggleCinema = useCallback(() => {
+    setCinema((c) => {
+      const next = !c;
+      const el = stageRef.current;
+      try {
+        if (next) {
+          if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {
+          });
+          else if (el && el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {
+          });
+        }
+      } catch (e) {
+      }
+      return next;
+    });
+    setIdle(false);
+  }, []);
+  useEffect(() => {
+    const onFs = () => {
+      if (!document.fullscreenElement) setCinema(false);
+    };
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
+  useEffect(() => {
+    const onKey = (e) => {
+      const tgt = e.target;
+      if (tgt && (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA")) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === "1") setEngineOverride("tunnel");
+      else if (e.key === "2") setEngineOverride("matrix");
+      else if (e.key === "3") setEngineOverride("eclipse");
+      else if (e.key === "4") setEngineOverride("nebula");
+      else if (e.key === "5") setEngineOverride("scope");
+      else if (e.key === "f" || e.key === "F") toggleCinema();
+      else if (e.key === "Escape") setCinema(false);
+      else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        advanceRef.current(1, false);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        advanceRef.current(-1, false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [togglePlay, toggleCinema]);
+  useEffect(() => {
+    const onResize = () => setVw(window.innerWidth);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  const bumpIdle = useCallback(() => {
+    setIdle(false);
+    if (idleTimer.current !== null) window.clearTimeout(idleTimer.current);
+    idleTimer.current = window.setTimeout(() => setIdle(true), 2500);
+  }, []);
+  useEffect(() => {
+    if (cinema) bumpIdle();
+    else setIdle(false);
+  }, [cinema, bumpIdle]);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const vs = {
+      t: 0,
+      last: performance.now(),
+      tunnelZ: 0,
+      terrScroll: 0,
+      rot: 0,
+      shocks: [],
+      sparks: [],
+      embers: [],
+      stars: makeStars(160),
+      flash: 0,
+      beatEnv: 0,
+      laserSeed: 0,
+      heights: new Float32Array(64),
+      p: hexToRgb(trackRef.current.theme.primary),
+      q: hexToRgb(trackRef.current.theme.secondary),
+      bg: hexToRgb(trackRef.current.theme.bg),
+      w: 0,
+      h: 0,
+      dpr: 1
+    };
+    let raf = 0;
+    let subAvg = 0.05;
+    let prevSub = 0;
+    let beatCool = 0;
+    let dropCool = 0;
+    const silentFreq = new Uint8Array(1024);
+    const silentTime = new Uint8Array(2048).fill(128);
+    const loopFn = (now) => {
+      raf = requestAnimationFrame(loopFn);
+      const dt = Math.min(0.05, (now - vs.last) / 1e3);
+      vs.last = now;
+      vs.t += dt;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = Math.max(1, Math.floor(rect.width));
+      const ch = Math.max(1, Math.floor(rect.height));
+      if (cw !== vs.w || ch !== vs.h || dpr !== vs.dpr) {
+        vs.w = cw;
+        vs.h = ch;
+        vs.dpr = dpr;
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const playing = playingRef.current;
+      const g = graphRef.current;
+      let freq = silentFreq;
+      let time = silentTime;
+      let tL = silentTime;
+      let tR = silentTime;
+      let live = false;
+      if (g && playing) {
+        g.analyser.getByteFrequencyData(g.freq);
+        g.analyser.getByteTimeDomainData(g.time);
+        g.anL.getByteTimeDomainData(g.tL);
+        g.anR.getByteTimeDomainData(g.tR);
+        freq = g.freq;
+        time = g.time;
+        tL = g.tL;
+        tR = g.tR;
+        live = true;
+      }
+      const sr = g ? g.ctx.sampleRate : 44100;
+      const binHz = sr / 2048;
+      let sub = live ? bandAvg(freq, binHz, 20, 110) : 0;
+      let lowMid = live ? bandAvg(freq, binHz, 110, 400) : 0;
+      let vocal = live ? bandAvg(freq, binHz, 400, 3500) : 0;
+      let air = live ? bandAvg(freq, binHz, 4e3, 16e3) : 0;
+      if (!playing) {
+        const br = 0.5 + 0.5 * Math.sin(vs.t * 0.9);
+        sub = 0.12 + br * 0.14;
+        lowMid = 0.14 + br * 0.1;
+        vocal = 0.12 + (1 - br) * 0.1;
+        air = 0.08 + br * 0.06;
+        const synth = silentFreq;
+        for (let i = 0; i < synth.length; i++) {
+          const v = 60 * Math.exp(-i / 90) * (0.6 + br * 0.5) + 18 * Math.sin(i * 0.07 + vs.t) * Math.exp(-i / 300) + 10;
+          synth[i] = Math.max(0, Math.min(255, v));
+        }
+        freq = synth;
+        const st = silentTime;
+        for (let i = 0; i < st.length; i++) st[i] = 128 + Math.sin(i * 0.05 + vs.t * 2) * 10 * (0.5 + br * 0.5) + Math.sin(i * 0.013 - vs.t) * 6;
+        time = st;
+        tL = st;
+        tR = st;
+      }
+      const level = (sub + lowMid + vocal + air) / 4;
+      beatCool -= dt;
+      const onset = sub - prevSub;
+      if (playing && onset > 0.06 && sub > subAvg * 1.15 && beatCool <= 0) {
+        vs.beatEnv = Math.min(1.4, 0.6 + onset * 4);
+        beatCool = 0.12;
+        vs.laserSeed += 0.7;
+      }
+      vs.beatEnv *= Math.pow(0.02, dt);
+      prevSub = sub;
+      const alpha = 1 - Math.exp(-dt / 1.5);
+      dropCool -= dt;
+      let drop = 0;
+      const ratio = sub / (subAvg + 1e-4);
+      if (playing && ratio > 1.55 && sub > 0.35 && dropCool <= 0 && subAvg > 0.02) {
+        drop = Math.min(1, (ratio - 1.55) / 1.2 + 0.3);
+        dropCool = 0.9;
+        vs.flash = Math.max(vs.flash, 0.55 + drop * 0.45);
+        vs.shocks.push({ r: 4, a: 0.9, w: 6, hue: Math.random() });
+        vs.shocks.push({ r: 2, a: 0.6, w: 2, hue: Math.random() });
+      }
+      subAvg += (sub - subAvg) * alpha;
+      const vacuum = playing ? Math.max(0, Math.min(1, 1 - level / 0.22)) : 0.2;
+      vs.flash *= Math.pow(0.01, dt);
+      const tr = trackRef.current.theme;
+      const k = 1 - Math.exp(-dt * 2.2);
+      lerp(vs.p, hexToRgb(tr.primary), k);
+      lerp(vs.q, hexToRgb(tr.secondary), k);
+      lerp(vs.bg, hexToRgb(tr.bg), k);
+      const maxR = Math.hypot(cw, ch);
+      vs.shocks = vs.shocks.filter((s) => s.a > 0.02);
+      for (const s of vs.shocks) {
+        s.r += dt * maxR * 0.9;
+        s.a *= Math.pow(0.25, dt);
+        s.w = Math.max(1, s.w * Math.pow(0.5, dt));
+      }
+      const emberRate = 18 + air * 60;
+      if (vs.embers.length < 220 && Math.random() < emberRate * dt) {
+        vs.embers.push({
+          x: Math.random() * cw,
+          y: ch + 6,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(12 + Math.random() * 30) * (1 + air * 1.5) * (1 - vacuum * 0.7),
+          life: 0,
+          max: 5 + Math.random() * 6,
+          size: 0.8 + Math.random() * 2.2,
+          mix: Math.random()
+        });
+      }
+      for (const e of vs.embers) {
+        e.life += dt;
+        e.x += (e.vx + Math.sin(vs.t * 1.3 + e.y * 0.01) * 8) * dt;
+        e.y += e.vy * dt * (0.4 + sub * 1.4);
+      }
+      vs.embers = vs.embers.filter((e) => e.life < e.max && e.y > -10);
+      const f = {
+        freq,
+        time,
+        tL,
+        tR,
+        sub,
+        lowMid,
+        vocal,
+        air,
+        level,
+        beat: vs.beatEnv,
+        beatEnv: vs.beatEnv,
+        drop,
+        vacuum,
+        playing,
+        dt,
+        w: cw,
+        h: ch,
+        p: vs.p,
+        q: vs.q,
+        bg: vs.bg
+      };
+      const eng = engineRef.current;
+      if (eng === "tunnel") drawTunnel(ctx, vs, f);
+      else if (eng === "matrix") drawMatrix(ctx, vs, f);
+      else if (eng === "eclipse") drawEclipse(ctx, vs, f);
+      else if (eng === "nebula") drawNebula(ctx, vs, f);
+      else drawScope(ctx, vs, f);
+      if (vs.flash > 0.01) {
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = rgba(mix(vs.q, [255, 255, 255], 0.6), vs.flash * 0.35);
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      const vg = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.35, cw / 2, ch / 2, Math.hypot(cw, ch) * 0.6);
+      vg.addColorStop(0, "rgba(0,0,0,0)");
+      vg.addColorStop(1, "rgba(0,0,0,0.55)");
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, cw, ch);
+    };
+    raf = requestAnimationFrame(loopFn);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  const mobile = vw < 720;
+  const primary = track.theme.primary;
+  const secondary = track.theme.secondary;
+  const dur = duration || track.durationSec;
+  const progress = dur > 0 ? Math.min(1, currentTime / dur) : 0;
+  const activeSection = track.sections.findIndex((s) => currentTime >= s[1] && currentTime < s[2]);
+  const lyric = track.lyrics.find((l) => currentTime >= l[0] - 0.15 && currentTime <= l[1] + 0.6);
+  const hideChrome = cinema && idle;
+  const pill = (active, color) => ({
+    border: "1px solid " + (active ? color : "rgba(255,255,255,0.14)"),
+    background: active ? color + "33" : "rgba(255,255,255,0.04)",
+    color: active ? "#fff" : "rgba(255,255,255,0.72)",
+    borderRadius: 999,
+    padding: mobile ? "6px 10px" : "7px 13px",
+    fontSize: mobile ? 11 : 12,
+    letterSpacing: 0.4,
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+    fontFamily: "inherit",
+    boxShadow: active ? "0 0 16px " + color + "66" : "none",
+    transition: "all 200ms ease"
+  });
+  const iconBtn = (active = false) => ({
+    ...pill(active, primary),
+    width: 38,
+    height: 38,
+    padding: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: 15
+  });
+  const onScrub = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    seekTo(u * dur, false);
+  };
+  const stageStyle = cinema ? { position: "fixed", inset: 0, zIndex: 9999, width: "100vw", height: "100dvh", background: "#000", overflow: "hidden", cursor: hideChrome ? "none" : "default" } : { position: "relative", width: "100%", height: mobile ? 420 : 600, borderRadius: 20, overflow: "hidden", background: "#000", border: "1px solid rgba(255,255,255,0.08)" };
+  const chromeFade = {
+    opacity: hideChrome ? 0 : 1,
+    transition: "opacity 500ms ease",
+    pointerEvents: hideChrome ? "none" : "auto"
+  };
+  const list = filteredIdx;
+  return /* @__PURE__ */ h("div", { style: { minHeight: "100vh", background: "radial-gradient(1200px 600px at 20% -10%, " + primary + "22, transparent 60%), radial-gradient(900px 500px at 90% 10%, " + secondary + "1a, transparent 60%), #05050a", color: "#f2f2f7", fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", padding: mobile ? "14px 10px 40px" : "28px 28px 60px", boxSizing: "border-box", transition: "background 800ms ease" } }, /* @__PURE__ */ h("div", { style: { maxWidth: 1280, margin: "0 auto" } }, /* @__PURE__ */ h("header", { style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginBottom: 16 } }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 4, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Keystone Sound Lab"), /* @__PURE__ */ h("h1", { style: { margin: 0, fontSize: mobile ? 24 : 36, fontWeight: 700, letterSpacing: -0.5 } }, "Complete Catalog & Live Visualizer"), /* @__PURE__ */ h("div", { style: { marginTop: 6, color: "rgba(255,255,255,0.6)", fontSize: mobile ? 12 : 14 } }, "44 full-length tracks \xB7 9 collections \xB7 5 real-time audio-reactive visualizers")), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, COLLECTIONS.map((c) => /* @__PURE__ */ h("button", { key: c.id, onClick: () => setFilter(c.id), style: pill(filter === c.id, primary) }, c.label)))), /* @__PURE__ */ h(
+    "div",
+    {
+      ref: stageRef,
+      style: stageStyle,
+      onPointerMove: cinema ? bumpIdle : void 0,
+      onPointerDown: cinema ? bumpIdle : void 0
+    },
+    /* @__PURE__ */ h("canvas", { ref: canvasRef, style: { position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" } }),
+    /* @__PURE__ */ h("div", { style: { position: "absolute", top: 0, left: 0, right: 0, padding: mobile ? 10 : 16, display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, background: "linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0))", ...chromeFade } }, /* @__PURE__ */ h("div", { style: { minWidth: 0 } }, /* @__PURE__ */ h("div", { style: { fontSize: 10, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, COLLECTION_NAME[track.collection]), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 20 : 30, fontWeight: 700, textShadow: "0 0 24px " + primary + "aa", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, track.title), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 11 : 13, color: "rgba(255,255,255,0.7)" } }, track.subtitle), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 } }, [track.bpm + " BPM", track.key, track.lufs.toFixed(1) + " LUFS", fmtTime(track.durationSec)].map((b) => /* @__PURE__ */ h("span", { key: b, style: { fontSize: 10, padding: "3px 8px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.18)", background: "rgba(0,0,0,0.35)", letterSpacing: 0.5 } }, b)))), /* @__PURE__ */ h("div", { style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 } }, /* @__PURE__ */ h("button", { onClick: toggleCinema, style: pill(cinema, secondary) }, cinema ? "Exit Cinema (F)" : "Cinema (F)"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "flex-end", maxWidth: mobile ? 170 : 520 } }, ENGINES.map((en) => /* @__PURE__ */ h("button", { key: en.id, onClick: () => setEngineOverride(en.id), style: { ...pill(engine === en.id, primary), padding: mobile ? "4px 7px" : "5px 10px", fontSize: mobile ? 10 : 11 } }, en.key, mobile ? "" : " \xB7 " + en.label))))),
+    /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, bottom: cinema ? "18%" : mobile ? 118 : 126, display: "flex", justifyContent: "center", pointerEvents: "none", padding: "0 16px" } }, /* @__PURE__ */ h("div", { style: { opacity: lyric ? 1 : 0, transform: lyric ? "translateY(0)" : "translateY(8px)", transition: "opacity 450ms ease, transform 450ms ease", textAlign: "center", fontSize: mobile ? 18 : 28, fontWeight: 500, letterSpacing: mobile ? 1.5 : 3, color: "#fff", textShadow: "0 2px 18px rgba(0,0,0,0.9), 0 0 26px " + primary + "cc", maxWidth: 900 } }, lyric ? lyric[2] : "")),
+    /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, bottom: 0, padding: mobile ? "8px 10px 10px" : "12px 18px 14px", background: "linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0))", ...chromeFade } }, /* @__PURE__ */ h(
+      "div",
+      {
+        onPointerDown: onScrub,
+        style: { position: "relative", height: 18, cursor: "pointer", display: "flex", alignItems: "center", touchAction: "none" }
+      },
+      /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.14)", overflow: "hidden" } }, /* @__PURE__ */ h("div", { style: { width: progress * 100 + "%", height: "100%", background: "linear-gradient(90deg, " + secondary + ", " + primary + ")", boxShadow: "0 0 12px " + primary } })),
+      track.sections.map((s, i) => /* @__PURE__ */ h("div", { key: s[0] + i, title: s[0], style: { position: "absolute", left: s[1] / dur * 100 + "%", width: 2, height: 12, background: i === activeSection ? "#fff" : "rgba(255,255,255,0.45)", transform: "translateX(-1px)" } })),
+      /* @__PURE__ */ h("div", { style: { position: "absolute", left: progress * 100 + "%", width: 13, height: 13, borderRadius: 7, background: "#fff", transform: "translateX(-6px)", boxShadow: "0 0 12px " + primary } })
+    ), /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.65)", marginTop: 2 } }, /* @__PURE__ */ h("span", null, fmtTime(currentTime)), /* @__PURE__ */ h("span", { style: { color: primary } }, activeSection >= 0 ? track.sections[activeSection][0] : ""), /* @__PURE__ */ h("span", null, fmtTime(dur))), /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: mobile ? 6 : 10, marginTop: 6, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"), /* @__PURE__ */ h("button", { onClick: togglePlay, style: { ...iconBtn(true), width: 52, height: 52, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"), /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"), /* @__PURE__ */ h("button", { onClick: () => setShuffle((s) => !s), style: pill(shuffle, secondary) }, "Shuffle"), /* @__PURE__ */ h("button", { onClick: () => setLoop((s) => !s), style: pill(loop, secondary) }, "Loop"), /* @__PURE__ */ h("button", { onClick: () => setAutoAdvance((s) => !s), style: pill(autoAdvance, secondary) }, "Auto-next"), /* @__PURE__ */ h("label", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.7)" } }, "Vol", /* @__PURE__ */ h("input", { type: "range", min: 0, max: 1, step: 0.01, value: volume, onChange: (e) => setVolume(parseFloat(e.target.value)), style: { width: mobile ? 70 : 100, accentColor: primary } })))),
+    /* @__PURE__ */ h("div", { ref: audioWrapRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" } }, /* @__PURE__ */ h("audio", { key: "player", src: track.asset, preload: "metadata", crossOrigin: "anonymous", playsInline: true, ...{ playsinline: "true", "webkit-playsinline": "true" } }))
+  ), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ h("div", { style: { marginTop: 18, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.map((i) => {
+    const t = TRACKS[i];
+    const active = i === activeIdx;
+    return /* @__PURE__ */ h(
+      "div",
+      {
+        key: t.id,
+        onClick: () => selectTrack(i, true),
+        style: { display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 14, cursor: "pointer", border: "1px solid " + (active ? t.theme.primary : "rgba(255,255,255,0.08)"), background: active ? "linear-gradient(90deg, " + t.theme.primary + "2e, rgba(255,255,255,0.02))" : "rgba(255,255,255,0.03)", boxShadow: active ? "0 0 22px " + t.theme.primary + "44" : "none" }
+      },
+      /* @__PURE__ */ h("div", { style: { width: 44, height: 44, borderRadius: 12, flexShrink: 0, background: "radial-gradient(circle at 30% 30%, " + t.theme.secondary + ", " + t.theme.primary + " 55%, " + t.theme.bg + ")", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "#fff" } }, active && isPlaying ? "\u275A\u275A" : "\u25B6"),
+      /* @__PURE__ */ h("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ h("div", { style: { fontWeight: 600, fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, t.title), /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, COLLECTION_NAME[t.collection], " \xB7 ", t.subtitle)),
+      /* @__PURE__ */ h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, /* @__PURE__ */ h("div", null, t.bpm, " BPM"), /* @__PURE__ */ h("div", null, fmtTime(t.durationSec)))
+    );
+  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", "."))));
+}
+mountApp(App, document.getElementById("root"));
+
+
+/* iOS Safari: make sure the Web Audio context is running after any user gesture */
+(function () {
+  function unlock() {
+    var a = document.querySelector("audio");
+    if (!a) return;
+    var g = null;
+    try { g = graphs.get(a); } catch (e) {}
+    if (g && g.ctx && g.ctx.state !== "running") { try { g.ctx.resume().catch(function () {}); } catch (e) {} }
+  }
+  ["pointerdown", "touchend", "click", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, unlock, true);
+  });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) unlock(); });
+})();
+
+</script>
+</body>
+</html>
