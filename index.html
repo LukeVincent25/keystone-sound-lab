@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#05050a" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2305050a%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23ffd166%22>&#9835;</text></svg>" />
 <title>Keystone Sound Lab — Complete Catalog &amp; Live Visualizer</title>
 <style>
   html, body { margin: 0; padding: 0; background: #05050a; color: #f2f2f7; }
   body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
   button { -webkit-tap-highlight-color: transparent; }
   * { -webkit-tap-highlight-color: transparent; }
+  @keyframes ks-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,92,0.75); } 70% { box-shadow: 0 0 0 14px rgba(255,59,92,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,92,0); } }
+  .ks-rec { animation: ks-pulse 1.2s ease-out infinite; background: #ff3b5c !important; }
+  .ks-prompt:focus { border-color: rgba(255,255,255,0.4) !important; }
+  .ks-star:active, .ks-chip:active { transform: scale(0.96); }
 </style>
 </head>
 <body>
@@ -789,6 +794,280 @@ function drawScope(ctx, vs, f) {
   }
   ctx.globalCompositeOperation = "source-over";
 }
+
+/* ================= Keystone: ratings, voice prompts, taste profile ================= */
+var KS_FB_KEY = "keystone_feedback_v1";
+var KS_STAR_LABELS = ["", "1 Cut", "2 Meh", "3 Solid", "4 Fire", "5 Banger"];
+var KS_TAGS = ["Keep This Vibe", "More Like This", "Harder Drop", "Cleaner Vocals", "More Energy", "More Bass", "Switch Up Synths", "Too Repetitive"];
+var KS_POS_TAGS = ["Keep This Vibe", "More Like This"];
+function ksCleanEntry(e) {
+  var out = { rating: 0, tags: [], prompt: "" };
+  if (!e || typeof e !== "object") return out;
+  var r = parseInt(e.rating, 10);
+  if (r >= 1 && r <= 5) out.rating = r;
+  if (Array.isArray(e.tags)) out.tags = KS_TAGS.filter(function (t) { return e.tags.indexOf(t) >= 0; });
+  if (typeof e.prompt === "string") out.prompt = e.prompt;
+  if (typeof e.updatedAt === "string") out.updatedAt = e.updatedAt;
+  return out;
+}
+function ksIsEmpty(e) { return !e || (!e.rating && !(e.tags && e.tags.length) && !(e.prompt && e.prompt.trim())); }
+function ksHasNote(e) { return !!(e && ((e.prompt && e.prompt.trim()) || (e.tags && e.tags.length))); }
+function ksHasAny(e) { return !ksIsEmpty(e); }
+function ksNormalizeMap(obj) {
+  var out = {};
+  if (!obj || typeof obj !== "object") return out;
+  var src = obj.tracks && typeof obj.tracks === "object" ? obj.tracks : obj;
+  for (var k in src) {
+    if (!Object.prototype.hasOwnProperty.call(src, k)) continue;
+    var c = ksCleanEntry(src[k]);
+    if (!ksIsEmpty(c)) out[k] = c;
+  }
+  return out;
+}
+function ksLoadFeedback() {
+  try { var raw = localStorage.getItem(KS_FB_KEY); return raw ? ksNormalizeMap(JSON.parse(raw)) : {}; } catch (e) { return {}; }
+}
+function ksSaveFeedback(map) {
+  try { localStorage.setItem(KS_FB_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), tracks: map })); return true; } catch (e) { return false; }
+}
+function ksAppendText(base, add) {
+  add = (add || "").replace(/\s+/g, " ").trim();
+  if (!add) return base || "";
+  base = base || "";
+  if (!base.trim()) return add.charAt(0).toUpperCase() + add.slice(1);
+  var sep = /\s$/.test(base) ? "" : " ";
+  return base + sep + add;
+}
+function ksStars(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= n ? "\u2605" : "\u2606"; return s; }
+function ksCopyText(text) {
+  return new Promise(function (resolve) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        resolve(!!ok);
+      } catch (e) { resolve(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+    } else fallback();
+  });
+}
+function ksTrackLine(t, e) {
+  var parts = [];
+  parts.push(e.rating ? e.rating + "/5 (" + KS_STAR_LABELS[e.rating] + ")" : "unrated");
+  if (e.tags && e.tags.length) parts.push("tags: " + e.tags.join(", "));
+  return "- **" + t.title + "** \u2014 " + COLLECTION_NAME[t.collection] + " \u2014 " + t.subtitle + " \u2014 " + t.bpm + " BPM, " + t.key + " \u2014 " + parts.join(" \u2014 ");
+}
+function ksQuote(p) {
+  return p.trim().split(/\n/).map(function (l) { return "> " + l; }).join("\n");
+}
+function ksStats(fb) {
+  var rated = [], top = [], cut = [], queue = [], tagCounts = {}, chapters = {};
+  TRACKS.forEach(function (t) {
+    var e = fb[t.id];
+    if (!ksHasAny(e)) return;
+    queue.push({ t: t, e: e });
+    if (e.rating) {
+      rated.push({ t: t, e: e });
+      if (e.rating >= 4) top.push({ t: t, e: e });
+      if (e.rating <= 2) cut.push({ t: t, e: e });
+      var ch = chapters[t.collection] || (chapters[t.collection] = { n: 0, sum: 0, top: 0 });
+      ch.n++; ch.sum += e.rating; if (e.rating >= 4) ch.top++;
+    }
+    (e.tags || []).forEach(function (tg) { tagCounts[tg] = (tagCounts[tg] || 0) + 1; });
+  });
+  var byRating = function (a, b) { return b.e.rating - a.e.rating; };
+  top.sort(byRating); cut.sort(function (a, b) { return a.e.rating - b.e.rating; });
+  var tags = Object.keys(tagCounts).map(function (k) { return [k, tagCounts[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+  var avg = rated.length ? rated.reduce(function (s, x) { return s + x.e.rating; }, 0) / rated.length : 0;
+  return { rated: rated, top: top, cut: cut, queue: queue, tags: tags, chapters: chapters, avg: avg };
+}
+function ksBuildBrief(fb) {
+  var st = ksStats(fb);
+  var L = [];
+  L.push("# Keystone Sound Lab \u2014 My Taste & Feedback Brief");
+  L.push("");
+  L.push("Generated " + new Date().toLocaleString() + " \u00B7 " + st.queue.length + " of " + TRACKS.length + " songs have feedback \u00B7 " + st.rated.length + " rated" + (st.rated.length ? " (avg " + st.avg.toFixed(1) + "/5)" : ""));
+  L.push("");
+  L.push("## Task for Grok Bot");
+  L.push("Use my ratings, vibe tags and recorded change prompts below to (1) update the songs I gave notes on and (2) make new songs that match what I like. Lean toward my top-rated reference tracks and away from the songs I rated 1\u20132 stars. Keep the updated catalog on Keystone Sound Lab (GitHub Pages).");
+  L.push("");
+  L.push("## Taste summary");
+  L.push("");
+  L.push("### Top-rated reference tracks (4\u20135\u2605)");
+  if (st.top.length) st.top.forEach(function (x) { L.push(ksTrackLine(x.t, x.e)); }); else L.push("- (none yet)");
+  L.push("");
+  L.push("### Songs to cut or rework (1\u20132\u2605)");
+  if (st.cut.length) st.cut.forEach(function (x) { L.push(ksTrackLine(x.t, x.e)); }); else L.push("- (none)");
+  L.push("");
+  L.push("### Most-used vibe / change tags");
+  if (st.tags.length) st.tags.forEach(function (p) { L.push("- " + p[0] + ": " + p[1]); }); else L.push("- (none yet)");
+  L.push("");
+  L.push("### Rated chapters");
+  var chKeys = Object.keys(st.chapters);
+  if (chKeys.length) chKeys.forEach(function (c) { var ch = st.chapters[c]; L.push("- " + COLLECTION_NAME[c] + ": " + ch.n + " rated, avg " + (ch.sum / ch.n).toFixed(1) + "/5, " + ch.top + " at 4\u20135\u2605"); }); else L.push("- (none yet)");
+  L.push("");
+  L.push("## Recorded prompts & ratings queue");
+  if (!st.queue.length) L.push("(no feedback yet)");
+  st.queue.forEach(function (x, i) {
+    L.push("");
+    L.push("### " + (i + 1) + ". " + x.t.title);
+    L.push("- Collection: " + COLLECTION_NAME[x.t.collection]);
+    L.push("- Style: " + x.t.subtitle);
+    L.push("- File: " + x.t.asset.replace(/^\.\//, ""));
+    L.push("- Rating: " + (x.e.rating ? x.e.rating + "/5 \u2014 " + KS_STAR_LABELS[x.e.rating] : "unrated"));
+    L.push("- Tags: " + (x.e.tags && x.e.tags.length ? x.e.tags.join(", ") : "(none)"));
+    L.push("- Change prompt:");
+    L.push(x.e.prompt && x.e.prompt.trim() ? ksQuote(x.e.prompt) : "> (none recorded)");
+  });
+  L.push("");
+  return L.join("\n");
+}
+function ksBuildSongBrief(t, fb) {
+  var e = fb[t.id] || { rating: 0, tags: [], prompt: "" };
+  var st = ksStats(fb);
+  var L = [];
+  L.push("# Keystone Sound Lab \u2014 Change prompt for \"" + t.title + "\"");
+  L.push("");
+  L.push("- Collection: " + COLLECTION_NAME[t.collection]);
+  L.push("- Style: " + t.subtitle);
+  L.push("- Tempo / key: " + t.bpm + " BPM, " + t.key);
+  L.push("- File: " + t.asset.replace(/^\.\//, ""));
+  L.push("- My rating: " + (e.rating ? e.rating + "/5 \u2014 " + KS_STAR_LABELS[e.rating] : "unrated"));
+  L.push("- My tags: " + (e.tags && e.tags.length ? e.tags.join(", ") : "(none)"));
+  L.push("");
+  L.push("## What I want changed");
+  L.push(e.prompt && e.prompt.trim() ? ksQuote(e.prompt) : "> (no prompt recorded yet)");
+  L.push("");
+  var refs = st.top.filter(function (x) { return x.t.id !== t.id; }).slice(0, 5);
+  L.push("## My top-rated reference tracks");
+  if (refs.length) refs.forEach(function (x) { L.push(ksTrackLine(x.t, x.e)); }); else L.push("- (none yet)");
+  L.push("");
+  L.push("Please update this track (or make a new version) based on the prompt above, keeping what I rated highly.");
+  L.push("");
+  return L.join("\n");
+}
+
+function ksFeedbackPanel(p) {
+  var track = p.track, e = p.entry, mobile = p.mobile, primary = p.primary, secondary = p.secondary;
+  var gold = "#ffd166";
+  var card = { marginTop: 14, padding: mobile ? "14px 12px" : "18px 20px", borderRadius: 18, border: "1px solid " + primary + "55", background: "linear-gradient(160deg, " + primary + "1a, rgba(255,255,255,0.025) 60%)", boxShadow: "0 0 30px " + primary + "1f" };
+  var label = { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.55)" };
+  var smallBtn = function (active, color) { return { border: "1px solid " + (active ? color : "rgba(255,255,255,0.16)"), background: active ? color + "33" : "rgba(255,255,255,0.05)", color: active ? "#fff" : "rgba(255,255,255,0.8)", borderRadius: 999, padding: mobile ? "8px 11px" : "7px 13px", fontSize: mobile ? 12 : 12, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" }; };
+  var stars = [1, 2, 3, 4, 5].map(function (n) {
+    var on = e.rating >= n;
+    return h("button", { key: "star" + n, type: "button", className: "ks-star", "data-star": n, "aria-label": "Rate " + KS_STAR_LABELS[n], "aria-pressed": e.rating === n ? "true" : "false", onClick: function () { p.onRate(n); },
+      style: { flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: mobile ? "8px 2px 6px" : "8px 6px 6px", borderRadius: 14, cursor: "pointer", fontFamily: "inherit",
+        border: "1px solid " + (e.rating === n ? gold : "rgba(255,255,255,0.10)"), background: e.rating === n ? gold + "26" : on ? gold + "12" : "rgba(255,255,255,0.03)", transition: "all 160ms ease" } },
+      h("span", { style: { fontSize: mobile ? 30 : 34, lineHeight: 1, color: on ? gold : "rgba(255,255,255,0.28)", textShadow: on ? "0 0 16px " + gold + "aa" : "none" } }, on ? "\u2605" : "\u2606"),
+      h("span", { style: { fontSize: mobile ? 10 : 12, fontWeight: e.rating === n ? 700 : 500, color: on ? "#fff" : "rgba(255,255,255,0.55)", whiteSpace: "nowrap" } }, KS_STAR_LABELS[n]));
+  });
+  var chips = KS_TAGS.map(function (tg) {
+    var on = e.tags.indexOf(tg) >= 0;
+    return h("button", { key: tg, type: "button", className: "ks-chip", "data-tag": tg, "aria-pressed": on ? "true" : "false", onClick: function () { p.onToggleTag(tg); }, style: smallBtn(on, secondary) }, (on ? "\u2713 " : "") + tg);
+  });
+  var recBtn = h("button", { type: "button", id: "ks-record-btn", className: p.recording ? "ks-rec" : "", onClick: p.onToggleRecord, "aria-pressed": p.recording ? "true" : "false",
+    style: { display: "inline-flex", alignItems: "center", gap: 8, border: "1px solid " + (p.recording ? "#ff3b5c" : primary), background: p.recording ? "#ff3b5c" : primary + "44", color: "#fff", borderRadius: 999, padding: mobile ? "12px 18px" : "11px 20px", fontSize: mobile ? 15 : 15, fontWeight: 700, cursor: "pointer", fontFamily: "inherit", boxShadow: "0 0 18px " + (p.recording ? "#ff3b5c88" : primary + "55") } },
+    p.recording ? "\u23F9 Stop & Save Prompt" : "\uD83C\uDF99\uFE0F Record Prompt");
+  return h("section", { id: "ks-feedback", style: card },
+    h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" } },
+      h("div", { style: { minWidth: 0 } },
+        h("div", { style: { fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, "Rate this song"),
+        h("div", { style: { fontSize: mobile ? 16 : 18, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, track.title)),
+      h("div", { style: { display: "flex", alignItems: "center", gap: 8 } },
+        e.rating ? h("span", { style: { fontSize: 12, color: gold, fontWeight: 600 } }, ksStars(e.rating) + " " + KS_STAR_LABELS[e.rating]) : h("span", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)" } }, "Not rated yet"),
+        e.rating ? h("button", { type: "button", id: "ks-clear-rating", onClick: function () { p.onRate(0); }, style: { ...smallBtn(false, primary), padding: "4px 9px", fontSize: 11 } }, "Clear") : null,
+        h("span", { id: "ks-saved", style: { fontSize: 12, color: "#7CFC9A", opacity: p.savedFlash ? 1 : 0, transition: "opacity 300ms ease", minWidth: 44 } }, "\u2713 Saved"))),
+    h("div", { id: "ks-stars", role: "radiogroup", "aria-label": "Song rating", style: { display: "flex", gap: mobile ? 5 : 8, marginTop: 10 } }, stars),
+    h("div", { style: { ...label, marginTop: 14, marginBottom: 8 } }, "Quick vibe / change tags"),
+    h("div", { id: "ks-chips", style: { display: "flex", flexWrap: "wrap", gap: 7 } }, chips),
+    h("div", { style: { marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.08)" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: 10 } },
+        h("div", { style: { fontSize: 12, letterSpacing: 2.5, textTransform: "uppercase", color: secondary, fontWeight: 600 } }, "Feedback & Changes"),
+        h("span", { style: { fontSize: 11, color: "rgba(255,255,255,0.45)" } }, "Auto-saves on this device")),
+      h("div", { style: { display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" } }, recBtn,
+        p.recording ? h("span", { id: "ks-rec-status", style: { fontSize: 12, color: "#ff8fa3", display: "inline-flex", alignItems: "center", gap: 6 } }, h("span", { style: { width: 9, height: 9, borderRadius: 9, background: "#ff3b5c", display: "inline-block" } }), "Listening\u2026 speak what you want changed, then tap stop") : null),
+      p.recording || p.interim ? h("div", { id: "ks-interim", style: { marginTop: 8, padding: "8px 10px", borderRadius: 10, border: "1px dashed rgba(255,143,163,0.5)", fontSize: 14, color: "rgba(255,255,255,0.85)", fontStyle: "italic", minHeight: 20 } }, p.interim || "\u2026") : null,
+      p.speechTip ? h("div", { id: "ks-speech-tip", style: { marginTop: 8, fontSize: 12, color: "#ffd166" } }, p.speechTip) : null,
+      h("textarea", { id: "ks-prompt", className: "ks-prompt", value: e.prompt, placeholder: "What should we change about this track, or make more of?", rows: mobile ? 4 : 4, onInput: function (ev) { p.onPrompt(ev.target.value); },
+        style: { display: "block", width: "100%", boxSizing: "border-box", marginTop: 10, padding: "10px 12px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.16)", background: "rgba(0,0,0,0.35)", color: "#f2f2f7", fontFamily: "inherit", fontSize: 16, lineHeight: 1.45, resize: "vertical", outline: "none" } }),
+      h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 } },
+        h("button", { type: "button", id: "ks-copy-song", onClick: p.onCopySong, style: smallBtn(false, secondary) }, p.copiedSong ? "\u2713 Copied!" : "\uD83D\uDCCB Copy This Song's Prompt"),
+        h("button", { type: "button", id: "ks-open-taste", onClick: p.onOpenTaste, style: smallBtn(false, primary) }, "Taste & Feedback (" + p.feedbackCount + ")"))));
+}
+function ksFilterBar(p) {
+  var fb = p.fb;
+  var counts = { all: 0, bangers: 0, notes: 0, unrated: 0 };
+  p.baseIdx.forEach(function (i) {
+    var e = fb[TRACKS[i].id];
+    counts.all++;
+    if (e && e.rating >= 4) counts.bangers++;
+    if (ksHasNote(e)) counts.notes++;
+    if (!e || !e.rating) counts.unrated++;
+  });
+  var opts = [["all", "All"], ["bangers", "\u2605 4\u20135 Bangers"], ["notes", "Has Notes"], ["unrated", "Unrated"]];
+  return h("div", { id: "ks-filters", style: { marginTop: 18, marginBottom: 10, display: "flex", gap: 7, flexWrap: "wrap", alignItems: "center" } },
+    h("span", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginRight: 4 } }, "Show"),
+    opts.map(function (o) {
+      var on = p.value === o[0];
+      return h("button", { key: o[0], type: "button", className: "ks-filter", "data-filter": o[0], onClick: function () { p.onChange(o[0]); },
+        style: { border: "1px solid " + (on ? "#ffd166" : "rgba(255,255,255,0.14)"), background: on ? "#ffd16633" : "rgba(255,255,255,0.04)", color: on ? "#fff" : "rgba(255,255,255,0.72)", borderRadius: 999, padding: p.mobile ? "7px 11px" : "7px 13px", fontSize: p.mobile ? 12 : 12, cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap" } }, o[1] + " (" + counts[o[0]] + ")");
+    }));
+}
+function ksListBadges(e) {
+  if (!ksHasAny(e)) return null;
+  return h("div", { className: "ks-badges", style: { display: "flex", gap: 5, alignItems: "center", justifyContent: "flex-end", marginTop: 3 } },
+    e.rating ? h("span", { className: "ks-badge-rating", title: KS_STAR_LABELS[e.rating], style: { fontSize: 11, fontWeight: 700, color: "#ffd166", padding: "1px 6px", borderRadius: 999, border: "1px solid #ffd16666", background: "#ffd1661a", whiteSpace: "nowrap" } }, "\u2605 " + e.rating) : null,
+    ksHasNote(e) ? h("span", { className: "ks-badge-note", title: "Has notes", style: { fontSize: 12 } }, "\uD83D\uDCDD") : null);
+}
+function ksTasteDrawer(p) {
+  if (!p.open) return null;
+  var fb = p.fb, mobile = p.mobile, st = ksStats(fb), primary = p.primary, secondary = p.secondary;
+  var btn = function (accent) { return { border: "1px solid " + (accent || "rgba(255,255,255,0.18)"), background: accent ? accent + "3a" : "rgba(255,255,255,0.05)", color: "#fff", borderRadius: 12, padding: "11px 14px", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }; };
+  var sec = function (title, body) { return h("div", { style: { marginTop: 16 } }, h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, title), body); };
+  var row = function (x, key) {
+    return h("div", { key: key, className: "ks-queue-item", style: { padding: "10px 12px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", marginBottom: 8 } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center" } },
+        h("button", { type: "button", onClick: function () { p.onJump(x.t.id); }, style: { background: "none", border: "none", color: "#fff", fontWeight: 600, fontSize: 14, padding: 0, cursor: "pointer", textAlign: "left", fontFamily: "inherit" } }, x.t.title),
+        h("span", { style: { fontSize: 12, color: "#ffd166", whiteSpace: "nowrap" } }, x.e.rating ? ksStars(x.e.rating) + " " + KS_STAR_LABELS[x.e.rating] : "unrated")),
+      h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)", marginTop: 2 } }, COLLECTION_NAME[x.t.collection]),
+      x.e.tags.length ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 5, marginTop: 6 } }, x.e.tags.map(function (tg) { return h("span", { key: tg, style: { fontSize: 11, padding: "2px 8px", borderRadius: 999, border: "1px solid " + secondary + "66", color: "rgba(255,255,255,0.85)" } }, tg); })) : null,
+      x.e.prompt && x.e.prompt.trim() ? h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.85)", marginTop: 6, whiteSpace: "pre-wrap" } }, "\uD83D\uDCDD " + x.e.prompt.trim()) : null);
+  };
+  var chKeys = Object.keys(st.chapters);
+  return h("div", { id: "ks-drawer-backdrop", onClick: function (ev) { if (ev.target === ev.currentTarget) p.onClose(); }, style: { position: "fixed", inset: 0, zIndex: 10000, background: "rgba(0,0,0,0.62)", display: "flex", justifyContent: "flex-end" } },
+    h("aside", { id: "ks-drawer", role: "dialog", "aria-label": "Taste and feedback", style: { width: mobile ? "100%" : 480, maxWidth: "100%", height: "100%", overflowY: "auto", WebkitOverflowScrolling: "touch", background: "#0a0a14", borderLeft: "1px solid rgba(255,255,255,0.1)", padding: mobile ? "16px 14px 40px" : "22px 22px 40px", boxSizing: "border-box", color: "#f2f2f7" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 } },
+        h("div", null, h("div", { style: { fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, "Keystone Sound Lab"), h("div", { style: { fontSize: 22, fontWeight: 700 } }, "Taste & Feedback (" + st.queue.length + ")")),
+        h("button", { type: "button", id: "ks-drawer-close", "aria-label": "Close", onClick: p.onClose, style: { ...btn(), padding: "8px 12px" } }, "\u2715")),
+      h("div", { style: { display: "grid", gridTemplateColumns: "1fr", gap: 8, marginTop: 14 } },
+        h("button", { type: "button", id: "ks-copy-all", onClick: p.onCopyAll, style: { ...btn(primary), fontSize: 15, padding: "14px 14px" } }, p.copiedAll ? "\u2713 Copied! Paste it into Grok Bot chat" : "\uD83D\uDCCB Copy All Feedback for Grok Bot"),
+        h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
+          p.canShare ? h("button", { type: "button", id: "ks-share", onClick: p.onShare, style: btn() }, "\u21AA Share") : null,
+          h("button", { type: "button", id: "ks-export", onClick: p.onExport, style: btn() }, "\u2B07 Export JSON"),
+          h("button", { type: "button", id: "ks-import", onClick: p.onImportClick, style: btn() }, "\u2B06 Import JSON"),
+          h("input", { type: "file", id: "ks-import-file", accept: "application/json,.json", onChange: p.onImportFile, style: { display: "none" } }))),
+      p.status ? h("div", { id: "ks-drawer-status", style: { marginTop: 8, fontSize: 12, color: "#7CFC9A" } }, p.status) : null,
+      sec("Your Taste Summary", h("div", null,
+        h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.75)" } }, st.rated.length + " rated \u00B7 " + st.queue.length + " with feedback" + (st.rated.length ? " \u00B7 average " + st.avg.toFixed(1) + "/5" : "")),
+        h("div", { style: { marginTop: 10, fontWeight: 600, fontSize: 13 } }, "Top-rated songs (4\u20135\u2605)"),
+        st.top.length ? st.top.map(function (x) { return h("div", { key: x.t.id, style: { fontSize: 13, marginTop: 3 } }, h("span", { style: { color: "#ffd166" } }, "\u2605 " + x.e.rating), " ", x.t.title, h("span", { style: { color: "rgba(255,255,255,0.45)" } }, " \u00B7 " + COLLECTION_NAME[x.t.collection])); }) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "None yet"),
+        h("div", { style: { marginTop: 10, fontWeight: 600, fontSize: 13 } }, "Songs to cut (1\u20132\u2605)"),
+        st.cut.length ? st.cut.map(function (x) { return h("div", { key: x.t.id, style: { fontSize: 13, marginTop: 3 } }, h("span", { style: { color: "#ff6b81" } }, "\u2605 " + x.e.rating), " ", x.t.title); }) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "None"),
+        h("div", { style: { marginTop: 10, fontWeight: 600, fontSize: 13 } }, "Most-clicked tags"),
+        st.tags.length ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 } }, st.tags.map(function (tg) { return h("span", { key: tg[0], style: { fontSize: 12, padding: "3px 9px", borderRadius: 999, border: "1px solid " + secondary + "66" } }, tg[0] + " \u00D7" + tg[1]); })) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "None yet"),
+        h("div", { style: { marginTop: 10, fontWeight: 600, fontSize: 13 } }, "Rated chapters"),
+        chKeys.length ? chKeys.map(function (c) { var ch = st.chapters[c]; return h("div", { key: c, style: { fontSize: 13, marginTop: 3 } }, COLLECTION_NAME[c], h("span", { style: { color: "rgba(255,255,255,0.55)" } }, " \u00B7 " + ch.n + " rated \u00B7 avg " + (ch.sum / ch.n).toFixed(1) + "/5 \u00B7 " + ch.top + " bangers")); }) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "None yet"))),
+      sec("Recorded Prompts Queue (" + st.queue.length + ")", st.queue.length ? h("div", null, st.queue.map(function (x) { return row(x, x.t.id); })) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "Rate a song or record a prompt and it will show up here.")),
+      sec("Brief preview (what gets copied)", h("textarea", { id: "ks-brief-preview", readOnly: true, value: ksBuildBrief(fb), style: { width: "100%", boxSizing: "border-box", minHeight: 140, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", background: "rgba(0,0,0,0.35)", color: "rgba(255,255,255,0.8)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 10 } }))));
+}
+
 function App() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [engineOverride, setEngineOverride] = useState(null);
@@ -805,6 +1084,172 @@ function App() {
   const [audioLive, setAudioLive] = useState(false);
   const [vw, setVw] = useState(typeof window !== "undefined" ? window.innerWidth : 1200);
   const track = TRACKS[activeIdx];
+
+  const [fb, setFb] = useState(() => ksLoadFeedback());
+  const fbRef = useRef(fb);
+  fbRef.current = fb;
+  const [rateFilter, setRateFilter] = useState("all");
+  const [tasteOpen, setTasteOpen] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
+  const savedTimer = useRef(null);
+  const [recording, setRecording] = useState(false);
+  const [interim, setInterim] = useState("");
+  const [speechTip, setSpeechTip] = useState("");
+  const [copiedSong, setCopiedSong] = useState(false);
+  const [copiedAll, setCopiedAll] = useState(false);
+  const [drawerStatus, setDrawerStatus] = useState("");
+  const ksRec = useRef({ rec: null, want: false, trackId: null, interim: "", pausedAudio: false, restarts: 0 });
+  const ksFlashSaved = () => {
+    setSavedFlash(true);
+    if (savedTimer.current !== null) window.clearTimeout(savedTimer.current);
+    savedTimer.current = window.setTimeout(() => setSavedFlash(false), 1400);
+  };
+  const ksUpdate = (id, fn) => {
+    const prev = fbRef.current;
+    const cur = prev[id] || { rating: 0, tags: [], prompt: "" };
+    const next = { ...cur, ...fn(cur), updatedAt: new Date().toISOString() };
+    const copy = { ...prev };
+    if (ksIsEmpty(next)) delete copy[id]; else copy[id] = next;
+    fbRef.current = copy;
+    setFb(copy);
+    ksSaveFeedback(copy);
+    ksFlashSaved();
+  };
+  const ksStopRecording = (commit) => {
+    const st = ksRec.current;
+    st.want = false;
+    const rec = st.rec;
+    if (rec) { try { rec.stop(); } catch (e) {} }
+    if (commit !== false && st.interim && st.interim.trim() && st.trackId) {
+      const add = st.interim;
+      ksUpdate(st.trackId, (c) => ({ prompt: ksAppendText(c.prompt, add) }));
+    }
+    st.interim = "";
+    setInterim("");
+    setRecording(false);
+    if (st.pausedAudio) {
+      st.pausedAudio = false;
+      const el = findAudio();
+      if (el) el.play().catch(() => {});
+    }
+  };
+  const ksToggleRecord = () => {
+    const st = ksRec.current;
+    if (st.want || recording) { ksStopRecording(true); return; }
+    const w = window;
+    const SR = w.SpeechRecognition || w.webkitSpeechRecognition;
+    if (!SR) { setSpeechTip("Voice dictation isn't available in this browser. Use your iPhone keyboard mic or type here."); return; }
+    setSpeechTip("");
+    let rec;
+    try { rec = new SR(); } catch (e) { setSpeechTip("Voice dictation isn't available in this browser. Use your iPhone keyboard mic or type here."); return; }
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.lang = (navigator.language && navigator.language.indexOf("en") === 0) ? navigator.language : "en-US";
+    st.rec = rec;
+    st.want = true;
+    st.trackId = track.id;
+    st.interim = "";
+    st.restarts = 0;
+    rec.onresult = (ev) => {
+      let fin = "", inter = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const r = ev.results[i];
+        if (r.isFinal) fin += r[0].transcript + " "; else inter += r[0].transcript + " ";
+      }
+      if (fin.trim() && st.trackId) { const add = fin; ksUpdate(st.trackId, (c) => ({ prompt: ksAppendText(c.prompt, add) })); }
+      st.interim = inter;
+      setInterim(inter.trim());
+    };
+    rec.onerror = (ev) => {
+      const err = ev && ev.error;
+      if (err === "not-allowed" || err === "service-not-allowed" || err === "audio-capture") {
+        st.want = false;
+        setSpeechTip(err === "audio-capture" ? "No microphone found. Use your iPhone keyboard mic or type here." : "Mic access was denied. Use your iPhone keyboard mic or type here.");
+      } else if (err === "network") {
+        st.want = false;
+        setSpeechTip("Voice dictation couldn't connect. Use your iPhone keyboard mic or type here.");
+      }
+    };
+    rec.onend = () => {
+      if (st.want && st.restarts < 40) {
+        st.restarts++;
+        if (st.interim && st.interim.trim() && st.trackId) { const add = st.interim; st.interim = ""; setInterim(""); ksUpdate(st.trackId, (c) => ({ prompt: ksAppendText(c.prompt, add) })); }
+        try { rec.start(); return; } catch (e) { st.want = false; }
+      }
+      if (st.interim && st.interim.trim() && st.trackId) { const add = st.interim; ksUpdate(st.trackId, (c) => ({ prompt: ksAppendText(c.prompt, add) })); }
+      st.interim = "";
+      setInterim("");
+      st.want = false;
+      setRecording(false);
+      if (st.pausedAudio) { st.pausedAudio = false; const el = findAudio(); if (el) el.play().catch(() => {}); }
+    };
+    const a = findAudio();
+    if (a && !a.paused) { st.pausedAudio = true; try { a.pause(); } catch (e) {} } else st.pausedAudio = false;
+    try { rec.start(); setRecording(true); } catch (e) {
+      st.want = false;
+      setRecording(false);
+      setSpeechTip("Couldn't start voice dictation. Use your iPhone keyboard mic or type here.");
+    }
+  };
+  useEffect(() => {
+    const st = ksRec.current;
+    if ((st.want || recording) && st.trackId && st.trackId !== track.id) ksStopRecording(true);
+  }, [activeIdx]);
+  useEffect(() => {
+    return () => { const st = ksRec.current; st.want = false; if (st.rec) { try { st.rec.abort(); } catch (e) {} } };
+  }, []);
+  const ksCopySong = () => {
+    ksCopyText(ksBuildSongBrief(track, fbRef.current)).then((ok) => {
+      if (ok) { setCopiedSong(true); window.setTimeout(() => setCopiedSong(false), 1800); }
+      else setDrawerStatus("Copy failed");
+    });
+  };
+  const ksCopyAll = () => {
+    ksCopyText(ksBuildBrief(fbRef.current)).then((ok) => {
+      setDrawerStatus(ok ? "" : "Copy failed — long-press the brief preview below to copy it.");
+      if (ok) { setCopiedAll(true); window.setTimeout(() => setCopiedAll(false), 2200); }
+    });
+  };
+  const ksShare = () => {
+    const text = ksBuildBrief(fbRef.current);
+    if (navigator.share) {
+      navigator.share({ title: "Keystone Sound Lab — Taste & Feedback", text: text }).then(() => setDrawerStatus("Shared"), () => {});
+    }
+  };
+  const ksExport = () => {
+    try {
+      const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), tracks: fbRef.current }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "keystone_feedback_v1.json";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+      setDrawerStatus("Exported keystone_feedback_v1.json");
+    } catch (e) { setDrawerStatus("Export failed"); }
+  };
+  const ksImportClick = () => { const el = document.getElementById("ks-import-file"); if (el) el.click(); };
+  const ksImportFile = (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        const incoming = ksNormalizeMap(data);
+        const merged = { ...fbRef.current, ...incoming };
+        fbRef.current = merged; setFb(merged); ksSaveFeedback(merged);
+        setDrawerStatus("Imported feedback for " + Object.keys(incoming).length + " songs");
+      } catch (e) { setDrawerStatus("That file isn't a valid Keystone feedback backup."); }
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  };
+  const ksJump = (id) => {
+    const idx = TRACKS.findIndex((t) => t.id === id);
+    if (idx >= 0) { setFilter("all"); setRateFilter("all"); selectTrack(idx, false); }
+    setTasteOpen(false);
+    window.setTimeout(() => { const el = document.getElementById("ks-feedback"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+  };
   const engine = engineOverride != null ? engineOverride : track.defaultEngine;
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -1361,8 +1806,16 @@ function App() {
     transition: "opacity 500ms ease",
     pointerEvents: hideChrome ? "none" : "auto"
   };
-  const list = filteredIdx;
-  return /* @__PURE__ */ h("div", { style: { minHeight: "100vh", background: "radial-gradient(1200px 600px at 20% -10%, " + primary + "22, transparent 60%), radial-gradient(900px 500px at 90% 10%, " + secondary + "1a, transparent 60%), #05050a", color: "#f2f2f7", fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", padding: mobile ? "14px 10px 40px" : "28px 28px 60px", boxSizing: "border-box", transition: "background 800ms ease" } }, /* @__PURE__ */ h("div", { style: { maxWidth: 1280, margin: "0 auto" } }, /* @__PURE__ */ h("header", { style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginBottom: 16 } }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 4, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Keystone Sound Lab"), /* @__PURE__ */ h("h1", { style: { margin: 0, fontSize: mobile ? 24 : 36, fontWeight: 700, letterSpacing: -0.5 } }, "Complete Catalog & Live Visualizer"), /* @__PURE__ */ h("div", { style: { marginTop: 6, color: "rgba(255,255,255,0.6)", fontSize: mobile ? 12 : 14 } }, "44 full-length tracks \xB7 9 collections \xB7 5 real-time audio-reactive visualizers")), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, COLLECTIONS.map((c) => /* @__PURE__ */ h("button", { key: c.id, onClick: () => setFilter(c.id), style: pill(filter === c.id, primary) }, c.label)))), /* @__PURE__ */ h(
+  const list = filteredIdx.filter((i) => {
+    const e = fb[TRACKS[i].id];
+    if (rateFilter === "bangers") return !!(e && e.rating >= 4);
+    if (rateFilter === "notes") return ksHasNote(e);
+    if (rateFilter === "unrated") return !e || !e.rating;
+    return true;
+  });
+  const feedbackCount = TRACKS.filter((t) => ksHasAny(fb[t.id])).length;
+  const activeEntry = fb[track.id] || { rating: 0, tags: [], prompt: "" };
+  return /* @__PURE__ */ h("div", { style: { minHeight: "100vh", background: "radial-gradient(1200px 600px at 20% -10%, " + primary + "22, transparent 60%), radial-gradient(900px 500px at 90% 10%, " + secondary + "1a, transparent 60%), #05050a", color: "#f2f2f7", fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", padding: mobile ? "14px 10px 40px" : "28px 28px 60px", boxSizing: "border-box", transition: "background 800ms ease" } }, /* @__PURE__ */ h("div", { style: { maxWidth: 1280, margin: "0 auto" } }, /* @__PURE__ */ h("header", { style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginBottom: 16 } }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 4, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Keystone Sound Lab"), /* @__PURE__ */ h("h1", { style: { margin: 0, fontSize: mobile ? 24 : 36, fontWeight: 700, letterSpacing: -0.5 } }, "Complete Catalog & Live Visualizer"), /* @__PURE__ */ h("div", { style: { marginTop: 6, color: "rgba(255,255,255,0.6)", fontSize: mobile ? 12 : 14 } }, "44 full-length tracks \xB7 9 collections \xB7 5 real-time audio-reactive visualizers")), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { type: "button", id: "ks-taste-btn", onClick: () => setTasteOpen(true), style: { ...pill(tasteOpen || feedbackCount > 0, "#ffd166"), fontWeight: 700 } }, "★ Taste & Feedback (" + feedbackCount + ")"), COLLECTIONS.map((c) => /* @__PURE__ */ h("button", { key: c.id, onClick: () => setFilter(c.id), style: pill(filter === c.id, primary) }, c.label)))), /* @__PURE__ */ h(
     "div",
     {
       ref: stageRef,
@@ -1384,7 +1837,7 @@ function App() {
       /* @__PURE__ */ h("div", { style: { position: "absolute", left: progress * 100 + "%", width: 13, height: 13, borderRadius: 7, background: "#fff", transform: "translateX(-6px)", boxShadow: "0 0 12px " + primary } })
     ), /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.65)", marginTop: 2 } }, /* @__PURE__ */ h("span", null, fmtTime(currentTime)), /* @__PURE__ */ h("span", { style: { color: primary } }, activeSection >= 0 ? track.sections[activeSection][0] : ""), /* @__PURE__ */ h("span", null, fmtTime(dur))), /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: mobile ? 6 : 10, marginTop: 6, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"), /* @__PURE__ */ h("button", { onClick: togglePlay, style: { ...iconBtn(true), width: 52, height: 52, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"), /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"), /* @__PURE__ */ h("button", { onClick: () => setShuffle((s) => !s), style: pill(shuffle, secondary) }, "Shuffle"), /* @__PURE__ */ h("button", { onClick: () => setLoop((s) => !s), style: pill(loop, secondary) }, "Loop"), /* @__PURE__ */ h("button", { onClick: () => setAutoAdvance((s) => !s), style: pill(autoAdvance, secondary) }, "Auto-next"), /* @__PURE__ */ h("label", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.7)" } }, "Vol", /* @__PURE__ */ h("input", { type: "range", min: 0, max: 1, step: 0.01, value: volume, onChange: (e) => setVolume(parseFloat(e.target.value)), style: { width: mobile ? 70 : 100, accentColor: primary } })))),
     /* @__PURE__ */ h("div", { ref: audioWrapRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" } }, /* @__PURE__ */ h("audio", { key: "player", src: track.asset, preload: "metadata", crossOrigin: "anonymous", playsInline: true, ...{ playsinline: "true", "webkit-playsinline": "true" } }))
-  ), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ h("div", { style: { marginTop: 18, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.map((i) => {
+  ), /* @__PURE__ */ ksFeedbackPanel({ track: track, entry: activeEntry, mobile: mobile, primary: primary, secondary: secondary, savedFlash: savedFlash, recording: recording, interim: interim, speechTip: speechTip, copiedSong: copiedSong, feedbackCount: feedbackCount, onRate: (n) => ksUpdate(track.id, (c) => ({ rating: c.rating === n ? 0 : n })), onToggleTag: (tg) => ksUpdate(track.id, (c) => ({ tags: c.tags.indexOf(tg) >= 0 ? c.tags.filter((x) => x !== tg) : KS_TAGS.filter((x) => c.tags.indexOf(x) >= 0 || x === tg) })), onToggleRecord: ksToggleRecord, onPrompt: (v) => ksUpdate(track.id, () => ({ prompt: v })), onCopySong: ksCopySong, onOpenTaste: () => setTasteOpen(true) }), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ ksFilterBar({ fb: fb, baseIdx: filteredIdx, value: rateFilter, onChange: setRateFilter, mobile: mobile }), /* @__PURE__ */ h("div", { style: { marginTop: 0, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.length === 0 ? /* @__PURE__ */ h("div", { id: "ks-empty", style: { gridColumn: "1 / -1", padding: 18, textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 14 } }, "No songs match this filter yet.") : null, list.map((i) => {
     const t = TRACKS[i];
     const active = i === activeIdx;
     return /* @__PURE__ */ h(
@@ -1396,9 +1849,9 @@ function App() {
       },
       /* @__PURE__ */ h("div", { style: { width: 44, height: 44, borderRadius: 12, flexShrink: 0, background: "radial-gradient(circle at 30% 30%, " + t.theme.secondary + ", " + t.theme.primary + " 55%, " + t.theme.bg + ")", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "#fff" } }, active && isPlaying ? "\u275A\u275A" : "\u25B6"),
       /* @__PURE__ */ h("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ h("div", { style: { fontWeight: 600, fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, t.title), /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, COLLECTION_NAME[t.collection], " \xB7 ", t.subtitle)),
-      /* @__PURE__ */ h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, /* @__PURE__ */ h("div", null, t.bpm, " BPM"), /* @__PURE__ */ h("div", null, fmtTime(t.durationSec)))
+      /* @__PURE__ */ h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, /* @__PURE__ */ h("div", null, t.bpm, " BPM"), /* @__PURE__ */ h("div", null, fmtTime(t.durationSec)), ksListBadges(fb[t.id]))
     );
-  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", "."))));
+  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", ".")), /* @__PURE__ */ ksTasteDrawer({ open: tasteOpen, fb: fb, mobile: mobile, primary: primary, secondary: secondary, canShare: typeof navigator !== "undefined" && !!navigator.share, copiedAll: copiedAll, status: drawerStatus, onClose: () => setTasteOpen(false), onCopyAll: ksCopyAll, onShare: ksShare, onExport: ksExport, onImportClick: ksImportClick, onImportFile: ksImportFile, onJump: ksJump })));
 }
 mountApp(App, document.getElementById("root"));
 
