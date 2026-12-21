@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2305050a%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23ffd166%22>&#9835;</text></svg>" />
 <title>Keystone Sound Lab — Complete Catalog &amp; Live Visualizer</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #05050a; color: #f2f2f7; }
+  html, body { margin: 0; padding: 0; background: #05050a; color: #f2f2f7; overflow-x: hidden; }
   body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
   button { -webkit-tap-highlight-color: transparent; }
   * { -webkit-tap-highlight-color: transparent; }
@@ -16,6 +16,9 @@
   .ks-rec { animation: ks-pulse 1.2s ease-out infinite; background: #ff3b5c !important; }
   .ks-prompt:focus { border-color: rgba(255,255,255,0.4) !important; }
   .ks-star:active, .ks-chip:active { transform: scale(0.96); }
+  @keyframes ks-spin { to { transform: rotate(360deg); } }
+  .ks-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.25); border-top-color: currentColor; animation: ks-spin 0.7s linear infinite; display: inline-block; flex-shrink: 0; }
+  #ks-lp-toast .ks-spin { border-color: rgba(255,255,255,0.25); border-top-color: #fff; }
 </style>
 </head>
 <body>
@@ -997,6 +1000,10 @@ function ksFeedbackPanel(p) {
       p.speechTip ? h("div", { id: "ks-speech-tip", style: { marginTop: 8, fontSize: 12, color: "#ffd166" } }, p.speechTip) : null,
       h("textarea", { id: "ks-prompt", className: "ks-prompt", value: e.prompt, placeholder: "What should we change about this track, or make more of?", rows: mobile ? 4 : 4, onInput: function (ev) { p.onPrompt(ev.target.value); },
         style: { display: "block", width: "100%", boxSizing: "border-box", marginTop: 10, padding: "10px 12px", borderRadius: 12, border: "1px solid rgba(255,255,255,0.16)", background: "rgba(0,0,0,0.35)", color: "#f2f2f7", fontFamily: "inherit", fontSize: 16, lineHeight: 1.45, resize: "vertical", outline: "none" } }),
+      h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 } },
+        h("button", { type: "button", id: "ks-live-song", onClick: p.onSendLive, disabled: !!p.liveBusy, style: ksLpPrimaryBtn({ flex: mobile ? "1 1 100%" : "0 0 auto", opacity: p.liveBusy ? 0.75 : 1 }) },
+          p.liveBusy === "song" ? ksLpSpinner() : null, p.liveBusy === "song" ? "Sending…" : "⚡ Send Live to Grok Bot")),
+      ksLiveSyncBadge({ id: track.id, entry: e, sync: p.sync || {} }),
       h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 } },
         h("button", { type: "button", id: "ks-copy-song", onClick: p.onCopySong, style: smallBtn(false, secondary) }, p.copiedSong ? "\u2713 Copied!" : "\uD83D\uDCCB Copy This Song's Prompt"),
         h("button", { type: "button", id: "ks-open-taste", onClick: p.onOpenTaste, style: smallBtn(false, primary) }, "Taste & Feedback (" + p.feedbackCount + ")"))));
@@ -1038,7 +1045,8 @@ function ksTasteDrawer(p) {
         h("span", { style: { fontSize: 12, color: "#ffd166", whiteSpace: "nowrap" } }, x.e.rating ? ksStars(x.e.rating) + " " + KS_STAR_LABELS[x.e.rating] : "unrated")),
       h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)", marginTop: 2 } }, COLLECTION_NAME[x.t.collection]),
       x.e.tags.length ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 5, marginTop: 6 } }, x.e.tags.map(function (tg) { return h("span", { key: tg, style: { fontSize: 11, padding: "2px 8px", borderRadius: 999, border: "1px solid " + secondary + "66", color: "rgba(255,255,255,0.85)" } }, tg); })) : null,
-      x.e.prompt && x.e.prompt.trim() ? h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.85)", marginTop: 6, whiteSpace: "pre-wrap" } }, "\uD83D\uDCDD " + x.e.prompt.trim()) : null);
+      x.e.prompt && x.e.prompt.trim() ? h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.85)", marginTop: 6, whiteSpace: "pre-wrap" } }, "\uD83D\uDCDD " + x.e.prompt.trim()) : null,
+      (function () { var sy = (p.sync || {})[x.t.id]; if (sy && sy.sig === ksLpSig(x.e)) return h("div", { className: "ks-sync-badge", style: { fontSize: 11, color: "#7CFC9A", marginTop: 6 } }, "\u2705 Sent to Grok Bot \u00B7 " + ksLpTime(sy.sentAt)); if (sy) return h("div", { className: "ks-sync-badge", style: { fontSize: 11, color: "#ffd166", marginTop: 6 } }, "\u270F\uFE0F Changed since last send"); return h("div", { className: "ks-sync-badge", style: { fontSize: 11, color: "rgba(255,255,255,0.4)", marginTop: 6 } }, "Not sent yet"); })());
   };
   var chKeys = Object.keys(st.chapters);
   return h("div", { id: "ks-drawer-backdrop", onClick: function (ev) { if (ev.target === ev.currentTarget) p.onClose(); }, style: { position: "fixed", inset: 0, zIndex: 10000, background: "rgba(0,0,0,0.62)", display: "flex", justifyContent: "flex-end" } },
@@ -1047,6 +1055,12 @@ function ksTasteDrawer(p) {
         h("div", null, h("div", { style: { fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, "Keystone Sound Lab"), h("div", { style: { fontSize: 22, fontWeight: 700 } }, "Taste & Feedback (" + st.queue.length + ")")),
         h("button", { type: "button", id: "ks-drawer-close", "aria-label": "Close", onClick: p.onClose, style: { ...btn(), padding: "8px 12px" } }, "\u2715")),
       h("div", { style: { display: "grid", gridTemplateColumns: "1fr", gap: 8, marginTop: 14 } },
+        h("button", { type: "button", id: "ks-live-all", onClick: p.onSendLive, disabled: !!p.liveBusy, style: ksLpPrimaryBtn({ width: "100%", borderRadius: 12, padding: "14px 14px", opacity: p.liveBusy ? 0.75 : 1 }) },
+          p.liveBusy === "batch" ? ksLpSpinner() : null, p.liveBusy === "batch" ? "Sending…" : "⚡ Send Live to Grok Bot" + (p.pendingCount ? " (" + p.pendingCount + " new)" : "")),
+        h("div", { id: "ks-live-summary", style: { fontSize: 12, color: "rgba(255,255,255,0.6)", display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" } },
+          h("span", null, p.pendingCount ? p.pendingCount + " song" + (p.pendingCount === 1 ? "" : "s") + " not yet sent or changed since last send" : (st.queue.length ? "✅ All feedback sent to Grok Bot" : "Nothing to send yet")),
+          h("button", { type: "button", id: "ks-lp-settings-toggle", onClick: p.onToggleSettings, style: { background: "none", border: "none", color: "#7cc4ff", fontSize: 12, cursor: "pointer", padding: 0, fontFamily: "inherit" } }, "⚡ Live Pipe Settings" + (p.hasToken ? " · auto-send ON" : ""))),
+        p.settingsOpen ? ksLivePipeSettings(p.settings) : null,
         h("button", { type: "button", id: "ks-copy-all", onClick: p.onCopyAll, style: { ...btn(primary), fontSize: 15, padding: "14px 14px" } }, p.copiedAll ? "\u2713 Copied! Paste it into Grok Bot chat" : "\uD83D\uDCCB Copy All Feedback for Grok Bot"),
         h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } },
           p.canShare ? h("button", { type: "button", id: "ks-share", onClick: p.onShare, style: btn() }, "\u21AA Share") : null,
@@ -1067,6 +1081,194 @@ function ksTasteDrawer(p) {
       sec("Recorded Prompts Queue (" + st.queue.length + ")", st.queue.length ? h("div", null, st.queue.map(function (x) { return row(x, x.t.id); })) : h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.45)" } }, "Rate a song or record a prompt and it will show up here.")),
       sec("Brief preview (what gets copied)", h("textarea", { id: "ks-brief-preview", readOnly: true, value: ksBuildBrief(fb), style: { width: "100%", boxSizing: "border-box", minHeight: 140, fontSize: 12, fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", background: "rgba(0,0,0,0.35)", color: "rgba(255,255,255,0.8)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 10 } }))));
 }
+
+
+/* ================= Keystone Live Pipe (feedback -> GitHub Feedback Queue PR #1) ================= */
+var KS_LP_REPO = "LukeVincent25/keystone-sound-lab";
+var KS_LP_PR = 1;
+var KS_LP_TOKEN_KEY = "keystone_gh_token_v1";
+var KS_LP_SYNC_KEY = "keystone_live_sync_v1";
+var KS_LP_API = "https://api.github.com/repos/" + KS_LP_REPO;
+var KS_LP_PR_URL = "https://github.com/" + KS_LP_REPO + "/pull/" + KS_LP_PR;
+var KS_LP_NEW_COMMENT = KS_LP_PR_URL + "#new_comment_field";
+var KS_LP_TOKEN_PAGE = "https://github.com/settings/personal-access-tokens/new";
+function ksLpGetToken() { try { return (localStorage.getItem(KS_LP_TOKEN_KEY) || "").trim(); } catch (e) { return ""; } }
+function ksLpSetToken(t) { try { t = (t || "").trim(); if (t) localStorage.setItem(KS_LP_TOKEN_KEY, t); else localStorage.removeItem(KS_LP_TOKEN_KEY); return true; } catch (e) { return false; } }
+function ksLpLoadSync() { try { var o = JSON.parse(localStorage.getItem(KS_LP_SYNC_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+function ksLpSaveSync(m) { try { localStorage.setItem(KS_LP_SYNC_KEY, JSON.stringify(m)); } catch (e) {} }
+function ksLpSig(e) { e = e || {}; return JSON.stringify([e.rating || 0, (e.tags || []).slice().sort(), (e.prompt || "").trim()]); }
+function ksLpIsSynced(sync, id, e) { var s = sync && sync[id]; return !!(s && s.sig === ksLpSig(e)); }
+function ksLpPendingIds(fb, sync) {
+  var out = [];
+  TRACKS.forEach(function (t) { var e = fb[t.id]; if (ksHasAny(e) && !ksLpIsSynced(sync, t.id, e)) out.push(t.id); });
+  return out;
+}
+function ksLpTime(iso) {
+  try { var d = new Date(iso); return d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; }
+}
+function ksLpHeaders(token) {
+  var h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (token) h["Authorization"] = "Bearer " + token;
+  return h;
+}
+function ksLpPayload(scope, ids, fb, sync) {
+  var tracks = [];
+  ids.forEach(function (id) {
+    var t = null;
+    for (var i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) { t = TRACKS[i]; break; }
+    if (!t) return;
+    var e = fb[id] || { rating: 0, tags: [], prompt: "" };
+    tracks.push({
+      id: t.id, title: t.title, collection: COLLECTION_NAME[t.collection], style: t.subtitle, bpm: t.bpm, key: t.key,
+      file: t.asset.replace(/^\.\//, ""), rating: e.rating || 0, ratingLabel: e.rating ? KS_STAR_LABELS[e.rating] : "unrated",
+      tags: (e.tags || []).slice(), prompt: (e.prompt || "").trim(), updatedAt: e.updatedAt || null,
+      previouslySentAt: sync && sync[id] ? sync[id].sentAt : null
+    });
+  });
+  var st = ksStats(fb);
+  return {
+    type: "keystone-feedback", version: 1, scope: scope, sentAt: new Date().toISOString(),
+    source: "https://lukevincent25.github.io/keystone-sound-lab/",
+    tracks: tracks,
+    tasteContext: {
+      rated: st.rated.length, average: st.rated.length ? Number(st.avg.toFixed(2)) : null,
+      topRated: st.top.map(function (x) { return { id: x.t.id, title: x.t.title, rating: x.e.rating }; }),
+      cutOrRework: st.cut.map(function (x) { return { id: x.t.id, title: x.t.title, rating: x.e.rating }; }),
+      tagCounts: st.tags.map(function (p) { return { tag: p[0], count: p[1] }; })
+    }
+  };
+}
+function ksLpBuildComment(scope, ids, fb, sync) {
+  var p = ksLpPayload(scope, ids, fb, sync);
+  var L = [];
+  L.push("## \u26A1 Keystone Sound Lab live feedback \u2014 " + (scope === "song" ? "1 song" : p.tracks.length + " song" + (p.tracks.length === 1 ? "" : "s")));
+  L.push("");
+  L.push("Sent from Keystone Sound Lab on " + new Date().toLocaleString() + ". **Task for Grok Bot:** apply these ratings, vibe tags and change prompts to update the noted songs and make new songs in the styles rated highest.");
+  L.push("");
+  p.tracks.forEach(function (x, i) {
+    L.push("### " + (i + 1) + ". " + x.title + " \u2014 " + (x.rating ? ksStars(x.rating) + " " + x.ratingLabel : "unrated"));
+    L.push("- Track id: \x60" + x.id + "\x60 \u00B7 " + x.collection + " \u00B7 " + x.style + " \u00B7 " + x.bpm + " BPM, " + x.key);
+    L.push("- File: \x60" + x.file + "\x60");
+    L.push("- Tags: " + (x.tags.length ? x.tags.join(", ") : "(none)"));
+    L.push("- Change prompt:");
+    L.push(x.prompt ? ksQuote(x.prompt) : "> (none recorded)");
+    L.push("");
+  });
+  var tc = p.tasteContext;
+  L.push("**Taste context:** " + tc.rated + " rated" + (tc.average !== null ? " (avg " + tc.average + "/5)" : "") +
+    " \u00B7 top: " + (tc.topRated.length ? tc.topRated.slice(0, 6).map(function (x) { return x.title + " (" + x.rating + "\u2605)"; }).join(", ") : "none yet") +
+    " \u00B7 cut/rework: " + (tc.cutOrRework.length ? tc.cutOrRework.slice(0, 6).map(function (x) { return x.title + " (" + x.rating + "\u2605)"; }).join(", ") : "none"));
+  L.push("");
+  L.push("<details><summary>Machine-readable JSON</summary>");
+  L.push("");
+  L.push("\x60\x60\x60json");
+  L.push(JSON.stringify(p, null, 2));
+  L.push("\x60\x60\x60");
+  L.push("");
+  L.push("</details>");
+  L.push("");
+  return { text: L.join("\n"), payload: p };
+}
+function ksLpPost(token, text) {
+  return fetch(KS_LP_API + "/issues/" + KS_LP_PR + "/comments", {
+    method: "POST", headers: Object.assign(ksLpHeaders(token), { "Content-Type": "application/json" }),
+    body: JSON.stringify({ body: text })
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (j) {
+      if (r.status === 201) return { ok: true, url: j.html_url || KS_LP_PR_URL };
+      var msg = r.status === 401 ? "GitHub rejected the saved token (401). Open \u26A1 Live Pipe Settings and paste a fresh token."
+        : r.status === 403 || r.status === 404 ? "The saved token can\u2019t comment on this repo (" + r.status + "). It needs Pull requests: Read & write on keystone-sound-lab."
+        : "GitHub returned " + r.status + (j && j.message ? ": " + j.message : "");
+      return { ok: false, status: r.status, error: msg };
+    });
+  }, function () { return { ok: false, status: 0, error: "Network error \u2014 couldn\u2019t reach GitHub. Try again." }; });
+}
+function ksLpTest(token) {
+  token = (token || "").trim();
+  if (!token) return Promise.resolve({ ok: false, msg: "Paste a token first." });
+  return fetch(KS_LP_API, { headers: ksLpHeaders(token) }).then(function (r) {
+    if (r.status === 401) return { ok: false, msg: "\u274C Token rejected (401). Check you copied the whole token." };
+    if (!r.ok) return { ok: false, msg: "\u274C GitHub returned " + r.status + "." };
+    var perms = (r.headers.get("x-oauth-scopes") || "");
+    return fetch(KS_LP_API + "/pulls/" + KS_LP_PR, { headers: ksLpHeaders(token) }).then(function (r2) {
+      if (!r2.ok) return { ok: false, msg: "\u274C Token works but can\u2019t read PR #" + KS_LP_PR + " (" + r2.status + "). Give it access to keystone-sound-lab." };
+      return r2.json().then(function (pr) {
+        return { ok: true, msg: "\u2705 Connected \u2014 Feedback Queue PR #" + KS_LP_PR + " is " + pr.state + ". Ready to auto-send." + (perms ? " (scopes: " + perms + ")" : "") };
+      });
+    });
+  }, function () { return { ok: false, msg: "\u274C Network error reaching GitHub." }; });
+}
+
+function ksLpPrimaryBtn(extra) {
+  return Object.assign({ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, border: "1px solid #ffd166", background: "linear-gradient(90deg, #ffd166, #ff9f43)", color: "#1a1205", borderRadius: 999, padding: "12px 18px", fontSize: 15, fontWeight: 800, cursor: "pointer", fontFamily: "inherit", boxShadow: "0 0 20px rgba(255,209,102,0.35)", whiteSpace: "nowrap", maxWidth: "100%" }, extra || {});
+}
+function ksLpSpinner() { return h("span", { className: "ks-spin", "aria-hidden": "true" }); }
+
+function ksLiveSyncBadge(p) {
+  var e = p.entry;
+  if (!ksHasAny(e)) return null;
+  var s = p.sync[p.id];
+  if (s && s.sig === ksLpSig(e)) return h("div", { className: "ks-sync-state", "data-synced": "true", style: { fontSize: 12, color: "#7CFC9A", marginTop: 8 } }, "\u2705 Sent to Grok Bot \u00B7 " + ksLpTime(s.sentAt) + (s.manual ? " (posted via GitHub)" : ""));
+  if (s) return h("div", { className: "ks-sync-state", "data-synced": "changed", style: { fontSize: 12, color: "#ffd166", marginTop: 8 } }, "\u270F\uFE0F Changed since last send (" + ksLpTime(s.sentAt) + ") \u2014 send again to update");
+  return h("div", { className: "ks-sync-state", "data-synced": "false", style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 8 } }, "Not sent to Grok Bot yet");
+}
+
+function ksLivePipeSettings(p) {
+  var has = !!p.hasToken;
+  var inp = { flex: "1 1 160px", minWidth: 0, boxSizing: "border-box", padding: "10px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.18)", background: "rgba(0,0,0,0.4)", color: "#fff", fontSize: 16, fontFamily: "inherit", outline: "none" };
+  var b = function (accent) { return { border: "1px solid " + (accent || "rgba(255,255,255,0.18)"), background: accent ? accent + "33" : "rgba(255,255,255,0.05)", color: "#fff", borderRadius: 10, padding: "10px 12px", fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "inherit" }; };
+  return h("div", { id: "ks-lp-settings", style: { marginTop: 12, padding: 12, borderRadius: 14, border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.03)" } },
+    h("div", { style: { fontSize: 13, fontWeight: 700 } }, "\u26A1 Live Pipe Settings \u00B7 ", h("span", { id: "ks-lp-token-state", style: { color: has ? "#7CFC9A" : "#ffd166" } }, has ? "Auto-send ON" : "Auto-send OFF")),
+    h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.7)", marginTop: 6, lineHeight: 1.45 } },
+      "One-time 30s setup: ",
+      h("a", { href: KS_LP_TOKEN_PAGE, target: "_blank", rel: "noopener noreferrer", id: "ks-lp-token-link", style: { color: "#7cc4ff" } }, "create a fine-grained GitHub token"),
+      " \u2192 Repository access: Only select repositories \u2192 ", h("b", null, "keystone-sound-lab"), " \u2192 Permissions \u2192 ", h("b", null, "Pull requests: Read & write"), " \u2192 Generate, then paste it below."),
+    h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 } },
+      h("input", { id: "ks-lp-token-input", type: "password", autocomplete: "off", autocapitalize: "off", spellcheck: "false", placeholder: has ? "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (saved \u2014 paste to replace)" : "Paste GitHub token (github_pat_\u2026)", value: p.draft, onInput: function (ev) { p.onDraft(ev.target.value); }, style: inp }),
+      h("button", { type: "button", id: "ks-lp-save-token", onClick: p.onSave, style: b("#7CFC9A") }, "Save"),
+      h("button", { type: "button", id: "ks-lp-test", onClick: p.onTest, style: b("#7cc4ff") }, p.testing ? "Testing\u2026" : "Test Connection"),
+      has ? h("button", { type: "button", id: "ks-lp-forget", onClick: p.onForget, style: b() }, "Remove token") : null),
+    h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.45)", marginTop: 8 } }, "Stored only in this browser\u2019s localStorage on your device. Never added to the site or repo."),
+    p.testMsg ? h("div", { id: "ks-lp-test-msg", style: { fontSize: 12, marginTop: 6, color: p.testMsg.indexOf("\u2705") === 0 ? "#7CFC9A" : "#ffd166" } }, p.testMsg) : null,
+    h("div", { style: { fontSize: 12, marginTop: 8 } }, h("a", { href: KS_LP_PR_URL, target: "_blank", rel: "noopener noreferrer", style: { color: "rgba(255,255,255,0.6)" } }, "Open Feedback Queue PR #" + KS_LP_PR + " \u2197")));
+}
+
+function ksLiveModal(p) {
+  var m = p.modal;
+  if (!m) return null;
+  var b = function (accent) { return { display: "block", width: "100%", boxSizing: "border-box", textAlign: "left", border: "1px solid " + (accent || "rgba(255,255,255,0.18)"), background: accent ? accent + "22" : "rgba(255,255,255,0.05)", color: "#fff", borderRadius: 14, padding: "12px 14px", fontSize: 14, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" }; };
+  return h("div", { id: "ks-lp-modal-backdrop", onClick: function (ev) { if (ev.target === ev.currentTarget) p.onClose(); }, style: { position: "fixed", inset: 0, zIndex: 10050, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: 14, boxSizing: "border-box" } },
+    h("div", { id: "ks-lp-modal", role: "dialog", "aria-label": "Send live to Grok Bot", style: { width: "100%", maxWidth: 440, maxHeight: "92vh", overflowY: "auto", boxSizing: "border-box", background: "#0d0d18", border: "1px solid rgba(255,209,102,0.4)", borderRadius: 18, padding: 16, color: "#f2f2f7", boxShadow: "0 20px 60px rgba(0,0,0,0.6)" } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 } },
+        h("div", { style: { fontSize: 17, fontWeight: 800 } }, "\u26A1 Send Live to Grok Bot"),
+        h("button", { type: "button", id: "ks-lp-modal-close", "aria-label": "Close", onClick: p.onClose, style: { background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.15)", color: "#fff", borderRadius: 10, padding: "6px 10px", cursor: "pointer" } }, "\u2715")),
+      h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.65)", marginTop: 4 } }, m.label),
+      m.error ? h("div", { id: "ks-lp-modal-error", style: { marginTop: 10, fontSize: 12, color: "#ff8fa3" } }, m.error) : null,
+      h("button", { type: "button", id: "ks-lp-github-post", onClick: p.onGithubPost, style: Object.assign(b("#7cc4ff"), { marginTop: 12 }) },
+        "1\uFE0F\u20E3 1-Tap Post via GitHub ", h("span", { style: { fontWeight: 500, color: "rgba(255,255,255,0.65)" } }, "(no token needed)"),
+        h("div", { style: { fontWeight: 400, fontSize: 12, color: "rgba(255,255,255,0.65)", marginTop: 3 } }, "Copies your feedback and opens the Feedback Queue PR \u2014 paste into the comment box and tap Comment.")),
+      m.copied !== undefined && m.copied !== null ? h("div", { id: "ks-lp-copied", style: { fontSize: 12, marginTop: 6, color: m.copied ? "#7CFC9A" : "#ffd166" } },
+        m.copied ? "\u2713 Feedback copied to clipboard. " : "Couldn\u2019t auto-copy \u2014 long-press the text below to copy. ",
+        h("a", { href: KS_LP_NEW_COMMENT, target: "_blank", rel: "noopener noreferrer", id: "ks-lp-open-pr", style: { color: "#7cc4ff" } }, "Open PR #" + KS_LP_PR + " comment box \u2197")) : null,
+      m.copied !== undefined && m.copied !== null ? h("div", { style: { marginTop: 6 } },
+        h("textarea", { id: "ks-lp-fallback-text", readOnly: true, value: m.text, style: { width: "100%", boxSizing: "border-box", minHeight: 70, fontSize: 11, fontFamily: "ui-monospace, Menlo, monospace", background: "rgba(0,0,0,0.35)", color: "rgba(255,255,255,0.75)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 10, padding: 8 } }),
+        h("button", { type: "button", id: "ks-lp-mark-posted", onClick: p.onMarkPosted, style: { marginTop: 6, border: "1px solid rgba(124,252,154,0.5)", background: "rgba(124,252,154,0.1)", color: "#fff", borderRadius: 10, padding: "8px 12px", fontSize: 12, cursor: "pointer", fontFamily: "inherit" } }, "\u2713 I posted it on GitHub \u2014 mark as sent")) : null,
+      h("button", { type: "button", id: "ks-lp-enable-auto", onClick: p.onToggleSettings, style: Object.assign(b("#ffd166"), { marginTop: 10 }) },
+        "2\uFE0F\u20E3 Enable True 1-Tap Auto-Send ", h("span", { style: { fontWeight: 500, color: "rgba(255,255,255,0.65)" } }, "(30s one-time setup)"),
+        h("div", { style: { fontWeight: 400, fontSize: 12, color: "rgba(255,255,255,0.65)", marginTop: 3 } }, "Save a GitHub token once on this phone, then every tap posts straight to Grok Bot.")),
+      m.showSettings || p.forceSettings ? ksLivePipeSettings(p.settings) : null));
+}
+
+function ksLiveToast(p) {
+  var t = p.toast;
+  if (!t) return null;
+  var ok = t.kind !== "error";
+  return h("div", { id: "ks-lp-toast", role: "status", style: { position: "fixed", left: "50%", transform: "translateX(-50%)", bottom: "calc(18px + env(safe-area-inset-bottom, 0px))", zIndex: 10100, width: "calc(100% - 28px)", maxWidth: 440, boxSizing: "border-box", padding: "12px 14px", borderRadius: 14, background: ok ? "#0f2a1a" : "#2a0f16", border: "1px solid " + (ok ? "#7CFC9A" : "#ff6b81"), color: "#fff", boxShadow: "0 10px 30px rgba(0,0,0,0.5)", fontSize: 14, fontWeight: 600, display: "flex", alignItems: "center", gap: 10 } },
+    t.busy ? ksLpSpinner() : null,
+    h("div", { style: { flex: 1, minWidth: 0 } }, t.msg, t.url ? h("div", { style: { marginTop: 3, fontWeight: 500, fontSize: 12 } }, h("a", { id: "ks-lp-toast-link", href: t.url, target: "_blank", rel: "noopener noreferrer", style: { color: "#7cc4ff" } }, "View posted comment \u2197")) : null),
+    !t.busy ? h("button", { type: "button", "aria-label": "Dismiss", onClick: p.onClose, style: { background: "none", border: "none", color: "rgba(255,255,255,0.7)", fontSize: 16, cursor: "pointer" } }, "\u2715") : null);
+}
+/* ================= end Keystone Live Pipe ================= */
 
 function App() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -1098,6 +1300,18 @@ function App() {
   const [copiedSong, setCopiedSong] = useState(false);
   const [copiedAll, setCopiedAll] = useState(false);
   const [drawerStatus, setDrawerStatus] = useState("");
+  const [lpSync, setLpSync] = useState(() => ksLpLoadSync());
+  const lpSyncRef = useRef(lpSync);
+  lpSyncRef.current = lpSync;
+  const [lpHasToken, setLpHasToken] = useState(() => !!ksLpGetToken());
+  const [lpBusy, setLpBusy] = useState("");
+  const [lpToast, setLpToast] = useState(null);
+  const lpToastTimer = useRef(null);
+  const [lpModal, setLpModal] = useState(null);
+  const [lpSettingsOpen, setLpSettingsOpen] = useState(false);
+  const [lpDraft, setLpDraft] = useState("");
+  const [lpTesting, setLpTesting] = useState(false);
+  const [lpTestMsg, setLpTestMsg] = useState("");
   const ksRec = useRef({ rec: null, want: false, trackId: null, interim: "", pausedAudio: false, restarts: 0 });
   const ksFlashSaved = () => {
     setSavedFlash(true);
@@ -1210,6 +1424,81 @@ function App() {
       if (ok) { setCopiedAll(true); window.setTimeout(() => setCopiedAll(false), 2200); }
     });
   };
+  const lpShowToast = (t, ms) => {
+    setLpToast(t);
+    if (lpToastTimer.current !== null) window.clearTimeout(lpToastTimer.current);
+    lpToastTimer.current = null;
+    if (ms) lpToastTimer.current = window.setTimeout(() => setLpToast(null), ms);
+  };
+  const lpMarkSynced = (ids, url, manual) => {
+    const next = { ...lpSyncRef.current };
+    const now = new Date().toISOString();
+    ids.forEach((id) => { next[id] = { sig: ksLpSig(fbRef.current[id]), sentAt: now, url: url || KS_LP_PR_URL, manual: !!manual }; });
+    lpSyncRef.current = next;
+    setLpSync(next);
+    ksLpSaveSync(next);
+  };
+  const lpIdsFor = (scope) => {
+    if (scope === "song") return ksHasAny(fbRef.current[track.id]) ? [track.id] : [];
+    return lpIdsFor_batch();
+  };
+  const lpIdsFor_batch = () => {
+    const pend = ksLpPendingIds(fbRef.current, lpSyncRef.current);
+    if (pend.length) return pend;
+    return TRACKS.filter((t) => ksHasAny(fbRef.current[t.id])).map((t) => t.id);
+  };
+  const lpLabel = (scope, ids) => scope === "song" ? "Feedback for \u201C" + track.title + "\u201D" : ids.length + " song" + (ids.length === 1 ? "" : "s") + (ksLpPendingIds(fbRef.current, lpSyncRef.current).length ? " with new or changed feedback" : " (all already sent \u2014 resending everything)");
+  const lpSend = (scope) => {
+    if (lpBusy) return;
+    const ids = lpIdsFor(scope);
+    setLpToast(null);
+    if (!ids.length) { lpShowToast({ kind: "error", msg: scope === "song" ? "Rate this song or add a change prompt first." : "Rate a song or record a prompt first." }, 4000); return; }
+    const built = ksLpBuildComment(scope, ids, fbRef.current, lpSyncRef.current);
+    const token = ksLpGetToken();
+    if (!token) { setLpModal({ scope, ids, text: built.text, label: lpLabel(scope, ids), copied: null, showSettings: false, error: "" }); return; }
+    setLpBusy(scope);
+    lpShowToast({ busy: true, msg: "Sending to Grok Bot\u2026" });
+    ksLpPost(token, built.text).then((res) => {
+      setLpBusy("");
+      if (res.ok) {
+        lpMarkSynced(ids, res.url, false);
+        lpShowToast({ msg: "\u2705 Sent to Grok Bot \u2014 updates starting!", url: res.url }, 9000);
+      } else {
+        lpShowToast(null);
+        setLpModal({ scope, ids, text: built.text, label: lpLabel(scope, ids), copied: null, showSettings: res.status === 401 || res.status === 403 || res.status === 404, error: res.error });
+      }
+    });
+  };
+  const lpGithubPost = () => {
+    const m = lpModal;
+    if (!m) return;
+    try { window.open(KS_LP_NEW_COMMENT, "_blank"); } catch (e) {}
+    ksCopyText(m.text).then((ok) => setLpModal((cur) => cur ? { ...cur, copied: ok } : cur));
+  };
+  const lpMarkPosted = () => {
+    const m = lpModal;
+    if (!m) return;
+    lpMarkSynced(m.ids, KS_LP_PR_URL, true);
+    setLpModal(null);
+    lpShowToast({ msg: "\u2705 Marked as sent to Grok Bot", url: KS_LP_PR_URL }, 5000);
+  };
+  const lpSaveToken = () => {
+    const t = lpDraft.trim();
+    if (!t) { setLpTestMsg("Paste a token first."); return; }
+    ksLpSetToken(t);
+    setLpHasToken(true);
+    setLpDraft("");
+    setLpTestMsg("Saved on this device. Checking\u2026");
+    setLpTesting(true);
+    ksLpTest(t).then((r) => { setLpTesting(false); setLpTestMsg(r.msg + (r.ok && lpModal ? " Tap \u26A1 Send Live again to post." : "")); });
+  };
+  const lpTestToken = () => {
+    setLpTesting(true);
+    setLpTestMsg("");
+    ksLpTest(lpDraft.trim() || ksLpGetToken()).then((r) => { setLpTesting(false); setLpTestMsg(r.msg); });
+  };
+  const lpForgetToken = () => { ksLpSetToken(""); setLpHasToken(false); setLpDraft(""); setLpTestMsg("Token removed from this device."); };
+  const lpSettingsProps = { hasToken: lpHasToken, draft: lpDraft, testing: lpTesting, testMsg: lpTestMsg, onDraft: setLpDraft, onSave: lpSaveToken, onTest: lpTestToken, onForget: lpForgetToken };
   const ksShare = () => {
     const text = ksBuildBrief(fbRef.current);
     if (navigator.share) {
@@ -1837,7 +2126,7 @@ function App() {
       /* @__PURE__ */ h("div", { style: { position: "absolute", left: progress * 100 + "%", width: 13, height: 13, borderRadius: 7, background: "#fff", transform: "translateX(-6px)", boxShadow: "0 0 12px " + primary } })
     ), /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.65)", marginTop: 2 } }, /* @__PURE__ */ h("span", null, fmtTime(currentTime)), /* @__PURE__ */ h("span", { style: { color: primary } }, activeSection >= 0 ? track.sections[activeSection][0] : ""), /* @__PURE__ */ h("span", null, fmtTime(dur))), /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: mobile ? 6 : 10, marginTop: 6, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"), /* @__PURE__ */ h("button", { onClick: togglePlay, style: { ...iconBtn(true), width: 52, height: 52, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"), /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"), /* @__PURE__ */ h("button", { onClick: () => setShuffle((s) => !s), style: pill(shuffle, secondary) }, "Shuffle"), /* @__PURE__ */ h("button", { onClick: () => setLoop((s) => !s), style: pill(loop, secondary) }, "Loop"), /* @__PURE__ */ h("button", { onClick: () => setAutoAdvance((s) => !s), style: pill(autoAdvance, secondary) }, "Auto-next"), /* @__PURE__ */ h("label", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.7)" } }, "Vol", /* @__PURE__ */ h("input", { type: "range", min: 0, max: 1, step: 0.01, value: volume, onChange: (e) => setVolume(parseFloat(e.target.value)), style: { width: mobile ? 70 : 100, accentColor: primary } })))),
     /* @__PURE__ */ h("div", { ref: audioWrapRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" } }, /* @__PURE__ */ h("audio", { key: "player", src: track.asset, preload: "metadata", crossOrigin: "anonymous", playsInline: true, ...{ playsinline: "true", "webkit-playsinline": "true" } }))
-  ), /* @__PURE__ */ ksFeedbackPanel({ track: track, entry: activeEntry, mobile: mobile, primary: primary, secondary: secondary, savedFlash: savedFlash, recording: recording, interim: interim, speechTip: speechTip, copiedSong: copiedSong, feedbackCount: feedbackCount, onRate: (n) => ksUpdate(track.id, (c) => ({ rating: c.rating === n ? 0 : n })), onToggleTag: (tg) => ksUpdate(track.id, (c) => ({ tags: c.tags.indexOf(tg) >= 0 ? c.tags.filter((x) => x !== tg) : KS_TAGS.filter((x) => c.tags.indexOf(x) >= 0 || x === tg) })), onToggleRecord: ksToggleRecord, onPrompt: (v) => ksUpdate(track.id, () => ({ prompt: v })), onCopySong: ksCopySong, onOpenTaste: () => setTasteOpen(true) }), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ ksFilterBar({ fb: fb, baseIdx: filteredIdx, value: rateFilter, onChange: setRateFilter, mobile: mobile }), /* @__PURE__ */ h("div", { style: { marginTop: 0, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.length === 0 ? /* @__PURE__ */ h("div", { id: "ks-empty", style: { gridColumn: "1 / -1", padding: 18, textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 14 } }, "No songs match this filter yet.") : null, list.map((i) => {
+  ), /* @__PURE__ */ ksFeedbackPanel({ track: track, entry: activeEntry, mobile: mobile, primary: primary, secondary: secondary, savedFlash: savedFlash, recording: recording, interim: interim, speechTip: speechTip, copiedSong: copiedSong, feedbackCount: feedbackCount, onRate: (n) => ksUpdate(track.id, (c) => ({ rating: c.rating === n ? 0 : n })), onToggleTag: (tg) => ksUpdate(track.id, (c) => ({ tags: c.tags.indexOf(tg) >= 0 ? c.tags.filter((x) => x !== tg) : KS_TAGS.filter((x) => c.tags.indexOf(x) >= 0 || x === tg) })), onToggleRecord: ksToggleRecord, onPrompt: (v) => ksUpdate(track.id, () => ({ prompt: v })), onCopySong: ksCopySong, onSendLive: () => lpSend("song"), liveBusy: lpBusy, sync: lpSync, onOpenTaste: () => setTasteOpen(true) }), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ ksFilterBar({ fb: fb, baseIdx: filteredIdx, value: rateFilter, onChange: setRateFilter, mobile: mobile }), /* @__PURE__ */ h("div", { style: { marginTop: 0, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.length === 0 ? /* @__PURE__ */ h("div", { id: "ks-empty", style: { gridColumn: "1 / -1", padding: 18, textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 14 } }, "No songs match this filter yet.") : null, list.map((i) => {
     const t = TRACKS[i];
     const active = i === activeIdx;
     return /* @__PURE__ */ h(
@@ -1851,7 +2140,9 @@ function App() {
       /* @__PURE__ */ h("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ h("div", { style: { fontWeight: 600, fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, t.title), /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, COLLECTION_NAME[t.collection], " \xB7 ", t.subtitle)),
       /* @__PURE__ */ h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, /* @__PURE__ */ h("div", null, t.bpm, " BPM"), /* @__PURE__ */ h("div", null, fmtTime(t.durationSec)), ksListBadges(fb[t.id]))
     );
-  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", ".")), /* @__PURE__ */ ksTasteDrawer({ open: tasteOpen, fb: fb, mobile: mobile, primary: primary, secondary: secondary, canShare: typeof navigator !== "undefined" && !!navigator.share, copiedAll: copiedAll, status: drawerStatus, onClose: () => setTasteOpen(false), onCopyAll: ksCopyAll, onShare: ksShare, onExport: ksExport, onImportClick: ksImportClick, onImportFile: ksImportFile, onJump: ksJump })));
+  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", ".")), /* @__PURE__ */ ksTasteDrawer({ open: tasteOpen, fb: fb, mobile: mobile, primary: primary, secondary: secondary, canShare: typeof navigator !== "undefined" && !!navigator.share, copiedAll: copiedAll, status: drawerStatus, onClose: () => setTasteOpen(false), onCopyAll: ksCopyAll, onShare: ksShare, onExport: ksExport, onImportClick: ksImportClick, onImportFile: ksImportFile, onJump: ksJump, sync: lpSync, liveBusy: lpBusy, hasToken: lpHasToken, pendingCount: ksLpPendingIds(fb, lpSync).length, settingsOpen: lpSettingsOpen, onSendLive: () => lpSend("batch"), onToggleSettings: () => setLpSettingsOpen((v) => !v), settings: lpSettingsProps })),
+    ksLiveModal({ modal: lpModal, onClose: () => setLpModal(null), onGithubPost: lpGithubPost, onMarkPosted: lpMarkPosted, onToggleSettings: () => setLpModal((cur) => cur ? { ...cur, showSettings: !cur.showSettings } : cur), settings: lpSettingsProps }),
+    ksLiveToast({ toast: lpToast, onClose: () => setLpToast(null) }));
 }
 mountApp(App, document.getElementById("root"));
 
