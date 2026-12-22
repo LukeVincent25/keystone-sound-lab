@@ -1,0 +1,182 @@
+{
+  "id": "rave_bp_06_jungle_liquid_neuro",
+  "title": "Obsidian Canopy",
+  "genre": "Dark Atmospheric Jungle \u00d7 Liquid-Neuro Roller",
+  "bpm": 170,
+  "key": "C natural_minor",
+  "structure_archetype": "Mist Intro \u2192 Amen Fakeout \u2192 Liquid Roller \u2192 Neuro Reese Drop \u2192 Half-Time Vacuum",
+  "total_bars": 128,
+  "duration_sec": 180.71,
+  "recommended_engines": [
+    "Internal Reese + notch engine",
+    "FluidSynth (lush string/pad bed)",
+    "Sliced jungle break kit"
+  ],
+  "vocal_rule": "100% pure instrumental",
+  "motifs_count": 4,
+  "pauses": [
+    {
+      "name": "intro_vacuum",
+      "start_bar": 15,
+      "start_beat": 61.5,
+      "dur_beats": 2.5,
+      "dur_sec": 0.882,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "fakeout_stop",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "drop_pocket",
+      "start_bar": 47,
+      "start_beat": 190.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "pre_drop2_dead_air",
+      "start_bar": 79,
+      "start_beat": 317.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.059,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "finale_tape_stop",
+      "start_bar": 103,
+      "start_beat": 414.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "tape_stop"
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_06_jungle_liquid_neuro.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 1504,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 409,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 409,
+      "cc_events": 2994
+    },
+    "chords_pad": {
+      "notes": 244,
+      "cc_events": 0
+    },
+    "lead_melody": {
+      "notes": 394,
+      "cc_events": 3008
+    },
+    "counter_melody": {
+      "notes": 157,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "mist_pad_intro",
+      "bars": 16,
+      "energy": 0.38,
+      "motif": "B",
+      "prog": "dark",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "amen_fakeout_roller",
+      "bars": 16,
+      "energy": 0.82,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "halftime_dubstep",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "liquid_jungle_drop",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "underwater_break",
+      "bars": 16,
+      "energy": 0.42,
+      "motif": "B",
+      "prog": "dark",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "neuro_reese_drop_2",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "main",
+      "mod_root": "Eb",
+      "mod_scale": "natural_minor",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "canopy_outro",
+      "bars": 16,
+      "energy": 0.48,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ],
+  "rig": "jungle_reese",
+  "site": {
+    "id": "v4-06",
+    "filename": "06_obsidian_canopy_jungle_reese.mp3",
+    "theme": {
+      "primary": "#84cc16",
+      "secondary": "#22d3ee",
+      "bg": "#050904"
+    },
+    "defaultEngine": "tunnel",
+    "collection": "v4_rave"
+  },
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

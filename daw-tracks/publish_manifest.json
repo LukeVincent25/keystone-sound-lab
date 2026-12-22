@@ -1,0 +1,1103 @@
+{
+  "audioDir": "daw-tracks/renders",
+  "tracks": [
+    {
+      "id": "rave_bp_01_hard_techno",
+      "title": "Cathode Ritual",
+      "genre": "Hard Acid Techno \u00d7 Schranz Warehouse",
+      "bpm": 148,
+      "key": "F phrygian",
+      "structure_archetype": "Cold-Drop Opener \u2192 Industrial Strip-Back \u2192 Fakeout Slam \u2192 Phrygian Peak",
+      "total_bars": 96,
+      "duration_sec": 155.7,
+      "recommended_engines": [
+        "Surge XT (303 Acid + Rumble Sub)",
+        "Odin2 (Industrial FM Hoovers)",
+        "Real 909/Schranz Kit"
+      ],
+      "vocal_rule": "100% pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "opener_pocket_cut",
+          "start_bar": 15,
+          "start_beat": 62.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.811,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "pre_drop_vacuum",
+          "start_bar": 47,
+          "start_beat": 189.5,
+          "dur_beats": 2.5,
+          "dur_sec": 1.014,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "fakeout_stop_and_slam",
+          "start_bar": 56,
+          "start_beat": 224.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.811,
+          "style": "fakeout_stop"
+        },
+        {
+          "name": "final_peak_breath",
+          "start_bar": 71,
+          "start_beat": 286.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.811,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_01_hard_techno.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 1061,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 471,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 471,
+          "cc_events": 2102
+        },
+        "chords_pad": {
+          "notes": 124,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 295,
+          "cc_events": 2256
+        },
+        "counter_melody": {
+          "notes": 94,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "cold_drop_opener",
+          "bars": 16,
+          "energy": 0.9,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "stripback_groove",
+          "bars": 16,
+          "energy": 0.65,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": true
+        },
+        {
+          "name": "phrygian_tension_break",
+          "bars": 16,
+          "energy": 0.45,
+          "motif": "B",
+          "prog": "tension",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "fakeout_slam_drop",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "warehouse_outro",
+          "bars": 16,
+          "energy": 0.55,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        }
+      ],
+      "rig": "acid_techno",
+      "site": {
+        "id": "v4-01",
+        "filename": "01_cathode_ritual_acid_techno.mp3",
+        "theme": {
+          "primary": "#ff2d55",
+          "secondary": "#ffe66d",
+          "bg": "#090407"
+        },
+        "defaultEngine": "tunnel",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/01_cathode_ritual_acid_techno.mp3",
+      "lufs": -10.4,
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -6.7,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.43,
+        "pauses": 4,
+        "evolutionHz": 430.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "rave_bp_02_neuro_dancefloor_dnb",
+      "title": "Kinetic Fracture",
+      "genre": "Neurofunk \u00d7 Melodic Dancefloor DnB",
+      "bpm": 174,
+      "key": "E natural_minor",
+      "structure_archetype": "Atmospheric Intro \u2192 Half-Time Fakeout \u2192 174 Double-Time Neuro Drop \u2192 Relative-Major Lift",
+      "total_bars": 128,
+      "duration_sec": 176.6,
+      "recommended_engines": [
+        "Vital / Surge XT (Morphing Reese + Neuro Foghorn)",
+        "FluidSynth (Grand Piano Breakdown)",
+        "Layered DnB Break Kit"
+      ],
+      "vocal_rule": "Optional 1-bar natural human whisper strictly in pre-drop vacuum (0 st shift), else pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "fakeout_pre_drop_vacuum",
+          "start_bar": 15,
+          "start_beat": 61.0,
+          "dur_beats": 3.0,
+          "dur_sec": 1.034,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "double_time_switch_cut",
+          "start_bar": 31,
+          "start_beat": 126.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.69,
+          "style": "fakeout_stop"
+        },
+        {
+          "name": "drop1_mid_pocket",
+          "start_bar": 47,
+          "start_beat": 190.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.69,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "drop2_modulation_vacuum",
+          "start_bar": 79,
+          "start_beat": 317.0,
+          "dur_beats": 3.0,
+          "dur_sec": 1.034,
+          "style": "vacuum_pre_drop"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_02_neuro_dancefloor_dnb.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 1514,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 475,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 475,
+          "cc_events": 2874
+        },
+        "chords_pad": {
+          "notes": 216,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 504,
+          "cc_events": 3008
+        },
+        "counter_melody": {
+          "notes": 159,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "piano_atmo_intro",
+          "bars": 16,
+          "energy": 0.4,
+          "motif": "B",
+          "prog": "main",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": false,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "halftime_fakeout_drop",
+          "bars": 16,
+          "energy": 0.85,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "halftime_dubstep",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "neuro_174_drop_1",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "dnb_two_step",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "liquid_breakdown",
+          "bars": 16,
+          "energy": 0.45,
+          "motif": "B",
+          "prog": "lift",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "euphoric_neuro_drop_2",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "lift",
+          "mod_root": "G",
+          "mod_scale": "major",
+          "drum_mode": "dnb_two_step",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "roller_outro",
+          "bars": 16,
+          "energy": 0.5,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "dnb_two_step",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        }
+      ],
+      "rig": "jumpup_dnb",
+      "site": {
+        "id": "v4-02",
+        "filename": "02_kinetic_fracture_neuro_dnb.mp3",
+        "theme": {
+          "primary": "#00f5d4",
+          "secondary": "#7c5cff",
+          "bg": "#04090a"
+        },
+        "defaultEngine": "matrix",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/02_kinetic_fracture_neuro_dnb.mp3",
+      "lufs": -10.5,
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -3.9,
+        "subCorr": 0.998,
+        "stereoWidthHi": 0.43,
+        "pauses": 4,
+        "evolutionHz": 442.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "rave_bp_03_color_bass_dubstep",
+      "title": "Prism Leviathan",
+      "genre": "Melodic Color-Bass \u00d7 Heavy Festival Dubstep",
+      "bpm": 146,
+      "key": "D harmonic_minor",
+      "structure_archetype": "Call-and-Response Bass Solo \u2192 Heavy Halftime \u2192 Harp/Choir Bridge \u2192 Melodic Color-Bass Finale",
+      "total_bars": 88,
+      "duration_sec": 144.7,
+      "recommended_engines": [
+        "Surge XT (Comb-Resonator Color Bass + Wavetable Growls)",
+        "FluidSynth (Concert Harp + Brass)",
+        "Heavy Sub/Snare Kit"
+      ],
+      "vocal_rule": "100% pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "pre_solo_breath",
+          "start_bar": 11,
+          "start_beat": 46.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.822,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "pre_drop1_dead_air",
+          "start_bar": 15,
+          "start_beat": 61.5,
+          "dur_beats": 2.5,
+          "dur_sec": 1.027,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "drop1_bar8_pocket",
+          "start_bar": 23,
+          "start_beat": 94.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.822,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "drop2_tape_stop",
+          "start_bar": 55,
+          "start_beat": 221.0,
+          "dur_beats": 3.0,
+          "dur_sec": 1.233,
+          "style": "tape_stop"
+        },
+        {
+          "name": "finale_fakeout_cut",
+          "start_bar": 67,
+          "start_beat": 270.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.822,
+          "style": "fakeout_stop"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_03_color_bass_dubstep.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 681,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 300,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 300,
+          "cc_events": 1902
+        },
+        "chords_pad": {
+          "notes": 189,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 345,
+          "cc_events": 2068
+        },
+        "counter_melody": {
+          "notes": 118,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "harp_tension_intro",
+          "bars": 12,
+          "energy": 0.42,
+          "motif": "B",
+          "prog": "main",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": false,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "bass_solo_call_response",
+          "bars": 4,
+          "energy": 0.82,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "none",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        },
+        {
+          "name": "heavy_halftime_drop_1",
+          "bars": 24,
+          "energy": 1.0,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "halftime_dubstep",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "orchestral_color_bridge",
+          "bars": 16,
+          "energy": 0.48,
+          "motif": "B",
+          "prog": "color",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "color_bass_finale",
+          "bars": 24,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "color",
+          "drum_mode": "halftime_dubstep",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "sub_decay_outro",
+          "bars": 8,
+          "energy": 0.35,
+          "motif": "B",
+          "prog": "main",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        }
+      ],
+      "rig": "color_bass",
+      "site": {
+        "id": "v4-03",
+        "filename": "03_prism_leviathan_color_bass.mp3",
+        "theme": {
+          "primary": "#c77dff",
+          "secondary": "#80ffdb",
+          "bg": "#07040e"
+        },
+        "defaultEngine": "nebula",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/03_prism_leviathan_color_bass.mp3",
+      "lufs": -10.5,
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -6.7,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.42,
+        "pauses": 5,
+        "evolutionHz": 354.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "rave_bp_04_peak_melodic_house",
+      "title": "Mirage Afterhours",
+      "genre": "Peak-Time Melodic Tech-House \u00d7 Acid Groove",
+      "bpm": 128,
+      "key": "A dorian",
+      "structure_archetype": "3-Act Progressive Journey (Hypnotic Groove \u2192 Bass-Only Strip \u2192 Euphoric Dorian Peak)",
+      "total_bars": 96,
+      "duration_sec": 180.0,
+      "recommended_engines": [
+        "Dexed (FM Pluck + Rhodes)",
+        "Surge XT (Moog Sub + Juno Chorus Pad)",
+        "909/Shaker House Kit"
+      ],
+      "vocal_rule": "100% pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "strip_entry_cut",
+          "start_bar": 15,
+          "start_beat": 63.0,
+          "dur_beats": 1.0,
+          "dur_sec": 0.469,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "act2_slam_vacuum",
+          "start_bar": 23,
+          "start_beat": 94.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.938,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "act3_peak_dead_air",
+          "start_bar": 63,
+          "start_beat": 253.5,
+          "dur_beats": 2.5,
+          "dur_sec": 1.172,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "peak_bar16_pocket",
+          "start_bar": 79,
+          "start_beat": 318.5,
+          "dur_beats": 1.5,
+          "dur_sec": 0.703,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_04_peak_melodic_house.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 1249,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 457,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 457,
+          "cc_events": 2070
+        },
+        "chords_pad": {
+          "notes": 180,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 370,
+          "cc_events": 2256
+        },
+        "counter_melody": {
+          "notes": 119,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "act1_hypnotic_club_groove",
+          "bars": 16,
+          "energy": 0.72,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "act2_bass_only_strip",
+          "bars": 8,
+          "energy": 0.6,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "minimal_perc",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        },
+        {
+          "name": "act2_acid_lock",
+          "bars": 24,
+          "energy": 0.92,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "act3_dorian_bloom",
+          "bars": 16,
+          "energy": 0.48,
+          "motif": "B",
+          "prog": "peak",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "act3_euphoric_peak",
+          "bars": 24,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "peak",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "dj_mix_outro",
+          "bars": 8,
+          "energy": 0.55,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        }
+      ],
+      "rig": "tech_house",
+      "site": {
+        "id": "v4-04",
+        "filename": "04_mirage_afterhours_tech_house.mp3",
+        "theme": {
+          "primary": "#f4a261",
+          "secondary": "#2a9d8f",
+          "bg": "#0a0704"
+        },
+        "defaultEngine": "scope",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/04_mirage_afterhours_tech_house.mp3",
+      "lufs": -10.5,
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -4.2,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.43,
+        "pauses": 4,
+        "evolutionHz": 265.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "rave_bp_05_hyper_trance_rave",
+      "title": "Helios Overdrive",
+      "genre": "Hyper-Trance \u00d7 Euphoric Hard-Rave Anthem",
+      "bpm": 152,
+      "key": "G natural_minor",
+      "structure_archetype": "Anthem Synth Hook Intro \u2192 Rolling Psy-Bass \u2192 Key-Modulated (+2 st) Festival Finale",
+      "total_bars": 96,
+      "duration_sec": 151.6,
+      "recommended_engines": [
+        "Surge XT / Vital (Supersaw Anthem + Rolling Psy-Bass)",
+        "Dexed (Glassy Bell Arp)",
+        "Punchy Trance/Hardstyle Kit"
+      ],
+      "vocal_rule": "100% pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "intro_to_drop1_vacuum",
+          "start_bar": 15,
+          "start_beat": 61.5,
+          "dur_beats": 2.5,
+          "dur_sec": 0.987,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "drop1_bar16_pocket",
+          "start_bar": 31,
+          "start_beat": 126.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.789,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "key_mod_vacuum_drop",
+          "start_bar": 55,
+          "start_beat": 221.0,
+          "dur_beats": 3.0,
+          "dur_sec": 1.184,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "finale_fakeout_slam",
+          "start_bar": 71,
+          "start_beat": 286.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.789,
+          "style": "fakeout_stop"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_05_hyper_trance_rave.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 1129,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 691,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 691,
+          "cc_events": 1694
+        },
+        "chords_pad": {
+          "notes": 206,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 532,
+          "cc_events": 2256
+        },
+        "counter_melody": {
+          "notes": 220,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "bell_hook_intro",
+          "bars": 16,
+          "energy": 0.55,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": false,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "rolling_psy_drop_1",
+          "bars": 24,
+          "energy": 0.95,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "euphoric_clouds_break",
+          "bars": 16,
+          "energy": 0.45,
+          "motif": "B",
+          "prog": "anthem",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "modulated_festival_finale",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "anthem",
+          "mod_root": "A",
+          "mod_scale": "natural_minor",
+          "drum_mode": "four_on_floor",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "afterglow_outro",
+          "bars": 8,
+          "energy": 0.45,
+          "motif": "A",
+          "prog": "anthem",
+          "mod_root": "A",
+          "mod_scale": "natural_minor",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": false,
+          "lead_on": true,
+          "counter_on": false
+        }
+      ],
+      "rig": "hyper_trance",
+      "site": {
+        "id": "v4-05",
+        "filename": "05_helios_overdrive_hyper_trance.mp3",
+        "theme": {
+          "primary": "#ffd166",
+          "secondary": "#ef476f",
+          "bg": "#0a0704"
+        },
+        "defaultEngine": "eclipse",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/05_helios_overdrive_hyper_trance.mp3",
+      "lufs": -10.3,
+      "qa": {
+        "lufs": -10.3,
+        "truePeakDb": -4.5,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.4,
+        "pauses": 4,
+        "evolutionHz": 511.0,
+        "pass": true
+      }
+    },
+    {
+      "id": "rave_bp_06_jungle_liquid_neuro",
+      "title": "Obsidian Canopy",
+      "genre": "Dark Atmospheric Jungle \u00d7 Liquid-Neuro Roller",
+      "bpm": 170,
+      "key": "C natural_minor",
+      "structure_archetype": "Mist Intro \u2192 Amen Fakeout \u2192 Liquid Roller \u2192 Neuro Reese Drop \u2192 Half-Time Vacuum",
+      "total_bars": 128,
+      "duration_sec": 180.7,
+      "recommended_engines": [
+        "Internal Reese + notch engine",
+        "FluidSynth (lush string/pad bed)",
+        "Sliced jungle break kit"
+      ],
+      "vocal_rule": "100% pure instrumental",
+      "motifs_count": 4,
+      "pauses": [
+        {
+          "name": "intro_vacuum",
+          "start_bar": 15,
+          "start_beat": 61.5,
+          "dur_beats": 2.5,
+          "dur_sec": 0.882,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "fakeout_stop",
+          "start_bar": 31,
+          "start_beat": 126.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.706,
+          "style": "fakeout_stop"
+        },
+        {
+          "name": "drop_pocket",
+          "start_bar": 47,
+          "start_beat": 190.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.706,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "name": "pre_drop2_dead_air",
+          "start_bar": 79,
+          "start_beat": 317.0,
+          "dur_beats": 3.0,
+          "dur_sec": 1.059,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "name": "finale_tape_stop",
+          "start_bar": 103,
+          "start_beat": 414.0,
+          "dur_beats": 2.0,
+          "dur_sec": 0.706,
+          "style": "tape_stop"
+        }
+      ],
+      "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_06_jungle_liquid_neuro.mid",
+      "track_stats": {
+        "drums": {
+          "notes": 1504,
+          "cc_events": 0
+        },
+        "sub_bass": {
+          "notes": 409,
+          "cc_events": 0
+        },
+        "melodic_bass": {
+          "notes": 409,
+          "cc_events": 2994
+        },
+        "chords_pad": {
+          "notes": 244,
+          "cc_events": 0
+        },
+        "lead_melody": {
+          "notes": 394,
+          "cc_events": 3008
+        },
+        "counter_melody": {
+          "notes": 157,
+          "cc_events": 0
+        }
+      },
+      "sections": [
+        {
+          "name": "mist_pad_intro",
+          "bars": 16,
+          "energy": 0.38,
+          "motif": "B",
+          "prog": "dark",
+          "drum_mode": "none",
+          "chords_on": true,
+          "bass_on": false,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "amen_fakeout_roller",
+          "bars": 16,
+          "energy": 0.82,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "halftime_dubstep",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "liquid_jungle_drop",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "A2",
+          "prog": "main",
+          "drum_mode": "dnb_two_step",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "underwater_break",
+          "bars": 16,
+          "energy": 0.42,
+          "motif": "B",
+          "prog": "dark",
+          "drum_mode": "minimal_perc",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": false
+        },
+        {
+          "name": "neuro_reese_drop_2",
+          "bars": 32,
+          "energy": 1.0,
+          "motif": "C",
+          "prog": "main",
+          "mod_root": "Eb",
+          "mod_scale": "natural_minor",
+          "drum_mode": "dnb_two_step",
+          "chords_on": true,
+          "bass_on": true,
+          "lead_on": true,
+          "counter_on": true
+        },
+        {
+          "name": "canopy_outro",
+          "bars": 16,
+          "energy": 0.48,
+          "motif": "A",
+          "prog": "main",
+          "drum_mode": "dnb_two_step",
+          "chords_on": false,
+          "bass_on": true,
+          "lead_on": false,
+          "counter_on": false
+        }
+      ],
+      "rig": "jungle_reese",
+      "site": {
+        "id": "v4-06",
+        "filename": "06_obsidian_canopy_jungle_reese.mp3",
+        "theme": {
+          "primary": "#84cc16",
+          "secondary": "#22d3ee",
+          "bg": "#050904"
+        },
+        "defaultEngine": "tunnel",
+        "collection": "v4_rave"
+      },
+      "channel_contract": {
+        "drums": 9,
+        "sub_bass": 1,
+        "melodic_bass": 2,
+        "chords_pad": 3,
+        "lead_melody": 4,
+        "counter_melody": 5
+      },
+      "mp3": "daw-tracks/renders/06_obsidian_canopy_jungle_reese.mp3",
+      "lufs": -10.2,
+      "qa": {
+        "lufs": -10.2,
+        "truePeakDb": -3.5,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.4,
+        "pauses": 5,
+        "evolutionHz": 412.0,
+        "pass": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_cache
+.venv/
+daw-tracks/renders/
+daw-tracks/rave-blueprints/*.mid
+*.wav
+.DS_Store

@@ -1,0 +1,180 @@
+{
+  "id": "rave_bp_03_color_bass_dubstep",
+  "title": "Prism Leviathan",
+  "genre": "Melodic Color-Bass \u00d7 Heavy Festival Dubstep",
+  "bpm": 146,
+  "key": "D harmonic_minor",
+  "structure_archetype": "Call-and-Response Bass Solo \u2192 Heavy Halftime \u2192 Harp/Choir Bridge \u2192 Melodic Color-Bass Finale",
+  "total_bars": 88,
+  "duration_sec": 144.66,
+  "recommended_engines": [
+    "Surge XT (Comb-Resonator Color Bass + Wavetable Growls)",
+    "FluidSynth (Concert Harp + Brass)",
+    "Heavy Sub/Snare Kit"
+  ],
+  "vocal_rule": "100% pure instrumental",
+  "motifs_count": 4,
+  "pauses": [
+    {
+      "name": "pre_solo_breath",
+      "start_bar": 11,
+      "start_beat": 46.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.822,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "pre_drop1_dead_air",
+      "start_bar": 15,
+      "start_beat": 61.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.027,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_bar8_pocket",
+      "start_bar": 23,
+      "start_beat": 94.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.822,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "drop2_tape_stop",
+      "start_bar": 55,
+      "start_beat": 221.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.233,
+      "style": "tape_stop"
+    },
+    {
+      "name": "finale_fakeout_cut",
+      "start_bar": 67,
+      "start_beat": 270.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.822,
+      "style": "fakeout_stop"
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_03_color_bass_dubstep.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 681,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 300,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 300,
+      "cc_events": 1902
+    },
+    "chords_pad": {
+      "notes": 189,
+      "cc_events": 0
+    },
+    "lead_melody": {
+      "notes": 345,
+      "cc_events": 2068
+    },
+    "counter_melody": {
+      "notes": 118,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "harp_tension_intro",
+      "bars": 12,
+      "energy": 0.42,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "bass_solo_call_response",
+      "bars": 4,
+      "energy": 0.82,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    },
+    {
+      "name": "heavy_halftime_drop_1",
+      "bars": 24,
+      "energy": 1.0,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "halftime_dubstep",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "orchestral_color_bridge",
+      "bars": 16,
+      "energy": 0.48,
+      "motif": "B",
+      "prog": "color",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "color_bass_finale",
+      "bars": 24,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "color",
+      "drum_mode": "halftime_dubstep",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "sub_decay_outro",
+      "bars": 8,
+      "energy": 0.35,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ],
+  "rig": "color_bass",
+  "site": {
+    "id": "v4-03",
+    "filename": "03_prism_leviathan_color_bass.mp3",
+    "theme": {
+      "primary": "#c77dff",
+      "secondary": "#80ffdb",
+      "bg": "#07040e"
+    },
+    "defaultEngine": "nebula",
+    "collection": "v4_rave"
+  },
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}
