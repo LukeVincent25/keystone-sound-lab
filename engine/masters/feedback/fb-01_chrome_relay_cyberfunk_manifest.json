@@ -1,0 +1,79 @@
+{
+  "id": "fb-01",
+  "title": "Chrome Relay",
+  "rig": "chrome_relay_funk",
+  "note": "",
+  "bpm": 114.0,
+  "duration_sec": 176.84,
+  "wav": "engine/masters/feedback/fb-01_chrome_relay_cyberfunk.wav",
+  "mp3": "engine/masters/feedback/fb-01_chrome_relay_cyberfunk.mp3",
+  "pauses_applied": 5,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1478,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/E-Bass.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 473,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Slap Bass 1",
+      "gm_program": 36,
+      "cc_events": 3695,
+      "notes": 473,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Electric Piano Rhodes",
+      "gm_program": 4,
+      "cc_events": 2730,
+      "notes": 155,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Leads/FM Is Growing On Me.fxp",
+      "gm_program": null,
+      "cc_events": 3364,
+      "notes": 317,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 wavetable funk answer, formant off",
+      "gm_program": null,
+      "cc_events": 2836,
+      "notes": 106,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.4,
+    "truePeakDb": -3.8,
+    "subCorr": 0.997,
+    "stereoWidthHi": 0.41,
+    "pauses": 5,
+    "evolutionHz": 430.0,
+    "pass": true,
+    "issues": []
+  }
+}

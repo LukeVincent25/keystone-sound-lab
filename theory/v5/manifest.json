@@ -1,0 +1,1958 @@
+[
+  {
+    "id": "v5_01_chrome_slap",
+    "site_id": "v5-01",
+    "title": "Chrome Slap",
+    "lane": "Cyber-Funk",
+    "inspiredBy": "v3-01",
+    "genre": "FM Cyber-Funk \u00d7 Disco Slap-Bass",
+    "bpm": 112,
+    "key": "E minor",
+    "structure_archetype": "Bass-only opener \u2192 Disco-break groove \u2192 Fakeout \u2192 Octave-jump finale",
+    "total_bars": 56,
+    "duration_sec": 120.0,
+    "recommended_engines": [
+      "Dexed 6-op FM slap bass",
+      "FluidSynth clavinet (GM 7)",
+      "Surge XT FM lead"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 24,
+      "unique_2bar_bass_phrases": 16,
+      "unique_ratio": 0.67,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "opener_cut",
+        "start_bar": 3,
+        "start_beat": 15.0,
+        "dur_beats": 1.0,
+        "dur_sec": 0.536,
+        "style": "vacuum_pre_drop",
+        "startSec": 8.04,
+        "endSec": 8.57
+      },
+      {
+        "name": "disco_pocket",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.071,
+        "style": "mid_drop_pocket",
+        "startSec": 33.21,
+        "endSec": 34.29
+      },
+      {
+        "name": "pre_fakeout_silence",
+        "start_bar": 27,
+        "start_beat": 110.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.071,
+        "style": "vacuum_pre_drop",
+        "startSec": 58.93,
+        "endSec": 60.0
+      },
+      {
+        "name": "fakeout_slam",
+        "start_bar": 31,
+        "start_beat": 125.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.339,
+        "style": "fakeout_stop",
+        "startSec": 67.23,
+        "endSec": 68.57
+      },
+      {
+        "name": "finale_pocket",
+        "start_bar": 39,
+        "start_beat": 158.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.804,
+        "style": "mid_drop_pocket",
+        "startSec": 84.91,
+        "endSec": 85.71
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_01_chrome_slap.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 570,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 277,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 277,
+        "cc_events": 824
+      },
+      "chords_pad": {
+        "notes": 482,
+        "cc_events": 252
+      },
+      "lead_melody": {
+        "notes": 180,
+        "cc_events": 620
+      },
+      "counter_melody": {
+        "notes": 50,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "bass_only_opener",
+        "start_bar": 0,
+        "bars": 4,
+        "start_sec": 0.0,
+        "end_sec": 8.57,
+        "motif": "A",
+        "drum_mode": "none",
+        "key": "E natural_minor",
+        "evolution": [
+          "state"
+        ]
+      },
+      {
+        "name": "funk_groove",
+        "start_bar": 4,
+        "bars": 8,
+        "start_sec": 8.57,
+        "end_sec": 25.71,
+        "motif": "A",
+        "drum_mode": "funk_a",
+        "key": "E natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "disco_break",
+        "start_bar": 12,
+        "bars": 8,
+        "start_sec": 25.71,
+        "end_sec": 42.86,
+        "motif": "B",
+        "drum_mode": "funk_disco",
+        "key": "E natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "clav_breakdown",
+        "start_bar": 20,
+        "bars": 8,
+        "start_sec": 42.86,
+        "end_sec": 60.0,
+        "motif": "C",
+        "drum_mode": "perc_only",
+        "key": "E natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "fakeout_tease",
+        "start_bar": 28,
+        "bars": 4,
+        "start_sec": 60.0,
+        "end_sec": 68.57,
+        "motif": "A",
+        "drum_mode": "funk_halftime",
+        "key": "E natural_minor",
+        "evolution": [
+          "state"
+        ]
+      },
+      {
+        "name": "octave_jump_finale",
+        "start_bar": 32,
+        "bars": 16,
+        "start_sec": 68.57,
+        "end_sec": 102.86,
+        "motif": "D",
+        "drum_mode": "funk_double",
+        "key": "E natural_minor",
+        "evolution": [
+          "octave_pop",
+          "answer",
+          "lift",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "outro",
+        "start_bar": 48,
+        "bars": 8,
+        "start_sec": 102.86,
+        "end_sec": 120.0,
+        "motif": "B",
+        "drum_mode": "funk_a",
+        "key": "E natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_02_static_groove",
+    "site_id": "v5-02",
+    "title": "Static Groove",
+    "lane": "Cyber-Funk",
+    "inspiredBy": "v3-01",
+    "genre": "Phase-Distortion Cyber-Funk \u00d7 Brass Stabs",
+    "bpm": 104,
+    "key": "C Phrygian",
+    "structure_archetype": "Stop-start funk \u2192 Half-time pocket \u2192 Double-time closer",
+    "total_bars": 52,
+    "duration_sec": 120.0,
+    "recommended_engines": [
+      "Odin2 phase-distortion bass",
+      "Surge XT brass stabs",
+      "FluidSynth muted guitar (GM 28)"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 26,
+      "unique_2bar_bass_phrases": 24,
+      "unique_ratio": 0.92,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "stop_start_1",
+        "start_bar": 3,
+        "start_beat": 14.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.154,
+        "style": "mid_drop_pocket",
+        "startSec": 8.08,
+        "endSec": 9.23
+      },
+      {
+        "name": "stop_start_2",
+        "start_bar": 7,
+        "start_beat": 29.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.731,
+        "style": "vacuum_pre_drop",
+        "startSec": 16.73,
+        "endSec": 18.46
+      },
+      {
+        "name": "halftime_breath",
+        "start_bar": 19,
+        "start_beat": 78.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.154,
+        "style": "vacuum_pre_drop",
+        "startSec": 45.0,
+        "endSec": 46.15
+      },
+      {
+        "name": "closer_slam",
+        "start_bar": 27,
+        "start_beat": 110.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.154,
+        "style": "fakeout_stop",
+        "startSec": 63.46,
+        "endSec": 64.62
+      },
+      {
+        "name": "closer_pocket",
+        "start_bar": 35,
+        "start_beat": 142.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.154,
+        "style": "mid_drop_pocket",
+        "startSec": 81.92,
+        "endSec": 83.08
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_02_static_groove.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 538,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 264,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 264,
+        "cc_events": 818
+      },
+      "chords_pad": {
+        "notes": 476,
+        "cc_events": 234
+      },
+      "lead_melody": {
+        "notes": 230,
+        "cc_events": 710
+      },
+      "counter_melody": {
+        "notes": 55,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "stop_start_intro",
+        "start_bar": 0,
+        "bars": 8,
+        "start_sec": 0.0,
+        "end_sec": 18.46,
+        "motif": "B",
+        "drum_mode": "funk_a",
+        "key": "C phrygian",
+        "evolution": [
+          "state",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "brass_funk_drop",
+        "start_bar": 8,
+        "bars": 12,
+        "start_sec": 18.46,
+        "end_sec": 46.15,
+        "motif": "A",
+        "drum_mode": "funk_a",
+        "key": "C phrygian",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "halftime_pocket",
+        "start_bar": 20,
+        "bars": 8,
+        "start_sec": 46.15,
+        "end_sec": 64.62,
+        "motif": "C",
+        "drum_mode": "funk_halftime",
+        "key": "C phrygian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "double_time_closer",
+        "start_bar": 28,
+        "bars": 16,
+        "start_sec": 64.62,
+        "end_sec": 101.54,
+        "motif": "D",
+        "drum_mode": "funk_double",
+        "key": "C phrygian",
+        "evolution": [
+          "answer",
+          "octave_pop",
+          "retro_bar2",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "phrygian_outro",
+        "start_bar": 44,
+        "bars": 8,
+        "start_sec": 101.54,
+        "end_sec": 120.0,
+        "motif": "B",
+        "drum_mode": "perc_only",
+        "key": "C phrygian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_03_circuit_breaker",
+    "site_id": "v5-03",
+    "title": "Circuit Breaker",
+    "lane": "Cyber-Funk",
+    "inspiredBy": "v3-01",
+    "genre": "Modal Pluck \u00d7 Wavefolded Slap-Bass",
+    "bpm": 118,
+    "key": "G Dorian",
+    "structure_archetype": "Three-act build \u2192 Drumless bridge \u2192 Wavefold climax",
+    "total_bars": 56,
+    "duration_sec": 113.9,
+    "recommended_engines": [
+      "Csound modal plucks",
+      "Surge XT wavefolded slap bass",
+      "FluidSynth electric piano (GM 4)"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 22,
+      "unique_2bar_bass_phrases": 22,
+      "unique_ratio": 1.0,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "act1_to_2",
+        "start_bar": 7,
+        "start_beat": 30.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.017,
+        "style": "vacuum_pre_drop",
+        "startSec": 15.25,
+        "endSec": 16.27
+      },
+      {
+        "name": "act2_pocket",
+        "start_bar": 15,
+        "start_beat": 62.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.763,
+        "style": "mid_drop_pocket",
+        "startSec": 31.78,
+        "endSec": 32.54
+      },
+      {
+        "name": "bridge_silence",
+        "start_bar": 27,
+        "start_beat": 109.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.525,
+        "style": "vacuum_pre_drop",
+        "startSec": 55.42,
+        "endSec": 56.95
+      },
+      {
+        "name": "climax_fakeout",
+        "start_bar": 39,
+        "start_beat": 158.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.017,
+        "style": "fakeout_stop",
+        "startSec": 80.34,
+        "endSec": 81.36
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_03_circuit_breaker.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 500,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 224,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 224,
+        "cc_events": 744
+      },
+      "chords_pad": {
+        "notes": 544,
+        "cc_events": 252
+      },
+      "lead_melody": {
+        "notes": 232,
+        "cc_events": 728
+      },
+      "counter_melody": {
+        "notes": 39,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "act1_pluck_seed",
+        "start_bar": 0,
+        "bars": 8,
+        "start_sec": 0.0,
+        "end_sec": 16.27,
+        "motif": "C",
+        "drum_mode": "perc_only",
+        "key": "G dorian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "act2_slap_lock",
+        "start_bar": 8,
+        "bars": 12,
+        "start_sec": 16.27,
+        "end_sec": 40.68,
+        "motif": "A",
+        "drum_mode": "funk_disco",
+        "key": "G dorian",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "drumless_bridge",
+        "start_bar": 20,
+        "bars": 8,
+        "start_sec": 40.68,
+        "end_sec": 56.95,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "G dorian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "act3_wavefold_climax",
+        "start_bar": 28,
+        "bars": 16,
+        "start_sec": 56.95,
+        "end_sec": 89.49,
+        "motif": "D",
+        "drum_mode": "funk_double",
+        "key": "G dorian",
+        "evolution": [
+          "lift",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "dorian_release",
+        "start_bar": 44,
+        "bars": 8,
+        "start_sec": 89.49,
+        "end_sec": 105.76,
+        "motif": "B",
+        "drum_mode": "funk_a",
+        "key": "G dorian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "outro",
+        "start_bar": 52,
+        "bars": 4,
+        "start_sec": 105.76,
+        "end_sec": 113.9,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "G dorian",
+        "evolution": [
+          "state"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_04_aurelia",
+    "site_id": "v5-04",
+    "title": "Aurelia",
+    "lane": "Hyper-Trance",
+    "inspiredBy": "rave-3",
+    "genre": "Hyper-Trance \u00d7 Hardstyle Festival Anthem",
+    "bpm": 150,
+    "key": "F# minor \u2192 G# minor",
+    "structure_archetype": "Gated arp intro \u2192 Dead-silence pause \u2192 Festival drop \u2192 +2 st key lift",
+    "total_bars": 72,
+    "duration_sec": 115.2,
+    "recommended_engines": [
+      "Odin2 supersaws",
+      "FluidSynth strings (GM 48)",
+      "Hardstyle-style kick"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 20,
+      "unique_2bar_bass_phrases": 20,
+      "unique_ratio": 1.0,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "dead_silence_drop1",
+        "start_bar": 15,
+        "start_beat": 60.0,
+        "dur_beats": 4.0,
+        "dur_sec": 1.6,
+        "style": "vacuum_pre_drop",
+        "startSec": 24.0,
+        "endSec": 25.6
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 23,
+        "start_beat": 94.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "mid_drop_pocket",
+        "startSec": 37.6,
+        "endSec": 38.4
+      },
+      {
+        "name": "key_lift_silence",
+        "start_bar": 47,
+        "start_beat": 189.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.2,
+        "style": "vacuum_pre_drop",
+        "startSec": 75.6,
+        "endSec": 76.8
+      },
+      {
+        "name": "drop2_fakeout",
+        "start_bar": 55,
+        "start_beat": 222.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "fakeout_stop",
+        "startSec": 88.8,
+        "endSec": 89.6
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_04_aurelia.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 573,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 335,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 335,
+        "cc_events": 1012
+      },
+      "chords_pad": {
+        "notes": 352,
+        "cc_events": 324
+      },
+      "lead_melody": {
+        "notes": 316,
+        "cc_events": 980
+      },
+      "counter_melody": {
+        "notes": 102,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "gated_arp_intro",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 25.6,
+        "motif": "A",
+        "drum_mode": "trance_break",
+        "key": "F# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "festival_drop_1",
+        "start_bar": 16,
+        "bars": 16,
+        "start_sec": 25.6,
+        "end_sec": 51.2,
+        "motif": "B",
+        "drum_mode": "trance_hardstyle",
+        "key": "F# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "strings_breakdown",
+        "start_bar": 32,
+        "bars": 16,
+        "start_sec": 51.2,
+        "end_sec": 76.8,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "F# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "key_lift_drop_2",
+        "start_bar": 48,
+        "bars": 16,
+        "start_sec": 76.8,
+        "end_sec": 102.4,
+        "motif": "D",
+        "drum_mode": "trance_hardstyle",
+        "key": "G# natural_minor",
+        "evolution": [
+          "lift",
+          "answer",
+          "invert_tail",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "afterglow",
+        "start_bar": 64,
+        "bars": 8,
+        "start_sec": 102.4,
+        "end_sec": 115.2,
+        "motif": "A",
+        "drum_mode": "trance_drive",
+        "key": "G# natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_05_solar_flare",
+    "site_id": "v5-05",
+    "title": "Solar Flare",
+    "lane": "Hyper-Trance",
+    "inspiredBy": "rave-3",
+    "genre": "Gated Trance Lead \u00d7 Rolling Offbeat Bass",
+    "bpm": 148,
+    "key": "A minor",
+    "structure_archetype": "Rolling groove \u2192 Long euphoric breakdown \u2192 Reverse-swell into silence \u2192 Final drop",
+    "total_bars": 80,
+    "duration_sec": 129.73,
+    "recommended_engines": [
+      "Surge XT gated trance lead",
+      "Surge XT offbeat bass",
+      "FluidSynth choir pad (GM 52)"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 40,
+      "unique_2bar_bass_phrases": 36,
+      "unique_ratio": 0.9,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "groove_pocket",
+        "start_bar": 7,
+        "start_beat": 30.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.811,
+        "style": "mid_drop_pocket",
+        "startSec": 12.16,
+        "endSec": 12.97
+      },
+      {
+        "name": "lead_drop_cut",
+        "start_bar": 15,
+        "start_beat": 61.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.014,
+        "style": "vacuum_pre_drop",
+        "startSec": 24.93,
+        "endSec": 25.95
+      },
+      {
+        "name": "breakdown_breath",
+        "start_bar": 43,
+        "start_beat": 174.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.811,
+        "style": "mid_drop_pocket",
+        "startSec": 70.54,
+        "endSec": 71.35
+      },
+      {
+        "name": "post_swell_silence",
+        "start_bar": 55,
+        "start_beat": 221.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.216,
+        "style": "vacuum_pre_drop",
+        "startSec": 89.59,
+        "endSec": 90.81
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_05_solar_flare.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 871,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 508,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 508,
+        "cc_events": 1484
+      },
+      "chords_pad": {
+        "notes": 474,
+        "cc_events": 360
+      },
+      "lead_melody": {
+        "notes": 347,
+        "cc_events": 1072
+      },
+      "counter_melody": {
+        "notes": 128,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "rolling_groove",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 25.95,
+        "motif": "B",
+        "drum_mode": "trance_drive",
+        "key": "A natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "lead_entry_drop",
+        "start_bar": 16,
+        "bars": 16,
+        "start_sec": 25.95,
+        "end_sec": 51.89,
+        "motif": "A",
+        "drum_mode": "trance_drive",
+        "key": "A natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "long_euphoric_breakdown",
+        "start_bar": 32,
+        "bars": 24,
+        "start_sec": 51.89,
+        "end_sec": 90.81,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "A natural_minor",
+        "evolution": [
+          "state",
+          "lift",
+          "invert_tail",
+          "answer",
+          "retro_bar2",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "reverse_swell_final_drop",
+        "start_bar": 56,
+        "bars": 16,
+        "start_sec": 90.81,
+        "end_sec": 116.76,
+        "motif": "D",
+        "drum_mode": "trance_hardstyle",
+        "key": "A natural_minor",
+        "evolution": [
+          "state",
+          "lift",
+          "retro_bar2",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "outro",
+        "start_bar": 72,
+        "bars": 8,
+        "start_sec": 116.76,
+        "end_sec": 129.73,
+        "motif": "B",
+        "drum_mode": "trance_drive",
+        "key": "A natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_06_midnight_ascent",
+    "site_id": "v5-06",
+    "title": "Midnight Ascent",
+    "lane": "Hyper-Trance",
+    "inspiredBy": "rave-3",
+    "genre": "FM Bell Trance \u00d7 Progressive Ascent",
+    "bpm": 152,
+    "key": "B minor \u2192 D major",
+    "structure_archetype": "Three-act progressive climb \u2192 D major finale",
+    "total_bars": 80,
+    "duration_sec": 126.32,
+    "recommended_engines": [
+      "Dexed FM bells",
+      "Surge XT trance bass",
+      "FluidSynth synth strings (GM 50)"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 28,
+      "unique_2bar_bass_phrases": 28,
+      "unique_ratio": 1.0,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "act1_cut",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.789,
+        "style": "vacuum_pre_drop",
+        "startSec": 24.47,
+        "endSec": 25.26
+      },
+      {
+        "name": "climb_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.789,
+        "style": "fakeout_stop",
+        "startSec": 49.74,
+        "endSec": 50.53
+      },
+      {
+        "name": "finale_silence",
+        "start_bar": 55,
+        "start_beat": 220.5,
+        "dur_beats": 3.5,
+        "dur_sec": 1.382,
+        "style": "vacuum_pre_drop",
+        "startSec": 87.04,
+        "endSec": 88.42
+      },
+      {
+        "name": "finale_pocket",
+        "start_bar": 63,
+        "start_beat": 254.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.789,
+        "style": "mid_drop_pocket",
+        "startSec": 100.26,
+        "endSec": 101.05
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_06_midnight_ascent.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 876,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 521,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 521,
+        "cc_events": 1420
+      },
+      "chords_pad": {
+        "notes": 386,
+        "cc_events": 360
+      },
+      "lead_melody": {
+        "notes": 389,
+        "cc_events": 1152
+      },
+      "counter_melody": {
+        "notes": 162,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "act1_bells",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 25.26,
+        "motif": "C",
+        "drum_mode": "trance_break",
+        "key": "B natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "act2_climb",
+        "start_bar": 16,
+        "bars": 16,
+        "start_sec": 25.26,
+        "end_sec": 50.53,
+        "motif": "A",
+        "drum_mode": "trance_drive",
+        "key": "B natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "act2_peak",
+        "start_bar": 32,
+        "bars": 16,
+        "start_sec": 50.53,
+        "end_sec": 75.79,
+        "motif": "B",
+        "drum_mode": "trance_drive",
+        "key": "B natural_minor",
+        "evolution": [
+          "answer",
+          "octave_pop",
+          "lift",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "suspended_bridge",
+        "start_bar": 48,
+        "bars": 8,
+        "start_sec": 75.79,
+        "end_sec": 88.42,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "B natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "act3_d_major_finale",
+        "start_bar": 56,
+        "bars": 16,
+        "start_sec": 88.42,
+        "end_sec": 113.68,
+        "motif": "D",
+        "drum_mode": "trance_hardstyle",
+        "key": "D major",
+        "evolution": [
+          "lift",
+          "state",
+          "invert_tail",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "descent_outro",
+        "start_bar": 72,
+        "bars": 8,
+        "start_sec": 113.68,
+        "end_sec": 126.32,
+        "motif": "A",
+        "drum_mode": "trance_break",
+        "key": "D major",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_07_ivory_current",
+    "site_id": "v5-07",
+    "title": "Ivory Current",
+    "lane": "Piano Liquid DnB",
+    "inspiredBy": "v3-02",
+    "genre": "Grand Piano \u00d7 Liquid Melodic DnB",
+    "bpm": 172,
+    "key": "B minor \u2192 D major",
+    "structure_archetype": "Solo piano \u2192 Rolling breaks \u2192 Inverted piano breakdown \u2192 D major last drop",
+    "total_bars": 104,
+    "duration_sec": 145.12,
+    "recommended_engines": [
+      "FluidSynth grand piano (GM 0)",
+      "Surge XT liquid Reese",
+      "Liquid break kit"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 32,
+      "unique_2bar_bass_phrases": 28,
+      "unique_ratio": 0.88,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "piano_to_drop",
+        "start_bar": 15,
+        "start_beat": 61.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.047,
+        "style": "vacuum_pre_drop",
+        "startSec": 21.28,
+        "endSec": 22.33
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.698,
+        "style": "mid_drop_pocket",
+        "startSec": 43.95,
+        "endSec": 44.65
+      },
+      {
+        "name": "d_major_silence",
+        "start_bar": 63,
+        "start_beat": 253.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.047,
+        "style": "vacuum_pre_drop",
+        "startSec": 88.26,
+        "endSec": 89.3
+      },
+      {
+        "name": "drop2_fakeout",
+        "start_bar": 79,
+        "start_beat": 318.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.698,
+        "style": "fakeout_stop",
+        "startSec": 110.93,
+        "endSec": 111.63
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_07_ivory_current.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 948,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 314,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 314,
+        "cc_events": 1512
+      },
+      "chords_pad": {
+        "notes": 442,
+        "cc_events": 468
+      },
+      "lead_melody": {
+        "notes": 439,
+        "cc_events": 1364
+      },
+      "counter_melody": {
+        "notes": 134,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "solo_piano",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 22.33,
+        "motif": "A",
+        "drum_mode": "none",
+        "key": "B natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "rolling_breaks_drop_1",
+        "start_bar": 16,
+        "bars": 32,
+        "start_sec": 22.33,
+        "end_sec": 66.98,
+        "motif": "B",
+        "drum_mode": "liquid_roll",
+        "key": "B natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill",
+          "retro_bar2",
+          "invert_tail",
+          "lift"
+        ]
+      },
+      {
+        "name": "inverted_piano_breakdown",
+        "start_bar": 48,
+        "bars": 16,
+        "start_sec": 66.98,
+        "end_sec": 89.3,
+        "motif": "C",
+        "drum_mode": "perc_only",
+        "key": "B natural_minor",
+        "evolution": [
+          "invert_tail",
+          "retro_bar2",
+          "state"
+        ]
+      },
+      {
+        "name": "d_major_drop_2",
+        "start_bar": 64,
+        "bars": 32,
+        "start_sec": 89.3,
+        "end_sec": 133.95,
+        "motif": "D",
+        "drum_mode": "liquid_amen",
+        "key": "D major",
+        "evolution": [
+          "state",
+          "lift",
+          "answer",
+          "gap_fill",
+          "retro_bar2",
+          "octave_pop",
+          "invert_tail"
+        ]
+      },
+      {
+        "name": "piano_resolve",
+        "start_bar": 96,
+        "bars": 8,
+        "start_sec": 133.95,
+        "end_sec": 145.12,
+        "motif": "A",
+        "drum_mode": "none",
+        "key": "D major",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_08_glass_harbor",
+    "site_id": "v5-08",
+    "title": "Glass Harbor",
+    "lane": "Piano Liquid DnB",
+    "inspiredBy": "v3-02",
+    "genre": "Rhodes & Piano \u00d7 Warm Sub Liquid DnB",
+    "bpm": 170,
+    "key": "D Dorian",
+    "structure_archetype": "Rhodes groove \u2192 Piano-led drop \u2192 Inverted breakdown \u2192 Second drop with counter-melody",
+    "total_bars": 96,
+    "duration_sec": 135.53,
+    "recommended_engines": [
+      "FluidSynth Rhodes (GM 4) + piano (GM 0)",
+      "Odin2 warm sub",
+      "Surge XT soft pad"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 36,
+      "unique_2bar_bass_phrases": 32,
+      "unique_ratio": 0.89,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "intro_cut",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.706,
+        "style": "vacuum_pre_drop",
+        "startSec": 21.88,
+        "endSec": 22.59
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.706,
+        "style": "mid_drop_pocket",
+        "startSec": 44.47,
+        "endSec": 45.18
+      },
+      {
+        "name": "breakdown_silence",
+        "start_bar": 63,
+        "start_beat": 253.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.059,
+        "style": "vacuum_pre_drop",
+        "startSec": 89.29,
+        "endSec": 90.35
+      },
+      {
+        "name": "drop2_tape",
+        "start_bar": 75,
+        "start_beat": 302.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.706,
+        "style": "tape_stop",
+        "startSec": 106.59,
+        "endSec": 107.29
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_08_glass_harbor.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 948,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 334,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 334,
+        "cc_events": 1560
+      },
+      "chords_pad": {
+        "notes": 408,
+        "cc_events": 432
+      },
+      "lead_melody": {
+        "notes": 345,
+        "cc_events": 1136
+      },
+      "counter_melody": {
+        "notes": 114,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "rhodes_groove_intro",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 22.59,
+        "motif": "A",
+        "drum_mode": "liquid_half",
+        "key": "D dorian",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "piano_drop_1",
+        "start_bar": 16,
+        "bars": 32,
+        "start_sec": 22.59,
+        "end_sec": 67.76,
+        "motif": "B",
+        "drum_mode": "liquid_roll",
+        "key": "D dorian",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill",
+          "retro_bar2",
+          "invert_tail",
+          "lift"
+        ]
+      },
+      {
+        "name": "inverted_breakdown",
+        "start_bar": 48,
+        "bars": 16,
+        "start_sec": 67.76,
+        "end_sec": 90.35,
+        "motif": "A",
+        "drum_mode": "none",
+        "key": "D dorian",
+        "evolution": [
+          "invert_tail",
+          "retro_bar2",
+          "state"
+        ]
+      },
+      {
+        "name": "counter_drop_2",
+        "start_bar": 64,
+        "bars": 24,
+        "start_sec": 90.35,
+        "end_sec": 124.24,
+        "motif": "D",
+        "drum_mode": "liquid_amen",
+        "key": "D dorian",
+        "evolution": [
+          "answer",
+          "lift",
+          "octave_pop",
+          "gap_fill",
+          "invert_tail"
+        ]
+      },
+      {
+        "name": "harbor_outro",
+        "start_bar": 88,
+        "bars": 8,
+        "start_sec": 124.24,
+        "end_sec": 135.53,
+        "motif": "C",
+        "drum_mode": "perc_only",
+        "key": "D dorian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_09_lantern_breaks",
+    "site_id": "v5-09",
+    "title": "Lantern Breaks",
+    "lane": "Piano Liquid DnB",
+    "inspiredBy": "v3-02",
+    "genre": "Granular Piano \u00d7 Reese Liquid DnB",
+    "bpm": 174,
+    "key": "C# minor",
+    "structure_archetype": "Granular piano intro \u2192 Full-speed breaks \u2192 Half-time middle \u2192 Full-speed return",
+    "total_bars": 104,
+    "duration_sec": 143.45,
+    "recommended_engines": [
+      "FluidSynth piano (GM 0)",
+      "Csound granular piano textures",
+      "Surge XT Reese"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 3,
+    "repetition": {
+      "active_2bar_bass_phrases": 40,
+      "unique_2bar_bass_phrases": 30,
+      "unique_ratio": 0.75,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "intro_silence",
+        "start_bar": 15,
+        "start_beat": 61.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.034,
+        "style": "vacuum_pre_drop",
+        "startSec": 21.03,
+        "endSec": 22.07
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "mid_drop_pocket",
+        "startSec": 43.45,
+        "endSec": 44.14
+      },
+      {
+        "name": "halftime_entry",
+        "start_bar": 47,
+        "start_beat": 190.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "fakeout_stop",
+        "startSec": 65.52,
+        "endSec": 66.21
+      },
+      {
+        "name": "return_vacuum",
+        "start_bar": 63,
+        "start_beat": 253.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.034,
+        "style": "vacuum_pre_drop",
+        "startSec": 87.24,
+        "endSec": 88.28
+      },
+      {
+        "name": "return_pocket",
+        "start_bar": 79,
+        "start_beat": 318.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "mid_drop_pocket",
+        "startSec": 109.66,
+        "endSec": 110.34
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_09_lantern_breaks.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 1015,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 311,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 311,
+        "cc_events": 1580
+      },
+      "chords_pad": {
+        "notes": 454,
+        "cc_events": 468
+      },
+      "lead_melody": {
+        "notes": 398,
+        "cc_events": 1284
+      },
+      "counter_melody": {
+        "notes": 165,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "granular_piano_intro",
+        "start_bar": 0,
+        "bars": 16,
+        "start_sec": 0.0,
+        "end_sec": 22.07,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "C# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "full_speed_drop_1",
+        "start_bar": 16,
+        "bars": 32,
+        "start_sec": 22.07,
+        "end_sec": 66.21,
+        "motif": "A",
+        "drum_mode": "liquid_amen",
+        "key": "C# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill",
+          "retro_bar2",
+          "invert_tail",
+          "lift"
+        ]
+      },
+      {
+        "name": "halftime_middle",
+        "start_bar": 48,
+        "bars": 16,
+        "start_sec": 66.21,
+        "end_sec": 88.28,
+        "motif": "C",
+        "drum_mode": "liquid_half",
+        "key": "C# natural_minor",
+        "evolution": [
+          "state",
+          "answer",
+          "octave_pop",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "full_speed_return",
+        "start_bar": 64,
+        "bars": 32,
+        "start_sec": 88.28,
+        "end_sec": 132.41,
+        "motif": "D",
+        "drum_mode": "liquid_roll",
+        "key": "C# natural_minor",
+        "evolution": [
+          "lift",
+          "answer",
+          "invert_tail",
+          "gap_fill",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "lantern_outro",
+        "start_bar": 96,
+        "bars": 8,
+        "start_sec": 132.41,
+        "end_sec": 143.45,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "C# natural_minor",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  },
+  {
+    "id": "v5_00_volt_funk_protocol_r2",
+    "site_id": "v3-01",
+    "title": "Volt Funk Protocol",
+    "lane": "Cyber-Funk",
+    "inspiredBy": "v3-01",
+    "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass (revision 2)",
+    "bpm": 108,
+    "key": "D Phrygian \u2192 D Dorian",
+    "structure_archetype": "Signature slap tease \u2192 Evolving funk drop \u2192 Clav stop-start \u2192 Glassy breakdown \u2192 Half-time slap \u2192 Dorian octave finale",
+    "total_bars": 64,
+    "duration_sec": 142.22,
+    "recommended_engines": [
+      "Surge XT FM Slap (patches_factory/Basses/FM Slap.fxp), no talk-formant",
+      "FluidSynth clavinet (GM 7)",
+      "FluidSynth brass section (GM 61)"
+    ],
+    "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+    "motifs_count": 4,
+    "repetition": {
+      "active_2bar_bass_phrases": 28,
+      "unique_2bar_bass_phrases": 24,
+      "unique_ratio": 0.86,
+      "longest_identical_run": 1
+    },
+    "pauses": [
+      {
+        "name": "tease_vacuum",
+        "start_bar": 1,
+        "start_beat": 7.0,
+        "dur_beats": 1.0,
+        "dur_sec": 0.556,
+        "style": "vacuum_pre_drop",
+        "startSec": 3.89,
+        "endSec": 4.44
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 9,
+        "start_beat": 38.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "mid_drop_pocket",
+        "startSec": 21.11,
+        "endSec": 22.22
+      },
+      {
+        "name": "stop_start_cut",
+        "start_bar": 17,
+        "start_beat": 70.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "fakeout_stop",
+        "startSec": 38.89,
+        "endSec": 40.0
+      },
+      {
+        "name": "breakdown_silence",
+        "start_bar": 33,
+        "start_beat": 133.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.667,
+        "style": "vacuum_pre_drop",
+        "startSec": 73.89,
+        "endSec": 75.56
+      },
+      {
+        "name": "finale_slam",
+        "start_bar": 41,
+        "start_beat": 166.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "vacuum_pre_drop",
+        "startSec": 92.22,
+        "endSec": 93.33
+      }
+    ],
+    "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_00_volt_funk_protocol_r2.mid",
+    "track_stats": {
+      "drums": {
+        "notes": 637,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 293,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 293,
+        "cc_events": 924
+      },
+      "chords_pad": {
+        "notes": 644,
+        "cc_events": 288
+      },
+      "lead_melody": {
+        "notes": 238,
+        "cc_events": 776
+      },
+      "counter_melody": {
+        "notes": 72,
+        "cc_events": 0
+      }
+    },
+    "sections": [
+      {
+        "name": "signature_slap_tease",
+        "start_bar": 0,
+        "bars": 2,
+        "start_sec": 0.0,
+        "end_sec": 4.44,
+        "motif": "A",
+        "drum_mode": "none",
+        "key": "D phrygian",
+        "evolution": [
+          "state"
+        ]
+      },
+      {
+        "name": "funk_drop_1a",
+        "start_bar": 2,
+        "bars": 8,
+        "start_sec": 4.44,
+        "end_sec": 22.22,
+        "motif": "A",
+        "drum_mode": "funk_a",
+        "key": "D phrygian",
+        "evolution": [
+          "answer",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "funk_drop_1b_brass",
+        "start_bar": 10,
+        "bars": 8,
+        "start_sec": 22.22,
+        "end_sec": 40.0,
+        "motif": "B",
+        "drum_mode": "funk_disco",
+        "key": "D phrygian",
+        "evolution": [
+          "answer",
+          "octave_pop"
+        ]
+      },
+      {
+        "name": "clav_stop_start",
+        "start_bar": 18,
+        "bars": 8,
+        "start_sec": 40.0,
+        "end_sec": 57.78,
+        "motif": "C",
+        "drum_mode": "funk_a",
+        "key": "D phrygian",
+        "evolution": [
+          "gap_fill",
+          "retro_bar2"
+        ]
+      },
+      {
+        "name": "glassy_breakdown",
+        "start_bar": 26,
+        "bars": 8,
+        "start_sec": 57.78,
+        "end_sec": 75.56,
+        "motif": "C",
+        "drum_mode": "none",
+        "key": "D phrygian",
+        "evolution": [
+          "invert_tail",
+          "lift"
+        ]
+      },
+      {
+        "name": "halftime_slap",
+        "start_bar": 34,
+        "bars": 8,
+        "start_sec": 75.56,
+        "end_sec": 93.33,
+        "motif": "B",
+        "drum_mode": "funk_halftime",
+        "key": "D phrygian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      },
+      {
+        "name": "dorian_octave_finale",
+        "start_bar": 42,
+        "bars": 16,
+        "start_sec": 93.33,
+        "end_sec": 128.89,
+        "motif": "D",
+        "drum_mode": "funk_double",
+        "key": "D dorian",
+        "evolution": [
+          "octave_pop",
+          "lift",
+          "answer",
+          "gap_fill"
+        ]
+      },
+      {
+        "name": "signature_outro",
+        "start_bar": 58,
+        "bars": 6,
+        "start_sec": 128.89,
+        "end_sec": 142.22,
+        "motif": "A",
+        "drum_mode": "funk_a",
+        "key": "D phrygian",
+        "evolution": [
+          "state",
+          "answer"
+        ]
+      }
+    ],
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    }
+  }
+]

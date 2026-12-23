@@ -1,0 +1,87 @@
+{
+  "id": "v5_04_aurelia",
+  "title": "Aurelia",
+  "rig": "aurelia_trance",
+  "note": "",
+  "bpm": 150.0,
+  "duration_sec": 115.2,
+  "wav": "engine/masters/v5/v5-04_aurelia.wav",
+  "mp3": "engine/masters/v5/v5-04_aurelia.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/hypertrance",
+      "preset": "electronic/hypertrance",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 573,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Rumble.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 335,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 PWM trance bass, formant off",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1012,
+      "notes": 335,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "String Ensemble",
+      "gm_program": 48,
+      "cart": null,
+      "cc_events": 324,
+      "notes": 352,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 unison festival lead, formant off",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 980,
+      "notes": 316,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Stefan Singer/Plucks/Trance Pluck.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 102,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [],
+  "kit": "hypertrance",
+  "qa": {
+    "lufs": -10.4,
+    "truePeakDb": -3.9,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.43,
+    "pauses": 21,
+    "evolutionHz": 471.0,
+    "pass": true,
+    "issues": []
+  }
+}

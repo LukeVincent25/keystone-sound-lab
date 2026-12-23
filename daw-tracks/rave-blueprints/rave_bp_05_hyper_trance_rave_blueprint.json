@@ -1,0 +1,164 @@
+{
+  "id": "rave_bp_05_hyper_trance_rave",
+  "title": "Helios Overdrive",
+  "genre": "Hyper-Trance \u00d7 Euphoric Hard-Rave Anthem",
+  "bpm": 152,
+  "key": "G natural_minor",
+  "structure_archetype": "Anthem Synth Hook Intro \u2192 Rolling Psy-Bass \u2192 Key-Modulated (+2 st) Festival Finale",
+  "total_bars": 96,
+  "duration_sec": 151.58,
+  "recommended_engines": [
+    "Surge XT / Vital (Supersaw Anthem + Rolling Psy-Bass)",
+    "Dexed (Glassy Bell Arp)",
+    "Punchy Trance/Hardstyle Kit"
+  ],
+  "vocal_rule": "100% pure instrumental",
+  "motifs_count": 4,
+  "pauses": [
+    {
+      "name": "intro_to_drop1_vacuum",
+      "start_bar": 15,
+      "start_beat": 61.5,
+      "dur_beats": 2.5,
+      "dur_sec": 0.987,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_bar16_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.789,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "key_mod_vacuum_drop",
+      "start_bar": 55,
+      "start_beat": 221.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.184,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "finale_fakeout_slam",
+      "start_bar": 71,
+      "start_beat": 286.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.789,
+      "style": "fakeout_stop"
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-blueprints/rave_bp_05_hyper_trance_rave.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 1129,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 691,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 691,
+      "cc_events": 1694
+    },
+    "chords_pad": {
+      "notes": 206,
+      "cc_events": 0
+    },
+    "lead_melody": {
+      "notes": 532,
+      "cc_events": 2256
+    },
+    "counter_melody": {
+      "notes": 220,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "bell_hook_intro",
+      "bars": 16,
+      "energy": 0.55,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "rolling_psy_drop_1",
+      "bars": 24,
+      "energy": 0.95,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "euphoric_clouds_break",
+      "bars": 16,
+      "energy": 0.45,
+      "motif": "B",
+      "prog": "anthem",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "modulated_festival_finale",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "anthem",
+      "mod_root": "A",
+      "mod_scale": "natural_minor",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "afterglow_outro",
+      "bars": 8,
+      "energy": 0.45,
+      "motif": "A",
+      "prog": "anthem",
+      "mod_root": "A",
+      "mod_scale": "natural_minor",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    }
+  ],
+  "rig": "hyper_trance",
+  "site": {
+    "id": "v4-05",
+    "filename": "05_helios_overdrive_hyper_trance.mp3",
+    "theme": {
+      "primary": "#ffd166",
+      "secondary": "#ef476f",
+      "bg": "#0a0704"
+    },
+    "defaultEngine": "eclipse",
+    "collection": "v4_rave"
+  },
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

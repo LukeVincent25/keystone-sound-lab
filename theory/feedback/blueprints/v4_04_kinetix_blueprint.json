@@ -1,0 +1,187 @@
+{
+  "id": "v4_04_kinetix",
+  "title": "Kinetix",
+  "genre": "Peak-Hour Melodic Tech House",
+  "bpm": 128,
+  "key": "A dorian",
+  "structure_archetype": "Instant DJ Groove \u2192 Main Festival Groove \u2192 Filter-Sweep Break \u2192 Stacked Stab Peak \u2192 DJ Mix Outro",
+  "total_bars": 92,
+  "duration_sec": 172.5,
+  "recommended_engines": [
+    "Surge XT (Tight FM Bass + Fresh FM Bass + House Of Chords)",
+    "Surge XT (Classic Organ Bass + FM Donk)",
+    "909/Latin Perc Kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Rozzer/Basses/Tight FM Bass.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Bass/Fresh FM Bass.fxp"
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Damon Armani/Pads/House Of Chords.fxp"
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp"
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Luna/Basses/FM Donk.fxp"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 4,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C"
+  ],
+  "pauses": [
+    {
+      "name": "two_beat_drum_out_pocket",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.938,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "groove_mid_cut",
+      "start_bar": 31,
+      "start_beat": 126.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.703,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "pre_peak_dead_air",
+      "start_bar": 55,
+      "start_beat": 221.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.406,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "peak_bar16_pocket",
+      "start_bar": 71,
+      "start_beat": 286.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.703,
+      "style": "mid_drop_pocket"
+    }
+  ],
+  "midi_file": "v4_04_kinetix.mid",
+  "rig": "tech_house",
+  "role": "aligned",
+  "replaces": null,
+  "feedback_notes": "Aligned v4 blueprint. Original 1-bar silence trimmed to 1.41s to keep pauses inside 0.4\u20131.5s.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1265,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 429,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 429,
+      "cc_events": 3965
+    },
+    "chords_pad": {
+      "notes": 189,
+      "cc_events": 2990
+    },
+    "lead_melody": {
+      "notes": 391,
+      "cc_events": 3772
+    },
+    "counter_melody": {
+      "notes": 130,
+      "cc_events": 3120
+    }
+  },
+  "sections": [
+    {
+      "name": "instant_dj_groove",
+      "bars": 16,
+      "energy": 0.78,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "main_festival_groove",
+      "bars": 24,
+      "energy": 0.94,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "filter_sweep_breakdown",
+      "bars": 16,
+      "energy": 0.46,
+      "motif": "B",
+      "prog": "peak",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "stacked_stab_peak",
+      "bars": 28,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "peak",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "dj_mix_outro",
+      "bars": 8,
+      "energy": 0.55,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}

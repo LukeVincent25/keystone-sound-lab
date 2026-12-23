@@ -1,0 +1,715 @@
+{
+  "tracks": [
+    {
+      "id": "v3-01",
+      "title": "Volt Funk Protocol",
+      "rig": "fm_cyberfunk_slap",
+      "note": "",
+      "bpm": 108.0,
+      "duration_sec": 195.56,
+      "wav": "engine/masters/feedback/v3-01_volt_funk_protocol_revised.wav",
+      "mp3": "engine/masters/feedback/v3-01_volt_funk_protocol_revised.mp3",
+      "pauses_applied": 5,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1445,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/Deep End.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 583,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/FM Slap.fxp",
+          "gm_program": null,
+          "cc_events": 4043,
+          "notes": 583,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Giana Brotherz/Keys/Glassy E-Piano.fxp",
+          "gm_program": null,
+          "cc_events": 2860,
+          "notes": 128,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 FM cyber lead, formant off",
+          "gm_program": null,
+          "cc_events": 3584,
+          "notes": 362,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Clavinet",
+          "gm_program": 7,
+          "cc_events": 2993,
+          "notes": 133,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -4.4,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.42,
+        "pauses": 5,
+        "evolutionHz": 731.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "fb-01",
+      "title": "Chrome Relay",
+      "rig": "chrome_relay_funk",
+      "note": "",
+      "bpm": 114.0,
+      "duration_sec": 176.84,
+      "wav": "engine/masters/feedback/fb-01_chrome_relay_cyberfunk.wav",
+      "mp3": "engine/masters/feedback/fb-01_chrome_relay_cyberfunk.mp3",
+      "pauses_applied": 5,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1478,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/E-Bass.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 473,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Slap Bass 1",
+          "gm_program": 36,
+          "cc_events": 3695,
+          "notes": 473,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Electric Piano Rhodes",
+          "gm_program": 4,
+          "cc_events": 2730,
+          "notes": 155,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Leads/FM Is Growing On Me.fxp",
+          "gm_program": null,
+          "cc_events": 3364,
+          "notes": 317,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 wavetable funk answer, formant off",
+          "gm_program": null,
+          "cc_events": 2836,
+          "notes": 106,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -3.8,
+        "subCorr": 0.997,
+        "stereoWidthHi": 0.41,
+        "pauses": 5,
+        "evolutionHz": 430.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "fb-02",
+      "title": "Nova Circuit",
+      "rig": "hyper_trance_festival",
+      "note": "",
+      "bpm": 150.0,
+      "duration_sec": 179.2,
+      "wav": "engine/masters/feedback/fb-02_nova_circuit_hyper_trance.wav",
+      "mp3": "engine/masters/feedback/fb-02_nova_circuit_hyper_trance.mp3",
+      "pauses_applied": 5,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1078,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/Rumble.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 768,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Stefan Singer/Basses/Sequenced Psy Bass.fxp",
+          "gm_program": null,
+          "cc_events": 4638,
+          "notes": 768,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp",
+          "gm_program": null,
+          "cc_events": 3640,
+          "notes": 230,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 festival lead, formant off",
+          "gm_program": null,
+          "cc_events": 4828,
+          "notes": 594,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Glockenspiel",
+          "gm_program": 9,
+          "cc_events": 3891,
+          "notes": 251,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -6.0,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.41,
+        "pauses": 5,
+        "evolutionHz": 301.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "fb-03",
+      "title": "Ivory Undertow",
+      "rig": "piano_liquid_dnb",
+      "note": "",
+      "bpm": 174.0,
+      "duration_sec": 165.52,
+      "wav": "engine/masters/feedback/fb-03_ivory_undertow_piano_liquid_dnb.wav",
+      "mp3": "engine/masters/feedback/fb-03_ivory_undertow_piano_liquid_dnb.mp3",
+      "pauses_applied": 5,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1321,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/Mellow.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 406,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp",
+          "gm_program": null,
+          "cc_events": 5064,
+          "notes": 406,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Acoustic Grand Piano",
+          "gm_program": 0,
+          "cc_events": 3900,
+          "notes": 260,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Orchestral Harp",
+          "gm_program": 46,
+          "cc_events": 4890,
+          "notes": 495,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 glass air counter, formant off",
+          "gm_program": null,
+          "cc_events": 4073,
+          "notes": 173,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -4.6,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.4,
+        "pauses": 4,
+        "evolutionHz": 215.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "v4_03_prism_collapse",
+      "title": "Prism Collapse",
+      "rig": "prism_piano_trance",
+      "note": "Reworked as piano/harp hyper-trance. Not rendered as color-bass.",
+      "bpm": 150.0,
+      "duration_sec": 172.8,
+      "wav": "engine/masters/feedback/v4-09_prism_collapse_piano_hyper_trance.wav",
+      "mp3": "engine/masters/feedback/v4-09_prism_collapse_piano_hyper_trance.mp3",
+      "pauses_applied": 5,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 883,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/Plain.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 716,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp",
+          "gm_program": null,
+          "cc_events": 4466,
+          "notes": 716,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Acoustic Grand Piano",
+          "gm_program": 0,
+          "cc_events": 3510,
+          "notes": 217,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Orchestral Harp",
+          "gm_program": 46,
+          "cc_events": 4596,
+          "notes": 543,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 festival counter, formant off",
+          "gm_program": null,
+          "cc_events": 3675,
+          "notes": 165,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -5.0,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.37,
+        "pauses": 3,
+        "evolutionHz": 429.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "v4_01_blackout_siren",
+      "title": "Blackout Siren",
+      "rig": "blackout_piano_dnb",
+      "note": "",
+      "bpm": 174.0,
+      "duration_sec": 148.97,
+      "wav": "engine/masters/feedback/v4-07_blackout_siren_piano_dnb.wav",
+      "mp3": "engine/masters/feedback/v4-07_blackout_siren_piano_dnb.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1237,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/A.Liv/Basses/808er Than 808.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 380,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Altenberg/Basses/Neuro.fxp",
+          "gm_program": null,
+          "cc_events": 4592,
+          "notes": 380,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Acoustic Grand Piano",
+          "gm_program": 0,
+          "cc_events": 3510,
+          "notes": 207,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Damon Armani/Leads/Golden Chord.fxp",
+          "gm_program": null,
+          "cc_events": 4394,
+          "notes": 442,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 unison rave lead, formant off",
+          "gm_program": null,
+          "cc_events": 3669,
+          "notes": 159,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -3.5,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.4,
+        "pauses": 4,
+        "evolutionHz": 696.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "v4_02_warehouse_909",
+      "title": "Warehouse 909",
+      "rig": "acid_techno",
+      "note": "",
+      "bpm": 144.0,
+      "duration_sec": 166.67,
+      "wav": "engine/masters/feedback/v4-08_warehouse_909_acid_techno.wav",
+      "mp3": "engine/masters/feedback/v4-08_warehouse_909_acid_techno.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1464,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Cybersoda/Leads/Simple 808.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 500,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Everybody Needs A 303, Really.fxp",
+          "gm_program": null,
+          "cc_events": 4402,
+          "notes": 500,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Inigo Kennedy/Atmospheres/Alone.fxp",
+          "gm_program": null,
+          "cc_events": 3250,
+          "notes": 144,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Luna/Leads/JP8K Supersaw.fxp",
+          "gm_program": null,
+          "cc_events": 4024,
+          "notes": 387,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Cybersoda/Basses/Acid Bassline 1.fxp",
+          "gm_program": null,
+          "cc_events": 3361,
+          "notes": 111,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.0,
+        "truePeakDb": -2.3,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.45,
+        "pauses": 4,
+        "evolutionHz": 620.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "v4_04_kinetix",
+      "title": "Kinetix",
+      "rig": "kinetix_fm_house",
+      "note": "",
+      "bpm": 128.0,
+      "duration_sec": 172.5,
+      "wav": "engine/masters/feedback/v4-10_kinetix_fm_house.wav",
+      "mp3": "engine/masters/feedback/v4-10_kinetix_fm_house.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1265,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Rozzer/Basses/Tight FM Bass.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 429,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Fresh FM Bass.fxp",
+          "gm_program": null,
+          "cc_events": 3965,
+          "notes": 429,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Damon Armani/Pads/House Of Chords.fxp",
+          "gm_program": null,
+          "cc_events": 2990,
+          "notes": 189,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp",
+          "gm_program": null,
+          "cc_events": 3772,
+          "notes": 391,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Luna/Basses/FM Donk.fxp",
+          "gm_program": null,
+          "cc_events": 3120,
+          "notes": 130,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -2.9,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.35,
+        "pauses": 4,
+        "evolutionHz": 562.0,
+        "pass": true,
+        "issues": []
+      }
+    },
+    {
+      "id": "v4_05_riftwalker",
+      "title": "Riftwalker",
+      "rig": "jungle_reese",
+      "note": "",
+      "bpm": 170.0,
+      "duration_sec": 163.76,
+      "wav": "engine/masters/feedback/v4-11_riftwalker_jungle_reese.wav",
+      "mp3": "engine/masters/feedback/v4-11_riftwalker_jungle_reese.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1240,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/From Subs To Reeses & Back Again.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 411,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/Rubber Bass.fxp",
+          "gm_program": null,
+          "cc_events": 5115,
+          "notes": 411,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Electric Piano Rhodes",
+          "gm_program": 4,
+          "cc_events": 3770,
+          "notes": 243,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp",
+          "gm_program": null,
+          "cc_events": 4480,
+          "notes": 355,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp",
+          "gm_program": null,
+          "cc_events": 3929,
+          "notes": 159,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -5.7,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.35,
+        "pauses": 4,
+        "evolutionHz": 310.0,
+        "pass": true,
+        "issues": []
+      }
+    }
+  ]
+}

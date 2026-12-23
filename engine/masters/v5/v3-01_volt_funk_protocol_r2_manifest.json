@@ -1,0 +1,91 @@
+{
+  "id": "v5_00_volt_funk_protocol_r2",
+  "title": "Volt Funk Protocol",
+  "rig": "volt_funk_r2",
+  "note": "",
+  "bpm": 108.0,
+  "duration_sec": 142.22,
+  "wav": "engine/masters/v5/v3-01_volt_funk_protocol_r2.wav",
+  "mp3": "engine/masters/v5/v3-01_volt_funk_protocol_r2.mp3",
+  "pauses_applied": 5,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/cyberfunk",
+      "preset": "electronic/cyberfunk",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 637,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Deep End.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 293,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/FM Slap.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 924,
+      "notes": 293,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "dexed",
+      "host": "pedalboard/Dexed.vst3",
+      "preset": "POWERCLAV",
+      "gm_program": null,
+      "cart": "SynprezFM/SynprezFM_02.syx",
+      "cc_events": 288,
+      "notes": 644,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 FM cyber lead, formant off",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 776,
+      "notes": 238,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Clavinet",
+      "gm_program": 7,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 72,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [],
+  "kit": "cyberfunk",
+  "qa": {
+    "lufs": -10.3,
+    "truePeakDb": -4.9,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.42,
+    "pauses": 5,
+    "evolutionHz": 401.0,
+    "pass": true,
+    "issues": []
+  },
+  "site_id": "v3-01",
+  "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
+  "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+  "revision": 2
+}

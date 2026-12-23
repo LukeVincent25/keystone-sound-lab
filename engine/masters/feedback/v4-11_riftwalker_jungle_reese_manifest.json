@@ -1,0 +1,79 @@
+{
+  "id": "v4_05_riftwalker",
+  "title": "Riftwalker",
+  "rig": "jungle_reese",
+  "note": "",
+  "bpm": 170.0,
+  "duration_sec": 163.76,
+  "wav": "engine/masters/feedback/v4-11_riftwalker_jungle_reese.wav",
+  "mp3": "engine/masters/feedback/v4-11_riftwalker_jungle_reese.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1240,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/From Subs To Reeses & Back Again.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 411,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Rubber Bass.fxp",
+      "gm_program": null,
+      "cc_events": 5115,
+      "notes": 411,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Electric Piano Rhodes",
+      "gm_program": 4,
+      "cc_events": 3770,
+      "notes": 243,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp",
+      "gm_program": null,
+      "cc_events": 4480,
+      "notes": 355,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp",
+      "gm_program": null,
+      "cc_events": 3929,
+      "notes": 159,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.4,
+    "truePeakDb": -5.7,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.35,
+    "pauses": 4,
+    "evolutionHz": 310.0,
+    "pass": true,
+    "issues": []
+  }
+}

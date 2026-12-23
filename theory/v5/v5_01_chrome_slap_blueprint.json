@@ -1,0 +1,213 @@
+{
+  "id": "v5_01_chrome_slap",
+  "site_id": "v5-01",
+  "title": "Chrome Slap",
+  "lane": "Cyber-Funk",
+  "inspiredBy": "v3-01",
+  "genre": "FM Cyber-Funk \u00d7 Disco Slap-Bass",
+  "bpm": 112,
+  "key": "E minor",
+  "structure_archetype": "Bass-only opener \u2192 Disco-break groove \u2192 Fakeout \u2192 Octave-jump finale",
+  "total_bars": 56,
+  "duration_sec": 120.0,
+  "recommended_engines": [
+    "Dexed 6-op FM slap bass",
+    "FluidSynth clavinet (GM 7)",
+    "Surge XT FM lead"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 24,
+    "unique_2bar_bass_phrases": 16,
+    "unique_ratio": 0.67,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "opener_cut",
+      "start_bar": 3,
+      "start_beat": 15.0,
+      "dur_beats": 1.0,
+      "dur_sec": 0.536,
+      "style": "vacuum_pre_drop",
+      "startSec": 8.04,
+      "endSec": 8.57
+    },
+    {
+      "name": "disco_pocket",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.071,
+      "style": "mid_drop_pocket",
+      "startSec": 33.21,
+      "endSec": 34.29
+    },
+    {
+      "name": "pre_fakeout_silence",
+      "start_bar": 27,
+      "start_beat": 110.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.071,
+      "style": "vacuum_pre_drop",
+      "startSec": 58.93,
+      "endSec": 60.0
+    },
+    {
+      "name": "fakeout_slam",
+      "start_bar": 31,
+      "start_beat": 125.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.339,
+      "style": "fakeout_stop",
+      "startSec": 67.23,
+      "endSec": 68.57
+    },
+    {
+      "name": "finale_pocket",
+      "start_bar": 39,
+      "start_beat": 158.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.804,
+      "style": "mid_drop_pocket",
+      "startSec": 84.91,
+      "endSec": 85.71
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_01_chrome_slap.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 570,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 277,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 277,
+      "cc_events": 824
+    },
+    "chords_pad": {
+      "notes": 482,
+      "cc_events": 252
+    },
+    "lead_melody": {
+      "notes": 180,
+      "cc_events": 620
+    },
+    "counter_melody": {
+      "notes": 50,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "bass_only_opener",
+      "start_bar": 0,
+      "bars": 4,
+      "start_sec": 0.0,
+      "end_sec": 8.57,
+      "motif": "A",
+      "drum_mode": "none",
+      "key": "E natural_minor",
+      "evolution": [
+        "state"
+      ]
+    },
+    {
+      "name": "funk_groove",
+      "start_bar": 4,
+      "bars": 8,
+      "start_sec": 8.57,
+      "end_sec": 25.71,
+      "motif": "A",
+      "drum_mode": "funk_a",
+      "key": "E natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "disco_break",
+      "start_bar": 12,
+      "bars": 8,
+      "start_sec": 25.71,
+      "end_sec": 42.86,
+      "motif": "B",
+      "drum_mode": "funk_disco",
+      "key": "E natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "clav_breakdown",
+      "start_bar": 20,
+      "bars": 8,
+      "start_sec": 42.86,
+      "end_sec": 60.0,
+      "motif": "C",
+      "drum_mode": "perc_only",
+      "key": "E natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "fakeout_tease",
+      "start_bar": 28,
+      "bars": 4,
+      "start_sec": 60.0,
+      "end_sec": 68.57,
+      "motif": "A",
+      "drum_mode": "funk_halftime",
+      "key": "E natural_minor",
+      "evolution": [
+        "state"
+      ]
+    },
+    {
+      "name": "octave_jump_finale",
+      "start_bar": 32,
+      "bars": 16,
+      "start_sec": 68.57,
+      "end_sec": 102.86,
+      "motif": "D",
+      "drum_mode": "funk_double",
+      "key": "E natural_minor",
+      "evolution": [
+        "octave_pop",
+        "answer",
+        "lift",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "outro",
+      "start_bar": 48,
+      "bars": 8,
+      "start_sec": 102.86,
+      "end_sec": 120.0,
+      "motif": "B",
+      "drum_mode": "funk_a",
+      "key": "E natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

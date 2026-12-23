@@ -1,0 +1,80 @@
+{
+  "id": "v4_04_kinetix",
+  "title": "Kinetix",
+  "rig": "fm_cyberfunk_slap",
+  "note": "Steered toward Luke's 5-star Volt Funk FM cyber-funk / slap-bass direction, with continuous CC motion so the bass does not sit static.",
+  "bpm": 128.0,
+  "duration_sec": 172.5,
+  "wav": "/workspace/engine/masters/04_kinetix_fm_cyberfunk_slap.wav",
+  "mp3": "/workspace/engine/masters/04_kinetix_fm_cyberfunk_slap.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1265,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Rozzer/Basses/Tight FM Bass.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 428,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/FM Slap.fxp",
+      "gm_program": null,
+      "cc_events": 1970,
+      "notes": 428,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Damon Armani/Pads/House Of Chords.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 189,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp",
+      "gm_program": null,
+      "cc_events": 2162,
+      "notes": 390,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Fresh FM Bass.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 130,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.3,
+    "truePeakDb": -4.1,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.42,
+    "pauses": 4,
+    "evolutionHz": 861.0,
+    "pass": true,
+    "issues": []
+  },
+  "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+}

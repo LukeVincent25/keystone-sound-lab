@@ -1,0 +1,1888 @@
+[
+  {
+    "id": "v3-01",
+    "title": "Volt Funk Protocol",
+    "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass",
+    "bpm": 108,
+    "key": "D Phrygian",
+    "structure_archetype": "Cold Slap Tease \u2192 Cyber-Funk Drop 1 \u2192 Slap-Bass Strip \u2192 Glassy FM Breakdown \u2192 Clean Octave Slap Drop 2 \u2192 Call-and-Response Fill \u2192 DJ Outro",
+    "total_bars": 88,
+    "duration_sec": 195.56,
+    "recommended_engines": [
+      "Surge XT (4-op FM slap bass + glassy FM keys)",
+      "Odin2 (cyber FM lead, no formant/talk path)",
+      "FluidSynth (GM Clavinet stabs)",
+      "Midtempo funk kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_factory/Basses/Deep Sub.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic FM Slap.fxp"
+      },
+      "chords_pad": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Damon Armani/Pads/Glass Keys.fxp"
+      },
+      "lead_melody": {
+        "engine": "odin2",
+        "note": "Odin2 4-op FM cyber lead, formant/talk modules off"
+      },
+      "counter_melody": {
+        "engine": "fluidsynth",
+        "gm_program": 7,
+        "note": "Clavinet funk stabs"
+      },
+      "drums": {
+        "engine": "internal_kit",
+        "note": "Midtempo funk kit: dry kick, tight snare, 16th hats"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 5,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "pauses": [
+      {
+        "name": "tease_vacuum",
+        "start_bar": 7,
+        "start_beat": 30.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 1.5,
+        "dur_sec": 0.833,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "pre_drop2_dead_air",
+        "start_bar": 47,
+        "start_beat": 189.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.389,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop2_pocket",
+        "start_bar": 63,
+        "start_beat": 254.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "fill_fakeout",
+        "start_bar": 71,
+        "start_beat": 286.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.111,
+        "style": "fakeout_stop"
+      }
+    ],
+    "midi_file": "v3-01.mid",
+    "rig": "tech_house",
+    "role": "revised",
+    "replaces": "v3-01",
+    "feedback_notes": "Revised v3-01. Drop 2 is a clean instrumental octave slap-bass. The original 'Octave Talk-Bass Switch-Up' layer is removed.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1445,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 583,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 583,
+        "cc_events": 4043
+      },
+      "chords_pad": {
+        "notes": 128,
+        "cc_events": 2860
+      },
+      "lead_melody": {
+        "notes": 362,
+        "cc_events": 3584
+      },
+      "counter_melody": {
+        "notes": 133,
+        "cc_events": 2993
+      }
+    },
+    "sections": [
+      {
+        "name": "cold_slap_tease",
+        "bars": 8,
+        "energy": 0.74,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "midtempo_funk",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "drop1_cyber_funk_groove",
+        "bars": 16,
+        "energy": 0.96,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "slap_bass_strip",
+        "bars": 8,
+        "energy": 0.7,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      },
+      {
+        "name": "glassy_fm_breakdown",
+        "bars": 16,
+        "energy": 0.46,
+        "motif": "B",
+        "prog": "glass",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "drop2_clean_octave_slap",
+        "bars": 24,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "peak",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "call_response_fill",
+        "bars": 8,
+        "energy": 0.82,
+        "motif": "D",
+        "prog": "peak",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "cyber_funk_outro",
+        "bars": 8,
+        "energy": 0.52,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "midtempo_funk",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "fb-01",
+    "title": "Chrome Relay",
+    "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass",
+    "bpm": 114,
+    "key": "C Phrygian",
+    "structure_archetype": "Instant Pocket Opener \u2192 Half-Time Fakeout \u2192 Slap Drop 1 \u2192 Clav/Rhodes Break \u2192 Octave Slap Peak \u2192 Relay Outro",
+    "total_bars": 84,
+    "duration_sec": 176.84,
+    "recommended_engines": [
+      "FluidSynth (GM Slap Bass 1 + Rhodes)",
+      "Surge XT (FM stab bass + Juno chorus pad)",
+      "Odin2 (wavetable funk lead)",
+      "Dry midtempo kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_factory/Basses/Sine Sub.fxp"
+      },
+      "melodic_bass": {
+        "engine": "fluidsynth",
+        "gm_program": 36,
+        "note": "Slap Bass 1, clean instrumental pops"
+      },
+      "chords_pad": {
+        "engine": "fluidsynth",
+        "gm_program": 4,
+        "note": "Electric Piano Rhodes"
+      },
+      "lead_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Luna/Leads/FM Relay Lead.fxp"
+      },
+      "counter_melody": {
+        "engine": "odin2",
+        "note": "Odin2 wavetable funk answer phrases"
+      },
+      "drums": {
+        "engine": "internal_kit",
+        "note": "Dry pocket kit with rim ghosts"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 5,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "pauses": [
+      {
+        "name": "opener_pocket",
+        "start_bar": 15,
+        "start_beat": 62.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.789,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "fakeout_vacuum",
+        "start_bar": 23,
+        "start_beat": 93.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.316,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "drop1_cut",
+        "start_bar": 35,
+        "start_beat": 142.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.053,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "pre_peak_dead_air",
+        "start_bar": 55,
+        "start_beat": 221.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.316,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "peak_tape_stop",
+        "start_bar": 67,
+        "start_beat": 270.0,
+        "dur_beats": 2.0,
+        "dur_sec": 1.053,
+        "style": "tape_stop"
+      }
+    ],
+    "midi_file": "fb-01.mid",
+    "rig": "tech_house",
+    "role": "new",
+    "replaces": null,
+    "feedback_notes": "New cyber-funk song related to Volt Funk, different key, tempo, palette, and form.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1478,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 473,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 473,
+        "cc_events": 3695
+      },
+      "chords_pad": {
+        "notes": 155,
+        "cc_events": 2730
+      },
+      "lead_melody": {
+        "notes": 317,
+        "cc_events": 3364
+      },
+      "counter_melody": {
+        "notes": 106,
+        "cc_events": 2836
+      }
+    },
+    "sections": [
+      {
+        "name": "instant_pocket_opener",
+        "bars": 16,
+        "energy": 0.8,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "halftime_fakeout",
+        "bars": 8,
+        "energy": 0.72,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "halftime_dubstep",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "slap_drop_1",
+        "bars": 20,
+        "energy": 0.98,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "clav_rhodes_break",
+        "bars": 12,
+        "energy": 0.44,
+        "motif": "B",
+        "prog": "break",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "octave_slap_peak",
+        "bars": 20,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "peak",
+        "mod_root": "F",
+        "mod_scale": "phrygian",
+        "drum_mode": "midtempo_funk",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "relay_outro",
+        "bars": 8,
+        "energy": 0.5,
+        "motif": "D",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": true
+      }
+    ]
+  },
+  {
+    "id": "fb-02",
+    "title": "Nova Circuit",
+    "genre": "Hyper-Trance \u00d7 Hardstyle Festival Anthem",
+    "bpm": 150,
+    "key": "A minor \u2192 C major",
+    "structure_archetype": "Cold Supersaw Hook \u2192 Rolling Drop 1 \u2192 Bell/Piano Breakdown \u2192 C-Major Key-Lift Drop 2 \u2192 Anthem Fill \u2192 Afterglow Outro",
+    "total_bars": 112,
+    "duration_sec": 179.2,
+    "recommended_engines": [
+      "Surge XT (rolling psy-bass + 96-osc supersaw)",
+      "Odin2 (festival anthem lead)",
+      "FluidSynth (glockenspiel / tubular bells)",
+      "Hardstyle/trance kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_factory/Basses/Trance Sub.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Cybersoda/Basses/Rolling Psy Bass.fxp"
+      },
+      "chords_pad": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp"
+      },
+      "lead_melody": {
+        "engine": "odin2",
+        "note": "Odin2 stereo unison festival lead"
+      },
+      "counter_melody": {
+        "engine": "fluidsynth",
+        "gm_program": 9,
+        "note": "Glockenspiel hook answers"
+      },
+      "drums": {
+        "engine": "internal_kit",
+        "note": "Hardstyle kick + clap stack"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 5,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "pauses": [
+      {
+        "name": "hook_to_drop_vacuum",
+        "start_bar": 15,
+        "start_beat": 61.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.0,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "keylift_dead_air",
+        "start_bar": 55,
+        "start_beat": 221.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.2,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop2_fakeout",
+        "start_bar": 71,
+        "start_beat": 286.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "fill_tape_stop",
+        "start_bar": 95,
+        "start_beat": 382.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "tape_stop"
+      }
+    ],
+    "midi_file": "fb-02.mid",
+    "rig": "hyper_trance",
+    "role": "new",
+    "replaces": null,
+    "feedback_notes": "New hyper-trance festival track in the Solar Euphoria lane, different key and form.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1078,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 768,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 768,
+        "cc_events": 4638
+      },
+      "chords_pad": {
+        "notes": 230,
+        "cc_events": 3640
+      },
+      "lead_melody": {
+        "notes": 594,
+        "cc_events": 4828
+      },
+      "counter_melody": {
+        "notes": 251,
+        "cc_events": 3891
+      }
+    },
+    "sections": [
+      {
+        "name": "cold_supersaw_hook",
+        "bars": 16,
+        "energy": 0.58,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "rolling_drop_1",
+        "bars": 24,
+        "energy": 0.96,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "hardstyle",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "bell_piano_breakdown",
+        "bars": 16,
+        "energy": 0.44,
+        "motif": "B",
+        "prog": "anthem",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "c_major_keylift_drop_2",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "lift",
+        "mod_root": "C",
+        "mod_scale": "major",
+        "drum_mode": "hardstyle",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "anthem_fill",
+        "bars": 16,
+        "energy": 0.9,
+        "motif": "D",
+        "prog": "lift",
+        "mod_root": "C",
+        "mod_scale": "major",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "afterglow_outro",
+        "bars": 8,
+        "energy": 0.42,
+        "motif": "A",
+        "prog": "anthem",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "fb-03",
+    "title": "Ivory Undertow",
+    "genre": "Acoustic Piano \u00d7 Liquid Melodic DnB",
+    "bpm": 174,
+    "key": "C# minor \u2192 E major",
+    "structure_archetype": "Piano Intro \u2192 Rolling Build \u2192 Liquid Drop 1 \u2192 Harp/Piano Bridge \u2192 E-Major Drop 2 \u2192 Counter Fill \u2192 Piano Resolve",
+    "total_bars": 120,
+    "duration_sec": 165.52,
+    "recommended_engines": [
+      "FluidSynth (Acoustic Grand Piano + Concert Harp)",
+      "Surge XT (liquid sub + soft Reese)",
+      "Odin2 (air pad / glass counter)",
+      "Liquid DnB kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_factory/Basses/Liquid Sub.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Vospi/Basses/Soft Liquid Reese.fxp"
+      },
+      "chords_pad": {
+        "engine": "fluidsynth",
+        "gm_program": 0,
+        "note": "Acoustic Grand Piano"
+      },
+      "lead_melody": {
+        "engine": "fluidsynth",
+        "gm_program": 46,
+        "note": "Orchestral Harp answers over piano"
+      },
+      "counter_melody": {
+        "engine": "odin2",
+        "note": "Odin2 glass air counter-melody"
+      },
+      "drums": {
+        "engine": "internal_kit",
+        "note": "Liquid two-step with ghost rims"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 5,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "pauses": [
+      {
+        "name": "build_dead_air",
+        "start_bar": 23,
+        "start_beat": 93.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.034,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop1_pocket",
+        "start_bar": 39,
+        "start_beat": 158.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "bridge_breath",
+        "start_bar": 71,
+        "start_beat": 286.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop2_fakeout",
+        "start_bar": 87,
+        "start_beat": 350.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "fill_tape_stop",
+        "start_bar": 111,
+        "start_beat": 446.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "tape_stop"
+      }
+    ],
+    "midi_file": "fb-03.mid",
+    "rig": "jumpup_dnb",
+    "role": "new",
+    "replaces": null,
+    "feedback_notes": "New piano-led liquid DnB in the Glass Meridian lane, different key and modulation.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1321,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 406,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 406,
+        "cc_events": 5064
+      },
+      "chords_pad": {
+        "notes": 260,
+        "cc_events": 3900
+      },
+      "lead_melody": {
+        "notes": 495,
+        "cc_events": 4890
+      },
+      "counter_melody": {
+        "notes": 173,
+        "cc_events": 4073
+      }
+    },
+    "sections": [
+      {
+        "name": "piano_intro",
+        "bars": 16,
+        "energy": 0.4,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "rolling_build",
+        "bars": 8,
+        "energy": 0.68,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "liquid_drop_1",
+        "bars": 32,
+        "energy": 0.98,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "liquid_dnb",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "harp_piano_bridge",
+        "bars": 16,
+        "energy": 0.44,
+        "motif": "B",
+        "prog": "bridge",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "e_major_drop_2",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "lift",
+        "mod_root": "E",
+        "mod_scale": "major",
+        "drum_mode": "liquid_dnb",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "counter_fill",
+        "bars": 8,
+        "energy": 0.78,
+        "motif": "D",
+        "prog": "lift",
+        "mod_root": "E",
+        "mod_scale": "major",
+        "drum_mode": "liquid_dnb",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": true
+      },
+      {
+        "name": "piano_resolve",
+        "bars": 8,
+        "energy": 0.38,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "v4_03_prism_collapse",
+    "title": "Prism Collapse",
+    "genre": "Piano/Harp \u00d7 Hyper-Trance Festival",
+    "bpm": 150,
+    "key": "G minor \u2192 Bb major",
+    "structure_archetype": "Piano/Harp Motif \u2192 Tape-Stop Vacuum \u2192 Trance Drop 1 \u2192 Brand-New Bridge \u2192 Fakeout Slam \u2192 Bb-Major Festival Drop 2 \u2192 Harp Outro",
+    "total_bars": 108,
+    "duration_sec": 172.8,
+    "recommended_engines": [
+      "FluidSynth (Grand Piano + Concert Harp)",
+      "Surge XT (supersaw + rolling trance bass)",
+      "Odin2 (festival lead)",
+      "Trance/hardstyle kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_factory/Basses/Festival Sub.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Trance Roller.fxp"
+      },
+      "chords_pad": {
+        "engine": "fluidsynth",
+        "gm_program": 0,
+        "note": "Acoustic Grand Piano"
+      },
+      "lead_melody": {
+        "engine": "fluidsynth",
+        "gm_program": 46,
+        "note": "Orchestral Harp motif"
+      },
+      "counter_melody": {
+        "engine": "odin2",
+        "note": "Odin2 festival counter lead"
+      },
+      "drums": {
+        "engine": "internal_kit",
+        "note": "Hyper-trance / hardstyle kit"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 5,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C",
+      "D"
+    ],
+    "pauses": [
+      {
+        "name": "tape_stop_silence_drop1",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "tape_stop"
+      },
+      {
+        "name": "drop1_mid_pocket",
+        "start_bar": 27,
+        "start_beat": 110.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "fakeout_slam_vacuum",
+        "start_bar": 63,
+        "start_beat": 253.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.0,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "drop2_final_breath",
+        "start_bar": 79,
+        "start_beat": 318.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "outro_breath",
+        "start_bar": 95,
+        "start_beat": 382.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.8,
+        "style": "vacuum_pre_drop"
+      }
+    ],
+    "midi_file": "v4_03_prism_collapse.mid",
+    "rig": "hyper_trance",
+    "role": "reworked",
+    "replaces": "v4_03_prism_collapse",
+    "feedback_notes": "Reworked away from color-bass/riddim into the liked hyper-trance / piano lane. Original comb-growl color-bass identity is dropped.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 883,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 716,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 716,
+        "cc_events": 4466
+      },
+      "chords_pad": {
+        "notes": 217,
+        "cc_events": 3510
+      },
+      "lead_melody": {
+        "notes": 543,
+        "cc_events": 4596
+      },
+      "counter_melody": {
+        "notes": 165,
+        "cc_events": 3675
+      }
+    },
+    "sections": [
+      {
+        "name": "piano_harp_intro",
+        "bars": 16,
+        "energy": 0.44,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "trance_drop_1",
+        "bars": 24,
+        "energy": 0.98,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "hardstyle",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "new_melody_bridge",
+        "bars": 16,
+        "energy": 0.46,
+        "motif": "B",
+        "prog": "bridge",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "fakeout_slam",
+        "bars": 8,
+        "energy": 0.78,
+        "motif": "A",
+        "prog": "bridge",
+        "drum_mode": "four_on_floor",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "bb_major_festival_drop_2",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "lift",
+        "mod_root": "Bb",
+        "mod_scale": "major",
+        "drum_mode": "hardstyle",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "harp_outro",
+        "bars": 12,
+        "energy": 0.36,
+        "motif": "D",
+        "prog": "main",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": true
+      }
+    ]
+  },
+  {
+    "id": "v4_01_blackout_siren",
+    "title": "Blackout Siren",
+    "genre": "Festival Dancefloor / Jump-Up DnB",
+    "bpm": 174,
+    "key": "F natural_minor",
+    "structure_archetype": "Cold Siren Intro \u2192 4-Bar Sub-Only Fakeout \u2192 Melodic Drop 1 \u2192 Piano Breakdown \u2192 Key-Lift Drop 2 (Ab Major)",
+    "total_bars": 108,
+    "duration_sec": 148.97,
+    "recommended_engines": [
+      "Surge XT (808er Than 808 + Neuro bass)",
+      "FluidSynth (Acoustic Grand Piano breakdown)",
+      "Odin2 (stereo unison rave lead)",
+      "Club DnB Kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/A.Liv/Basses/808er Than 808.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Altenberg/Basses/Neuro.fxp"
+      },
+      "chords_pad": {
+        "engine": "fluidsynth",
+        "gm_program": 0,
+        "note": "Acoustic Grand Piano breakdown + Surge pad"
+      },
+      "lead_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Giana Brotherz/Basses/Wobbler.fxp"
+      },
+      "counter_melody": {
+        "engine": "odin2",
+        "note": "Odin2 stereo unison rave lead"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 4,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C"
+    ],
+    "pauses": [
+      {
+        "name": "pre_fakeout_breath",
+        "start_bar": 11,
+        "start_beat": 46.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "fakeout_to_drop1_vacuum",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "drop1_mid_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.69,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "key_lift_pre_drop_vacuum",
+        "start_bar": 63,
+        "start_beat": 253.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.034,
+        "style": "vacuum_pre_drop"
+      }
+    ],
+    "midi_file": "v4_01_blackout_siren.mid",
+    "rig": "jumpup_dnb",
+    "role": "aligned",
+    "replaces": null,
+    "feedback_notes": "Aligned v4 blueprint included for engine render. Instrumental only.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1237,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 380,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 380,
+        "cc_events": 4592
+      },
+      "chords_pad": {
+        "notes": 207,
+        "cc_events": 3510
+      },
+      "lead_melody": {
+        "notes": 442,
+        "cc_events": 4394
+      },
+      "counter_melody": {
+        "notes": 159,
+        "cc_events": 3669
+      }
+    },
+    "sections": [
+      {
+        "name": "cold_siren_intro",
+        "bars": 12,
+        "energy": 0.55,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "sub_only_fakeout",
+        "bars": 4,
+        "energy": 0.78,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "none",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      },
+      {
+        "name": "melodic_drop_1",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "dnb_two_step",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "acoustic_piano_breakdown",
+        "bars": 16,
+        "energy": 0.42,
+        "motif": "B",
+        "prog": "lift",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "key_lift_drop_2",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "lift",
+        "mod_root": "Ab",
+        "mod_scale": "major",
+        "drum_mode": "dnb_two_step",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "outro_roller",
+        "bars": 12,
+        "energy": 0.5,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "dnb_two_step",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "v4_02_warehouse_909",
+    "title": "Warehouse 909",
+    "genre": "Peak-Time Acid / Hard Techno",
+    "bpm": 144,
+    "key": "C# phrygian",
+    "structure_archetype": "Cold Kick/Rumble Start \u2192 Acid Unmute \u2192 Reverb-Cut Slam \u2192 Bass-Only Tribal Bridge \u2192 Warehouse Overdrive",
+    "total_bars": 100,
+    "duration_sec": 166.67,
+    "recommended_engines": [
+      "Surge XT (Simple 808 + 303 acid)",
+      "Odin2 (rave stabs via Golden Chord / acid bassline)",
+      "Industrial 909 Kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Cybersoda/Leads/Simple 808.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Everybody Needs A 303, Really.fxp"
+      },
+      "chords_pad": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Inigo Kennedy/Atmospheres/Alone.fxp"
+      },
+      "lead_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Damon Armani/Leads/Golden Chord.fxp"
+      },
+      "counter_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Cybersoda/Basses/Acid Bassline 1 .fxp"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 4,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C"
+    ],
+    "pauses": [
+      {
+        "name": "hard_reverb_cut_slam",
+        "start_bar": 15,
+        "start_beat": 61.5,
+        "dur_beats": 2.5,
+        "dur_sec": 1.042,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "climax1_pocket_cut",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.833,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "stutter_stop_1",
+        "start_bar": 54,
+        "start_beat": 218.0,
+        "dur_beats": 1.5,
+        "dur_sec": 0.625,
+        "style": "fakeout_stop"
+      },
+      {
+        "name": "stutter_stop_2_slam",
+        "start_bar": 55,
+        "start_beat": 222.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.833,
+        "style": "vacuum_pre_drop"
+      }
+    ],
+    "midi_file": "v4_02_warehouse_909.mid",
+    "rig": "acid_techno",
+    "role": "aligned",
+    "replaces": null,
+    "feedback_notes": "Aligned v4 blueprint included for engine render.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1464,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 500,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 500,
+        "cc_events": 4402
+      },
+      "chords_pad": {
+        "notes": 144,
+        "cc_events": 3250
+      },
+      "lead_melody": {
+        "notes": 387,
+        "cc_events": 4024
+      },
+      "counter_melody": {
+        "notes": 111,
+        "cc_events": 3361
+      }
+    },
+    "sections": [
+      {
+        "name": "cold_rumble_opener",
+        "bars": 16,
+        "energy": 0.88,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "rave_stab_climax_1",
+        "bars": 24,
+        "energy": 1.0,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "tribal_bass_bridge",
+        "bars": 16,
+        "energy": 0.62,
+        "motif": "B",
+        "prog": "tension",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      },
+      {
+        "name": "warehouse_overdrive",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "dj_outro",
+        "bars": 12,
+        "energy": 0.55,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "v4_04_kinetix",
+    "title": "Kinetix",
+    "genre": "Peak-Hour Melodic Tech House",
+    "bpm": 128,
+    "key": "A dorian",
+    "structure_archetype": "Instant DJ Groove \u2192 Main Festival Groove \u2192 Filter-Sweep Break \u2192 Stacked Stab Peak \u2192 DJ Mix Outro",
+    "total_bars": 92,
+    "duration_sec": 172.5,
+    "recommended_engines": [
+      "Surge XT (Tight FM Bass + Fresh FM Bass + House Of Chords)",
+      "Surge XT (Classic Organ Bass + FM Donk)",
+      "909/Latin Perc Kit"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Rozzer/Basses/Tight FM Bass.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Bass/Fresh FM Bass.fxp"
+      },
+      "chords_pad": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Damon Armani/Pads/House Of Chords.fxp"
+      },
+      "lead_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp"
+      },
+      "counter_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Luna/Basses/FM Donk.fxp"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 4,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C"
+    ],
+    "pauses": [
+      {
+        "name": "two_beat_drum_out_pocket",
+        "start_bar": 15,
+        "start_beat": 62.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.938,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "groove_mid_cut",
+        "start_bar": 31,
+        "start_beat": 126.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.703,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "pre_peak_dead_air",
+        "start_bar": 55,
+        "start_beat": 221.0,
+        "dur_beats": 3.0,
+        "dur_sec": 1.406,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "peak_bar16_pocket",
+        "start_bar": 71,
+        "start_beat": 286.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.703,
+        "style": "mid_drop_pocket"
+      }
+    ],
+    "midi_file": "v4_04_kinetix.mid",
+    "rig": "tech_house",
+    "role": "aligned",
+    "replaces": null,
+    "feedback_notes": "Aligned v4 blueprint. Original 1-bar silence trimmed to 1.41s to keep pauses inside 0.4\u20131.5s.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1265,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 429,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 429,
+        "cc_events": 3965
+      },
+      "chords_pad": {
+        "notes": 189,
+        "cc_events": 2990
+      },
+      "lead_melody": {
+        "notes": 391,
+        "cc_events": 3772
+      },
+      "counter_melody": {
+        "notes": 130,
+        "cc_events": 3120
+      }
+    },
+    "sections": [
+      {
+        "name": "instant_dj_groove",
+        "bars": 16,
+        "energy": 0.78,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "main_festival_groove",
+        "bars": 24,
+        "energy": 0.94,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "filter_sweep_breakdown",
+        "bars": 16,
+        "energy": 0.46,
+        "motif": "B",
+        "prog": "peak",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "stacked_stab_peak",
+        "bars": 28,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "peak",
+        "drum_mode": "four_on_floor",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "dj_mix_outro",
+        "bars": 8,
+        "energy": 0.55,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "four_on_floor",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      }
+    ]
+  },
+  {
+    "id": "v4_05_riftwalker",
+    "title": "Riftwalker",
+    "genre": "Dark Atmospheric Jungle / Liquid-Neuro Roller",
+    "bpm": 170,
+    "key": "D natural_minor",
+    "structure_archetype": "Dark Rain/Sub Intro \u2192 Evolving Reese Drop \u2192 Jazz-Chord Rhodes Bridge \u2192 Half-Time Switch \u2192 Rolling Jungle Finale",
+    "total_bars": 116,
+    "duration_sec": 163.76,
+    "recommended_engines": [
+      "Surge XT (From Subs To Reeses + Primitive Reese)",
+      "FluidSynth (Electric Piano Rhodes)",
+      "Surge XT (Shimmer Glimmer + Taped Plucks)"
+    ],
+    "preset_palette": {
+      "sub_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Kinsey Dulcet/Bass/From Subs To Reeses & Back Again.fxp"
+      },
+      "melodic_bass": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp"
+      },
+      "chords_pad": {
+        "engine": "fluidsynth",
+        "gm_program": 4,
+        "note": "Electric Piano Rhodes jazz chords + Surge shimmer pad"
+      },
+      "lead_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp"
+      },
+      "counter_melody": {
+        "engine": "surge_xt",
+        "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp"
+      }
+    },
+    "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+    "motifs_count": 4,
+    "motifs": [
+      "A",
+      "A2",
+      "B",
+      "C"
+    ],
+    "pauses": [
+      {
+        "name": "intro_breath_cutout",
+        "start_bar": 15,
+        "start_beat": 62.5,
+        "dur_beats": 1.5,
+        "dur_sec": 0.529,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "drop1_bar16_pocket",
+        "start_bar": 31,
+        "start_beat": 126.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.706,
+        "style": "mid_drop_pocket"
+      },
+      {
+        "name": "halftime_entry_vacuum",
+        "start_bar": 63,
+        "start_beat": 253.5,
+        "dur_beats": 2.5,
+        "dur_sec": 0.882,
+        "style": "vacuum_pre_drop"
+      },
+      {
+        "name": "switch_to_finale_cut",
+        "start_bar": 71,
+        "start_beat": 286.0,
+        "dur_beats": 2.0,
+        "dur_sec": 0.706,
+        "style": "fakeout_stop"
+      }
+    ],
+    "midi_file": "v4_05_riftwalker.mid",
+    "rig": "jungle_reese",
+    "role": "aligned",
+    "replaces": null,
+    "feedback_notes": "Aligned v4 blueprint included for engine render.",
+    "channel_contract": {
+      "drums": 9,
+      "sub_bass": 1,
+      "melodic_bass": 2,
+      "chords_pad": 3,
+      "lead_melody": 4,
+      "counter_melody": 5
+    },
+    "cc_contract": {
+      "74": "cutoff",
+      "71": "resonance",
+      "1": "morph",
+      "11": "drive",
+      "65": "glide"
+    },
+    "track_stats": {
+      "drums": {
+        "notes": 1240,
+        "cc_events": 0
+      },
+      "sub_bass": {
+        "notes": 411,
+        "cc_events": 0
+      },
+      "melodic_bass": {
+        "notes": 411,
+        "cc_events": 5115
+      },
+      "chords_pad": {
+        "notes": 243,
+        "cc_events": 3770
+      },
+      "lead_melody": {
+        "notes": 355,
+        "cc_events": 4480
+      },
+      "counter_melody": {
+        "notes": 159,
+        "cc_events": 3929
+      }
+    },
+    "sections": [
+      {
+        "name": "rain_sub_intro",
+        "bars": 16,
+        "energy": 0.42,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": false,
+        "counter_on": false
+      },
+      {
+        "name": "evolving_reese_drop_1",
+        "bars": 32,
+        "energy": 0.96,
+        "motif": "A2",
+        "prog": "main",
+        "drum_mode": "dnb_two_step",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "jazz_rhodes_bridge",
+        "bars": 16,
+        "energy": 0.45,
+        "motif": "B",
+        "prog": "jazz",
+        "drum_mode": "none",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "halftime_switch",
+        "bars": 8,
+        "energy": 0.85,
+        "motif": "A",
+        "prog": "main",
+        "drum_mode": "halftime_dubstep",
+        "chords_on": false,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": false
+      },
+      {
+        "name": "rolling_jungle_finale",
+        "bars": 32,
+        "energy": 1.0,
+        "motif": "C",
+        "prog": "main",
+        "drum_mode": "dnb_two_step",
+        "chords_on": true,
+        "bass_on": true,
+        "lead_on": true,
+        "counter_on": true
+      },
+      {
+        "name": "atmo_outro",
+        "bars": 12,
+        "energy": 0.45,
+        "motif": "B",
+        "prog": "main",
+        "drum_mode": "minimal_perc",
+        "chords_on": true,
+        "bass_on": false,
+        "lead_on": false,
+        "counter_on": false
+      }
+    ]
+  }
+]

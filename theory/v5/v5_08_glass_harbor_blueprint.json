@@ -1,0 +1,186 @@
+{
+  "id": "v5_08_glass_harbor",
+  "site_id": "v5-08",
+  "title": "Glass Harbor",
+  "lane": "Piano Liquid DnB",
+  "inspiredBy": "v3-02",
+  "genre": "Rhodes & Piano \u00d7 Warm Sub Liquid DnB",
+  "bpm": 170,
+  "key": "D Dorian",
+  "structure_archetype": "Rhodes groove \u2192 Piano-led drop \u2192 Inverted breakdown \u2192 Second drop with counter-melody",
+  "total_bars": 96,
+  "duration_sec": 135.53,
+  "recommended_engines": [
+    "FluidSynth Rhodes (GM 4) + piano (GM 0)",
+    "Odin2 warm sub",
+    "Surge XT soft pad"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 36,
+    "unique_2bar_bass_phrases": 32,
+    "unique_ratio": 0.89,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "intro_cut",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "vacuum_pre_drop",
+      "startSec": 21.88,
+      "endSec": 22.59
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "mid_drop_pocket",
+      "startSec": 44.47,
+      "endSec": 45.18
+    },
+    {
+      "name": "breakdown_silence",
+      "start_bar": 63,
+      "start_beat": 253.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.059,
+      "style": "vacuum_pre_drop",
+      "startSec": 89.29,
+      "endSec": 90.35
+    },
+    {
+      "name": "drop2_tape",
+      "start_bar": 75,
+      "start_beat": 302.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "tape_stop",
+      "startSec": 106.59,
+      "endSec": 107.29
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_08_glass_harbor.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 948,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 334,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 334,
+      "cc_events": 1560
+    },
+    "chords_pad": {
+      "notes": 408,
+      "cc_events": 432
+    },
+    "lead_melody": {
+      "notes": 345,
+      "cc_events": 1136
+    },
+    "counter_melody": {
+      "notes": 114,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "rhodes_groove_intro",
+      "start_bar": 0,
+      "bars": 16,
+      "start_sec": 0.0,
+      "end_sec": 22.59,
+      "motif": "A",
+      "drum_mode": "liquid_half",
+      "key": "D dorian",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "piano_drop_1",
+      "start_bar": 16,
+      "bars": 32,
+      "start_sec": 22.59,
+      "end_sec": 67.76,
+      "motif": "B",
+      "drum_mode": "liquid_roll",
+      "key": "D dorian",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill",
+        "retro_bar2",
+        "invert_tail",
+        "lift"
+      ]
+    },
+    {
+      "name": "inverted_breakdown",
+      "start_bar": 48,
+      "bars": 16,
+      "start_sec": 67.76,
+      "end_sec": 90.35,
+      "motif": "A",
+      "drum_mode": "none",
+      "key": "D dorian",
+      "evolution": [
+        "invert_tail",
+        "retro_bar2",
+        "state"
+      ]
+    },
+    {
+      "name": "counter_drop_2",
+      "start_bar": 64,
+      "bars": 24,
+      "start_sec": 90.35,
+      "end_sec": 124.24,
+      "motif": "D",
+      "drum_mode": "liquid_amen",
+      "key": "D dorian",
+      "evolution": [
+        "answer",
+        "lift",
+        "octave_pop",
+        "gap_fill",
+        "invert_tail"
+      ]
+    },
+    {
+      "name": "harbor_outro",
+      "start_bar": 88,
+      "bars": 8,
+      "start_sec": 124.24,
+      "end_sec": 135.53,
+      "motif": "C",
+      "drum_mode": "perc_only",
+      "key": "D dorian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

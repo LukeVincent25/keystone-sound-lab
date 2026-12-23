@@ -16,6 +16,30 @@
   .ks-rec { animation: ks-pulse 1.2s ease-out infinite; background: #ff3b5c !important; }
   .ks-prompt:focus { border-color: rgba(255,255,255,0.4) !important; }
   .ks-star:active, .ks-chip:active { transform: scale(0.96); }
+  .ks-star { min-height: 64px; touch-action: manipulation; }
+  .ks-scrub { min-height: 28px; touch-action: none; }
+  .ks-play, .ks-icon-btn, .ks-section-jump, .ks-track-row, .ks-chip, .ks-filter { touch-action: manipulation; }
+  .ks-card { touch-action: manipulation; }
+  .ks-card-star { min-width: 28px; min-height: 32px; touch-action: manipulation; }
+  .ks-drop-btn, .ks-inspire, .ks-rev-toggle { touch-action: manipulation; }
+  .ks-pause-gap { pointer-events: none; }
+  .ks-updated { display: inline-flex; align-items: center; margin-left: 8px; padding: 1px 7px; border-radius: 999px; border: 1px solid #7CFC9A88; background: #7CFC9A22; color: #7CFC9A; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; vertical-align: middle; }
+  .ks-mobile-dock { display: none; }
+  @media (max-width: 720px) {
+    .ks-star { min-height: 76px; min-width: 44px; padding-top: 10px !important; padding-bottom: 8px !important; }
+    .ks-scrub { min-height: 48px; }
+    .ks-scrub-knob { width: 24px !important; height: 24px !important; border-radius: 12px !important; transform: translateX(-12px) !important; }
+    .ks-section-jump { min-height: 44px; padding: 10px 12px !important; }
+    .ks-icon-btn { width: 44px !important; height: 44px !important; }
+    .ks-play { width: 56px !important; height: 56px !important; }
+    .ks-track-row { min-height: 64px; }
+    .ks-card-star { min-width: 30px; min-height: 36px; }
+    .ks-mobile-dock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; gap: 8px; align-items: center; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(8,8,16,0.94); border-top: 1px solid rgba(255,255,255,0.12); box-sizing: border-box; }
+  }
+  @media (max-width: 420px) {
+    .ks-star-label { display: none; }
+    .ks-star { min-height: 64px; }
+  }
   @keyframes ks-spin { to { transform: rotate(360deg); } }
   .ks-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.25); border-top-color: currentColor; animation: ks-spin 0.7s linear infinite; display: inline-block; flex-shrink: 0; }
   #ks-lp-toast .ks-spin { border-color: rgba(255,255,255,0.25); border-top-color: #fff; }
@@ -222,7 +246,7 @@ function mountApp(App, root) {
 }
 
 /* ---- Keystone Sound Lab app (ported from the Canvas page) ---- */
-const TRACKS = [{"id":"rave-1","collection":"rave","title":"Chrome Overdose","subtitle":"Acid Techno × Industrial Hard-Rave","asset":"./rave-swarm-v1/01_chrome_overdose_acid_rave.mp3","bpm":145,"key":"F# minor","durationSec":211.86,"lufs":-9,"theme":{"primary":"#ff1e56","secondary":"#00f5d4","bg":"#07050a"},"defaultEngine":"tunnel","sections":[["Cinematic Warehouse Intro",0,39.72],["Buildup 1 & Fakeout Slam",39.72,66.21],["Drop 1: Acid Warehouse Inferno",66.21,119.17],["Hypnotic Breakdown & Buildup 2",119.17,152.28],["Drop 2: Zaag x Acid-Octave Switch-Up",152.28,192],["Outro: DJ Ride-Out & Decay",192,211.86]],"lyrics":[],"credits":[]},{"id":"rave-2","collection":"rave","title":"Hyperion Fracture","subtitle":"Neurofunk DnB × Tearout Bass","asset":"./rave-swarm-v1/02_hyperion_fracture_neuro_dnb.mp3","bpm":174,"key":"E minor","durationSec":204.14,"lufs":-9,"theme":{"primary":"#00ff87","secondary":"#60efff","bg":"#040a08"},"defaultEngine":"tunnel","sections":[["Epic Sci-Fi Intro",0,38.62],["Buildup 1 — Hyperion Charge",38.62,60.69],["Drop 1A — Half-Time Tearout Fakeout",60.69,71.72],["Drop 1B — 174 BPM Neurofunk Explosion",71.72,115.86],["Atmospheric Breakdown",115.86,132.41],["Buildup 2 — Singularity Ignition",132.41,148.97],["Drop 2 — Double-Time Neuro-Laser Frenzy",148.97,193.1],["Outro — Shimmer Ride-Out",193.1,204.14]],"lyrics":[],"credits":[]},{"id":"rave-3","collection":"rave","title":"Solar Euphoria","subtitle":"Hyper-Trance × Hardstyle Festival Anthem","asset":"./rave-swarm-v1/03_solar_euphoria_hard_trance.mp3","bpm":150,"key":"G minor / Bb major","durationSec":214.4,"lufs":-9,"theme":{"primary":"#ffb703","secondary":"#fb5607","bg":"#0a0704"},"defaultEngine":"tunnel","sections":[["Epic Festival Intro",0,41.6],["Buildup 1",41.6,67.2],["Drop 1: Euphoric Hardstyle",67.2,118.4],["Emotional Breakdown & Buildup 2",118.4,156.8],["Drop 2: Psy-Trance Triplet & Climax",156.8,198.4],["Festival Outro",198.4,214.4]],"lyrics":[],"credits":[]},{"id":"rave-4","collection":"rave","title":"Neon Leviathan","subtitle":"Alien Dubstep × Color-Bass / Riddim","asset":"./rave-swarm-v1/04_neon_leviathan_color_dubstep.mp3","bpm":150,"key":"D minor","durationSec":203.7,"lufs":-9.2,"theme":{"primary":"#c77dff","secondary":"#00f5d4","bg":"#07040e"},"defaultEngine":"tunnel","sections":[["Mysterious Alien Intro",0,38.4],["Buildup 1 & Tape-Stop Fakeout",38.4,64],["Drop 1: Headbanging Color-Bass x Riddim Groove",64,115.2],["Crystalline Breakdown & Buildup 2",115.2,147.2],["Drop 2: Double-Time Drumstep / Tearout Switch-Up",147.2,188.8],["Outro: Crystalline Alien Chimes & Sub Decay",188.8,203.2]],"lyrics":[],"credits":[]},{"id":"v3-01","collection":"v3_bass","title":"Volt Funk Protocol","subtitle":"FM Cyber-Funk × Midtempo Slap-Bass","asset":"./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3","bpm":108,"key":"D Phrygian","durationSec":177.78,"lufs":-10.87,"theme":{"primary":"#ffbe0b","secondary":"#ff006e","bg":"#0b0704"},"defaultEngine":"scope","sections":[["Cold-Drop Slap-FM Tease & Vacuum Pause",0,4.44],["Drop 1: Syncopated Cyber-Funk Groove",4.44,57.78],["Glassy FM Breakdown & Modulation",57.78,93.33],["Drop 2: Octave Talk-Bass Switch-Up",93.33,155.56],["Cyber-Funk Outro",155.56,177.78]],"lyrics":[],"credits":[]},{"id":"v3-02","collection":"v3_dnb","title":"Glass Meridian","subtitle":"Acoustic Piano × Liquid Melodic DnB","asset":"./keystone-v3/02_glass_meridian_piano_liquid_dnb.mp3","bpm":174,"key":"F# minor → A major","durationSec":187.59,"lufs":-10.86,"theme":{"primary":"#38bdf8","secondary":"#f472b6","bg":"#04080f"},"defaultEngine":"nebula","sections":[["Cinematic Piano & Harp Intro",0,33.1],["Rolling Build & 1.5s Dead-Air Pause",33.1,44.14],["Drop 1: Liquid Breakbeat & Moog Sub",44.14,99.31],["Emotional Harp Bridge",99.31,121.38],["Drop 2: A-Major Modulation & Counter-Melody",121.38,171.03],["Piano Resolve Outro",171.03,187.59]],"lyrics":[],"credits":[]},{"id":"v3-03","collection":"v3_bass","title":"Comb Fracture","subtitle":"Wavetable & Comb-Resonator Dubstep × Trap","asset":"./keystone-v3/03_comb_fracture_wt_comb_dubstep.mp3","bpm":140,"key":"C minor","durationSec":178.29,"lufs":-10.78,"theme":{"primary":"#a855f7","secondary":"#22d3ee","bg":"#07040e"},"defaultEngine":"matrix","sections":[["Koto Noir Intro",0,27.43],["Half-Time Fakeout & Tape-Stop Pause",27.43,34.29],["Drop 1: Morphing Wavetable & Comb Bass",34.29,89.14],["Melodic Koto & Bell Breakdown",89.14,116.57],["Drop 2: Double-Time Switch-Up",116.57,164.57],["Sub-Decay Outro",164.57,178.29]],"lyrics":[],"credits":[]},{"id":"v3-04","collection":"v3_house","title":"Velvet 2-Step","subtitle":"UK Garage 2-Step × M1 Organ & Reese Bass","asset":"./keystone-v3/04_velvet_2step_ukg_organ_reese.mp3","bpm":132,"key":"A Dorian","durationSec":178.18,"lufs":-10.86,"theme":{"primary":"#10b981","secondary":"#fbbf24","bg":"#040a08"},"defaultEngine":"nebula","sections":[["Swung 2-Step Rhodes Intro",0,21.82],["Groove A: M1 Organ & Rolling Reese Bass",21.82,80],["Minimal Bass-Only Strip-Back",80,101.82],["1-Bar Mute Pause & Chopped-Chord Climax",101.82,161.82],["UKG Ride-Out",161.82,178.18]],"lyrics":[],"credits":[]},{"id":"v3-05","collection":"v3_bass","title":"Iron Overture","subtitle":"Cinematic Brass × Dark Trap / Phonk-Electro","asset":"./keystone-v3/05_iron_overture_cinematic_brass_trap.mp3","bpm":126,"key":"G harmonic minor","durationSec":179.05,"lufs":-10.78,"theme":{"primary":"#ef4444","secondary":"#f59e0b","bg":"#0b0405"},"defaultEngine":"eclipse","sections":[["Noir Cello & Distant Brass Tension",0,30.48],["Orchestral Swell & 2-Beat Total Silence",30.48,38.1],["Drop 1: Brass Stabs & Overdriven 808 Glide",38.1,91.43],["Act 2 Counter-Melody Breakdown",91.43,118.1],["Drop 2: Sub-Octave Brass Climax",118.1,163.81],["Noir Cello Fade",163.81,179.05]],"lyrics":[],"credits":[]},{"id":"v3-06","collection":"v3_house","title":"Foldback Arcade","subtitle":"Chiptune-Hybrid × Wavefolder Hyper-Electro","asset":"./keystone-v3/06_foldback_arcade_wavefolder_electro.mp3","bpm":138,"key":"E minor","durationSec":180.87,"lufs":-10.8,"theme":{"primary":"#f43f5e","secondary":"#38bdf8","bg":"#09040b"},"defaultEngine":"matrix","sections":[["Glassy Wavefolder Bell Intro",0,20.87],["Drop 1: Octave Electro Bass & Solo Synth Fills",20.87,83.48],["West-Coast Chiptune Bridge",83.48,111.3],["Drop 2: Screaming Wavefolder Hyper-Climax",111.3,166.96],["Arcade Shutdown Outro",166.96,180.87]],"lyrics":[],"credits":[]},{"id":"v3-07","collection":"v3_house","title":"Tidal Marimba","subtitle":"Deep Progressive House × Organic Synthwave","asset":"./keystone-v3/07_tidal_marimba_progressive_synthwave.mp3","bpm":122,"key":"Bb minor","durationSec":192.79,"lufs":-11.02,"theme":{"primary":"#06b6d4","secondary":"#f97316","bg":"#04080b"},"defaultEngine":"nebula","sections":[["Act 1: Marimba Arps & Emerging Juno Pads",0,62.95],["Act 2: Rolling Sub-Bass & Poly-Brass Swell",62.95,123.93],["1.4s Strip-Back Pause & Act 3 Peak",123.93,177.05],["Organic Sunset Decay",177.05,192.79]],"lyrics":[],"credits":[]},{"id":"v3-08","collection":"v3_dnb","title":"Subway Amen","subtitle":"Raw Jungle × Breakcore-Lite Amen Roller","asset":"./keystone-v3/08_subway_amen_jungle_roller.mp3","bpm":168,"key":"Eb minor","durationSec":180,"lufs":-10.73,"theme":{"primary":"#84cc16","secondary":"#eab308","bg":"#050904"},"defaultEngine":"scope","sections":[["Dub-Siren & Spring Reverb Intro",0,11.43],["Drop 1: Chopped Amen & Switching Sub Riffs",11.43,80],["Dub Chamber Breakdown & Vacuum Slam",80,91.43],["Drop 2: Breakcore-Lite Stutters & Motif C",91.43,168.57],["Spring-Dub Ride-Out",168.57,180]],"lyrics":[],"credits":[]}];
+const TRACKS = [{"id":"v5-01","collection":"v5_rave","title":"Chrome Slap","subtitle":"FM Cyber-Funk × Disco Slap-Bass","asset":"./v5-showcase/v5-01_chrome_slap.mp3","bpm":112,"key":"E minor","durationSec":120.0,"lufs":-10.1,"theme":{"primary":"#22d3ee","secondary":"#f472b6","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Bass Only Opener",0.0,8.57],["Funk Groove",8.57,25.71],["Disco Break",25.71,42.86],["Clav Breakdown",42.86,60.0],["Fakeout Tease",60.0,68.57],["Octave Jump Finale",68.57,102.86],["Outro",102.86,120.0]],"lyrics":[],"credits":[],"updated":true,"lane":"cyber-funk","inspiredBy":"v3-01","isNew":true,"pauses":[{"startSec":8.04,"endSec":8.57,"style":"vacuum_pre_drop"},{"startSec":33.21,"endSec":34.29,"style":"mid_drop_pocket"},{"startSec":58.93,"endSec":60.0,"style":"vacuum_pre_drop"},{"startSec":67.23,"endSec":68.57,"style":"fakeout_stop"},{"startSec":84.91,"endSec":85.71,"style":"mid_drop_pocket"}]},{"id":"v5-03","collection":"v5_rave","title":"Circuit Breaker","subtitle":"Modal Pluck × Wavefolded Slap-Bass","asset":"./v5-showcase/v5-03_circuit_breaker.mp3","bpm":118,"key":"G Dorian","durationSec":113.9,"lufs":-8.8,"theme":{"primary":"#a3e635","secondary":"#38bdf8","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Act1 Pluck Seed",0.0,16.27],["Act2 Slap Lock",16.27,40.68],["Drumless Bridge",40.68,56.95],["Act3 Wavefold Climax",56.95,89.49],["Dorian Release",89.49,105.76],["Outro",105.76,113.9]],"lyrics":[],"credits":[],"updated":true,"lane":"cyber-funk","inspiredBy":"v3-01","isNew":true,"pauses":[{"startSec":15.25,"endSec":16.27,"style":"vacuum_pre_drop"},{"startSec":31.78,"endSec":32.54,"style":"mid_drop_pocket"},{"startSec":55.42,"endSec":56.95,"style":"vacuum_pre_drop"},{"startSec":80.34,"endSec":81.36,"style":"fakeout_stop"}]},{"id":"v5-04","collection":"v5_rave","title":"Aurelia","subtitle":"Hyper-Trance × Hardstyle Festival Anthem","asset":"./v5-showcase/v5-04_aurelia.mp3","bpm":150,"key":"F# minor → G# minor","durationSec":115.2,"lufs":-10.4,"theme":{"primary":"#c084fc","secondary":"#f9a8d4","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Gated Arp Intro",0.0,25.6],["Festival Drop 1",25.6,51.2],["Strings Breakdown",51.2,76.8],["Key Lift Drop 2",76.8,102.4],["Afterglow",102.4,115.2]],"lyrics":[],"credits":[],"updated":true,"lane":"hyper-trance","inspiredBy":"rave-3","isNew":true,"pauses":[{"startSec":24.0,"endSec":25.6,"style":"vacuum_pre_drop"},{"startSec":37.6,"endSec":38.4,"style":"mid_drop_pocket"},{"startSec":75.6,"endSec":76.8,"style":"vacuum_pre_drop"},{"startSec":88.8,"endSec":89.6,"style":"fakeout_stop"}]},{"id":"v5-06","collection":"v5_rave","title":"Midnight Ascent","subtitle":"FM Bell Trance × Progressive Ascent","asset":"./v5-showcase/v5-06_midnight_ascent.mp3","bpm":152,"key":"B minor → D major","durationSec":126.3,"lufs":-9.2,"theme":{"primary":"#67e8f9","secondary":"#818cf8","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Act1 Bells",0.0,25.26],["Act2 Climb",25.26,50.53],["Act2 Peak",50.53,75.79],["Suspended Bridge",75.79,88.42],["Act3 D Major Finale",88.42,113.68],["Descent Outro",113.68,126.32]],"lyrics":[],"credits":[],"updated":true,"lane":"hyper-trance","inspiredBy":"rave-3","isNew":true,"pauses":[{"startSec":24.47,"endSec":25.26,"style":"vacuum_pre_drop"},{"startSec":49.74,"endSec":50.53,"style":"fakeout_stop"},{"startSec":87.04,"endSec":88.42,"style":"vacuum_pre_drop"},{"startSec":100.26,"endSec":101.05,"style":"mid_drop_pocket"}]},{"id":"v5-07","collection":"v5_rave","title":"Ivory Current","subtitle":"Grand Piano × Liquid Melodic DnB","asset":"./v5-showcase/v5-07_ivory_current.mp3","bpm":172,"key":"B minor → D major","durationSec":145.1,"lufs":-10.4,"theme":{"primary":"#93c5fd","secondary":"#c4b5fd","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Solo Piano",0.0,22.33],["Rolling Breaks Drop 1",22.33,66.98],["Inverted Piano Breakdown",66.98,89.3],["D Major Drop 2",89.3,133.95],["Piano Resolve",133.95,145.12]],"lyrics":[],"credits":["Salamander Grand Piano, Alexander Holm, CC BY 3.0","Virtuosity Drums, Versilian Studios, CC0"],"updated":true,"lane":"piano-liquid-dnb","inspiredBy":"v3-02","isNew":true,"pauses":[{"startSec":21.28,"endSec":22.33,"style":"vacuum_pre_drop"},{"startSec":43.95,"endSec":44.65,"style":"mid_drop_pocket"},{"startSec":88.26,"endSec":89.3,"style":"vacuum_pre_drop"},{"startSec":110.93,"endSec":111.63,"style":"fakeout_stop"}]},{"id":"v5-08","collection":"v5_rave","title":"Glass Harbor","subtitle":"Rhodes & Piano × Warm Sub Liquid DnB","asset":"./v5-showcase/v5-08_glass_harbor.mp3","bpm":170,"key":"D Dorian","durationSec":135.5,"lufs":-9.9,"theme":{"primary":"#5eead4","secondary":"#93c5fd","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Rhodes Groove Intro",0.0,22.59],["Piano Drop 1",22.59,67.76],["Inverted Breakdown",67.76,90.35],["Counter Drop 2",90.35,124.24],["Harbor Outro",124.24,135.53]],"lyrics":[],"credits":["Salamander Grand Piano, Alexander Holm, CC BY 3.0","Virtuosity Drums, Versilian Studios, CC0"],"updated":true,"lane":"piano-liquid-dnb","inspiredBy":"v3-02","isNew":true,"pauses":[{"startSec":21.88,"endSec":22.59,"style":"vacuum_pre_drop"},{"startSec":44.47,"endSec":45.18,"style":"mid_drop_pocket"},{"startSec":89.29,"endSec":90.35,"style":"vacuum_pre_drop"},{"startSec":106.59,"endSec":107.29,"style":"tape_stop"}]},{"id":"v5-09","collection":"v5_rave","title":"Lantern Breaks","subtitle":"Granular Piano × Reese Liquid DnB","asset":"./v5-showcase/v5-09_lantern_breaks.mp3","bpm":174,"key":"C# minor","durationSec":143.4,"lufs":-10.3,"theme":{"primary":"#fcd34d","secondary":"#86efac","bg":"#07070d"},"defaultEngine":"tunnel","sections":[["Granular Piano Intro",0.0,22.07],["Full Speed Drop 1",22.07,66.21],["Halftime Middle",66.21,88.28],["Full Speed Return",88.28,132.41],["Lantern Outro",132.41,143.45]],"lyrics":[],"credits":["Salamander Grand Piano, Alexander Holm, CC BY 3.0","Virtuosity Drums, Versilian Studios, CC0"],"updated":true,"lane":"piano-liquid-dnb","inspiredBy":"v3-02","isNew":true,"pauses":[{"startSec":21.03,"endSec":22.07,"style":"vacuum_pre_drop"},{"startSec":43.45,"endSec":44.14,"style":"mid_drop_pocket"},{"startSec":65.52,"endSec":66.21,"style":"fakeout_stop"},{"startSec":87.24,"endSec":88.28,"style":"vacuum_pre_drop"},{"startSec":109.66,"endSec":110.34,"style":"mid_drop_pocket"}]},{"id":"rave-1","collection":"rave","title":"Chrome Overdose","subtitle":"Acid Techno × Industrial Hard-Rave","asset":"./rave-swarm-v1/01_chrome_overdose_acid_rave.mp3","bpm":145,"key":"F# minor","durationSec":211.86,"lufs":-9,"theme":{"primary":"#ff1e56","secondary":"#00f5d4","bg":"#07050a"},"defaultEngine":"tunnel","sections":[["Cinematic Warehouse Intro",0,39.72],["Buildup 1 & Fakeout Slam",39.72,66.21],["Drop 1: Acid Warehouse Inferno",66.21,119.17],["Hypnotic Breakdown & Buildup 2",119.17,152.28],["Drop 2: Zaag x Acid-Octave Switch-Up",152.28,192],["Outro: DJ Ride-Out & Decay",192,211.86]],"lyrics":[],"credits":[],"updated":false},{"id":"rave-2","collection":"rave","title":"Hyperion Fracture","subtitle":"Neurofunk DnB × Tearout Bass","asset":"./rave-swarm-v1/02_hyperion_fracture_neuro_dnb.mp3","bpm":174,"key":"E minor","durationSec":204.14,"lufs":-9,"theme":{"primary":"#00ff87","secondary":"#60efff","bg":"#040a08"},"defaultEngine":"tunnel","sections":[["Epic Sci-Fi Intro",0,38.62],["Buildup 1 — Hyperion Charge",38.62,60.69],["Drop 1A — Half-Time Tearout Fakeout",60.69,71.72],["Drop 1B — 174 BPM Neurofunk Explosion",71.72,115.86],["Atmospheric Breakdown",115.86,132.41],["Buildup 2 — Singularity Ignition",132.41,148.97],["Drop 2 — Double-Time Neuro-Laser Frenzy",148.97,193.1],["Outro — Shimmer Ride-Out",193.1,204.14]],"lyrics":[],"credits":[],"updated":false},{"id":"rave-3","collection":"rave","title":"Solar Euphoria","subtitle":"Hyper-Trance × Hardstyle Festival Anthem","asset":"./rave-swarm-v1/03_solar_euphoria_hard_trance.mp3","bpm":150,"key":"G minor / Bb major","durationSec":214.4,"lufs":-9,"theme":{"primary":"#ffb703","secondary":"#fb5607","bg":"#0a0704"},"defaultEngine":"tunnel","sections":[["Epic Festival Intro",0,41.6],["Buildup 1",41.6,67.2],["Drop 1: Euphoric Hardstyle",67.2,118.4],["Emotional Breakdown & Buildup 2",118.4,156.8],["Drop 2: Psy-Trance Triplet & Climax",156.8,198.4],["Festival Outro",198.4,214.4]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-01","collection":"v3_bass","title":"Volt Funk Protocol","subtitle":"FM Cyber-Funk × Midtempo Slap-Bass","asset":"./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3","bpm":108,"key":"D Phrygian → D Dorian","durationSec":142.2,"lufs":-10.3,"theme":{"primary":"#ffbe0b","secondary":"#ff006e","bg":"#0b0704"},"defaultEngine":"scope","sections":[["Signature Slap Tease",0.0,4.44],["Funk Drop 1A",4.44,22.22],["Funk Drop 1B Brass",22.22,40.0],["Clav Stop Start",40.0,57.78],["Glassy Breakdown",57.78,75.56],["Halftime Slap",75.56,93.33],["Dorian Octave Finale",93.33,128.89],["Signature Outro",128.89,142.22]],"lyrics":[],"credits":[],"updated":true,"lane":"cyber-funk","inspiredBy":"v3-01","pauses":[{"startSec":3.89,"endSec":4.44,"style":"vacuum_pre_drop"},{"startSec":21.11,"endSec":22.22,"style":"mid_drop_pocket"},{"startSec":38.89,"endSec":40.0,"style":"fakeout_stop"},{"startSec":73.89,"endSec":75.56,"style":"vacuum_pre_drop"},{"startSec":92.22,"endSec":93.33,"style":"vacuum_pre_drop"}],"revision":2,"previousAsset":"./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"},{"id":"v3-02","collection":"v3_dnb","title":"Glass Meridian","subtitle":"Acoustic Piano × Liquid Melodic DnB","asset":"./keystone-v3/02_glass_meridian_piano_liquid_dnb.mp3","bpm":174,"key":"F# minor → A major","durationSec":187.59,"lufs":-10.86,"theme":{"primary":"#38bdf8","secondary":"#f472b6","bg":"#04080f"},"defaultEngine":"nebula","sections":[["Cinematic Piano & Harp Intro",0,33.1],["Rolling Build & 1.5s Dead-Air Pause",33.1,44.14],["Drop 1: Liquid Breakbeat & Moog Sub",44.14,99.31],["Emotional Harp Bridge",99.31,121.38],["Drop 2: A-Major Modulation & Counter-Melody",121.38,171.03],["Piano Resolve Outro",171.03,187.59]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-03","collection":"v3_bass","title":"Comb Fracture","subtitle":"Wavetable & Comb-Resonator Dubstep × Trap","asset":"./keystone-v3/03_comb_fracture_wt_comb_dubstep.mp3","bpm":140,"key":"C minor","durationSec":178.29,"lufs":-10.78,"theme":{"primary":"#a855f7","secondary":"#22d3ee","bg":"#07040e"},"defaultEngine":"matrix","sections":[["Koto Noir Intro",0,27.43],["Half-Time Fakeout & Tape-Stop Pause",27.43,34.29],["Drop 1: Morphing Wavetable & Comb Bass",34.29,89.14],["Melodic Koto & Bell Breakdown",89.14,116.57],["Drop 2: Double-Time Switch-Up",116.57,164.57],["Sub-Decay Outro",164.57,178.29]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-04","collection":"v3_house","title":"Velvet 2-Step","subtitle":"UK Garage 2-Step × M1 Organ & Reese Bass","asset":"./keystone-v3/04_velvet_2step_ukg_organ_reese.mp3","bpm":132,"key":"A Dorian","durationSec":178.18,"lufs":-10.86,"theme":{"primary":"#10b981","secondary":"#fbbf24","bg":"#040a08"},"defaultEngine":"nebula","sections":[["Swung 2-Step Rhodes Intro",0,21.82],["Groove A: M1 Organ & Rolling Reese Bass",21.82,80],["Minimal Bass-Only Strip-Back",80,101.82],["1-Bar Mute Pause & Chopped-Chord Climax",101.82,161.82],["UKG Ride-Out",161.82,178.18]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-05","collection":"v3_bass","title":"Iron Overture","subtitle":"Cinematic Brass × Dark Trap / Phonk-Electro","asset":"./keystone-v3/05_iron_overture_cinematic_brass_trap.mp3","bpm":126,"key":"G harmonic minor","durationSec":179.05,"lufs":-10.78,"theme":{"primary":"#ef4444","secondary":"#f59e0b","bg":"#0b0405"},"defaultEngine":"eclipse","sections":[["Noir Cello & Distant Brass Tension",0,30.48],["Orchestral Swell & 2-Beat Total Silence",30.48,38.1],["Drop 1: Brass Stabs & Overdriven 808 Glide",38.1,91.43],["Act 2 Counter-Melody Breakdown",91.43,118.1],["Drop 2: Sub-Octave Brass Climax",118.1,163.81],["Noir Cello Fade",163.81,179.05]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-06","collection":"v3_house","title":"Foldback Arcade","subtitle":"Chiptune-Hybrid × Wavefolder Hyper-Electro","asset":"./keystone-v3/06_foldback_arcade_wavefolder_electro.mp3","bpm":138,"key":"E minor","durationSec":180.87,"lufs":-10.8,"theme":{"primary":"#f43f5e","secondary":"#38bdf8","bg":"#09040b"},"defaultEngine":"matrix","sections":[["Glassy Wavefolder Bell Intro",0,20.87],["Drop 1: Octave Electro Bass & Solo Synth Fills",20.87,83.48],["West-Coast Chiptune Bridge",83.48,111.3],["Drop 2: Screaming Wavefolder Hyper-Climax",111.3,166.96],["Arcade Shutdown Outro",166.96,180.87]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-07","collection":"v3_house","title":"Tidal Marimba","subtitle":"Deep Progressive House × Organic Synthwave","asset":"./keystone-v3/07_tidal_marimba_progressive_synthwave.mp3","bpm":122,"key":"Bb minor","durationSec":192.79,"lufs":-11.02,"theme":{"primary":"#06b6d4","secondary":"#f97316","bg":"#04080b"},"defaultEngine":"nebula","sections":[["Act 1: Marimba Arps & Emerging Juno Pads",0,62.95],["Act 2: Rolling Sub-Bass & Poly-Brass Swell",62.95,123.93],["1.4s Strip-Back Pause & Act 3 Peak",123.93,177.05],["Organic Sunset Decay",177.05,192.79]],"lyrics":[],"credits":[],"updated":false},{"id":"v3-08","collection":"v3_dnb","title":"Subway Amen","subtitle":"Raw Jungle × Breakcore-Lite Amen Roller","asset":"./keystone-v3/08_subway_amen_jungle_roller.mp3","bpm":168,"key":"Eb minor","durationSec":180,"lufs":-10.73,"theme":{"primary":"#84cc16","secondary":"#eab308","bg":"#050904"},"defaultEngine":"scope","sections":[["Dub-Siren & Spring Reverb Intro",0,11.43],["Drop 1: Chopped Amen & Switching Sub Riffs",11.43,80],["Dub Chamber Breakdown & Vacuum Slam",80,91.43],["Drop 2: Breakcore-Lite Stutters & Motif C",91.43,168.57],["Spring-Dub Ride-Out",168.57,180]],"lyrics":[],"credits":[],"updated":false},{"id":"v4-03","collection":"v4_rave","title":"Prism Leviathan","subtitle":"Melodic Color-Bass × Heavy Festival Dubstep","asset":"./rave-rnd-v4/03_prism_leviathan_color_bass.mp3","bpm":146,"key":"D harmonic_minor","durationSec":144.7,"lufs":-10.5,"theme":{"primary":"#c77dff","secondary":"#80ffdb","bg":"#07040e"},"defaultEngine":"nebula","sections":[["Harp Tension Intro",0.0,19.73],["Bass Solo Call Response",19.73,26.3],["Heavy Halftime Drop 1",26.3,65.75],["Orchestral Color Bridge",65.75,92.05],["Color Bass Finale",92.05,131.51],["Sub Decay Outro",131.51,144.66]],"lyrics":[],"credits":[],"updated":false,"archived":true},{"id":"rave-4","collection":"rave","title":"Neon Leviathan","subtitle":"Alien Dubstep × Color-Bass / Riddim","asset":"./rave-swarm-v1/04_neon_leviathan_color_dubstep.mp3","bpm":150,"key":"D minor","durationSec":203.7,"lufs":-9.2,"theme":{"primary":"#c77dff","secondary":"#00f5d4","bg":"#07040e"},"defaultEngine":"tunnel","sections":[["Mysterious Alien Intro",0,38.4],["Buildup 1 & Tape-Stop Fakeout",38.4,64],["Drop 1: Headbanging Color-Bass x Riddim Groove",64,115.2],["Crystalline Breakdown & Buildup 2",115.2,147.2],["Drop 2: Double-Time Drumstep / Tearout Switch-Up",147.2,188.8],["Outro: Crystalline Alien Chimes & Sub Decay",188.8,203.2]],"lyrics":[],"credits":[],"updated":false,"archived":true}];
 const ENGINES = [
   { id: "tunnel", label: "Rave Laser Tunnel", key: "1" },
   { id: "matrix", label: "Hyperspace Strobe Matrix", key: "2" },
@@ -230,25 +254,41 @@ const ENGINES = [
   { id: "nebula", label: "Nebula Ribbon", key: "4" },
   { id: "scope", label: "Ritual Oscilloscope", key: "5" }
 ];
-const COLLECTIONS = [
-  { id: "all", label: "All (12)" },
-  { id: "v3", label: "New: Bespoke v3 (8)" },
-  { id: "rave", label: "Rave Swarm v1 (4)" },
-  { id: "v3_bass", label: "FM, Comb & Brass Bass (3)" },
-  { id: "v3_house", label: "UKG, Wavefolder & Prog (3)" },
-  { id: "v3_dnb", label: "Piano DnB & Raw Amen (2)" }
-];
-const COLLECTION_NAME = {
-  rave: "Rave Swarm v1",
-  v3_bass: "Keystone v3 · FM, Comb & Brass Bass",
-  v3_house: "Keystone v3 · UKG, Wavefolder & Prog",
-  v3_dnb: "Keystone v3 · Piano DnB & Raw Amen"
-};
-const inFilter = (t, f) => f === "all" ? true : f === "v3" ? t.collection.startsWith("v3_") : t.collection === f;
+const COLLECTIONS = [{"id": "v5", "label": "Featured: Rave R&D v5 (7)"}, {"id": "new", "label": "New (7)"}, {"id": "v4", "label": "Rave R&D v4 (0)"}, {"id": "all", "label": "All (18)"}, {"id": "v3", "label": "Bespoke v3 (8)"}, {"id": "rave", "label": "Rave Swarm v1 (3)"}, {"id": "v3_bass", "label": "FM, Comb & Brass Bass (3)"}, {"id": "v3_house", "label": "UKG, Wavefolder & Prog (3)"}, {"id": "v3_dnb", "label": "Piano DnB & Raw Amen (2)"}, {"id": "archive", "label": "Archive (2)"}];
+const COLLECTION_NAME = {"v4_rave": "Rave R&D v4", "rave": "Rave Swarm v1", "v3_bass": "Keystone v3 · FM, Comb & Brass Bass", "v3_house": "Keystone v3 · UKG, Wavefolder & Prog", "v3_dnb": "Keystone v3 · Piano DnB & Raw Amen", "v5_rave": "Rave R&D v5"};
+const inFilter = (t, f) => { if (t.archived) return f === "archive"; if (f === "archive") return false; if (f === "all") return true; if (f === "new") return !!t.isNew; if (f === "v3") return t.collection.startsWith("v3_"); if (f === "v4") return t.collection.startsWith("v4"); if (f === "v5") return t.collection.startsWith("v5"); return t.collection === f; };
 const clipOf = (t) => {
   var _a;
   return (_a = t.clipStart) != null ? _a : 0;
 };
+const NEW_LANES = [
+  { id: "cyber-funk", label: "Cyber-Funk", inspiredBy: "v3-01", blurb: "Like Volt Funk Protocol" },
+  { id: "hyper-trance", label: "Hyper-Trance", inspiredBy: "rave-3", blurb: "Like Solar Euphoria" },
+  { id: "piano-liquid-dnb", label: "Piano Liquid DnB", inspiredBy: "v3-02", blurb: "Like Glass Meridian" }
+];
+function trackById(id) {
+  for (let i = 0; i < TRACKS.length; i++) if (TRACKS[i].id === id) return TRACKS[i];
+  return null;
+}
+function firstDropSec(t) {
+  const secs = (t && t.sections) || [];
+  for (let i = 0; i < secs.length; i++) {
+    if (String(secs[i][0] || "").toLowerCase().indexOf("drop") >= 0) return secs[i][1];
+  }
+  return secs.length > 1 ? secs[1][1] : 0;
+}
+function pauseAt(t, sec) {
+  const pauses = (t && t.pauses) || [];
+  for (let i = 0; i < pauses.length; i++) {
+    const p = pauses[i];
+    if (sec >= p.startSec && sec < p.endSec) return p;
+  }
+  return null;
+}
+function playAssetOf(t, mode) {
+  if (t && t.revision && t.previousAsset && mode === "original") return t.previousAsset;
+  return t ? t.asset : "";
+}
 function hexToRgb(hex) {
   const h2 = hex.replace("#", "");
   const n = parseInt(h2.length === 3 ? h2.split("").map((c) => c + c).join("") : h2, 16);
@@ -956,10 +996,10 @@ function ksFeedbackPanel(p) {
   var stars = [1, 2, 3, 4, 5].map(function (n) {
     var on = e.rating >= n;
     return h("button", { key: "star" + n, type: "button", className: "ks-star", "data-star": n, "aria-label": "Rate " + KS_STAR_LABELS[n], "aria-pressed": e.rating === n ? "true" : "false", onClick: function () { p.onRate(n); },
-      style: { flex: "1 1 0", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, padding: mobile ? "8px 2px 6px" : "8px 6px 6px", borderRadius: 14, cursor: "pointer", fontFamily: "inherit",
+      style: { flex: "1 1 0", minWidth: 0, minHeight: mobile ? 76 : 64, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2, padding: mobile ? "12px 2px 10px" : "8px 6px 6px", borderRadius: 14, cursor: "pointer", fontFamily: "inherit", touchAction: "manipulation",
         border: "1px solid " + (e.rating === n ? gold : "rgba(255,255,255,0.10)"), background: e.rating === n ? gold + "26" : on ? gold + "12" : "rgba(255,255,255,0.03)", transition: "all 160ms ease" } },
       h("span", { style: { fontSize: mobile ? 30 : 34, lineHeight: 1, color: on ? gold : "rgba(255,255,255,0.28)", textShadow: on ? "0 0 16px " + gold + "aa" : "none" } }, on ? "\u2605" : "\u2606"),
-      h("span", { style: { fontSize: mobile ? 10 : 12, fontWeight: e.rating === n ? 700 : 500, color: on ? "#fff" : "rgba(255,255,255,0.55)", whiteSpace: "nowrap" } }, KS_STAR_LABELS[n]));
+      h("span", { className: "ks-star-label", style: { fontSize: mobile ? 10 : 12, fontWeight: e.rating === n ? 700 : 500, color: on ? "#fff" : "rgba(255,255,255,0.55)", whiteSpace: "nowrap" } }, KS_STAR_LABELS[n]));
   });
   var chips = KS_TAGS.map(function (tg) {
     var on = e.tags.indexOf(tg) >= 0;
@@ -1260,6 +1300,81 @@ function ksLiveToast(p) {
 }
 /* ================= end Keystone Live Pipe ================= */
 
+function ksTrackCard(p) {
+  var t = p.track, active = p.active, mobile = p.mobile, e = p.entry || { rating: 0, tags: [], prompt: "" };
+  var inspire = t.inspiredBy ? trackById(t.inspiredBy) : null;
+  var gold = "#ffd166";
+  var stars = [1, 2, 3, 4, 5].map(function (n) {
+    var on = e.rating >= n;
+    return h("button", {
+      key: "cs" + n, type: "button", className: "ks-card-star", "data-star": n,
+      "aria-label": "Rate " + t.title + " " + n + " stars",
+      onClick: function (ev) { ev.stopPropagation(); p.onRate(n); },
+      style: { border: "none", background: "transparent", padding: mobile ? "4px 1px" : "2px 1px", cursor: "pointer", fontSize: mobile ? 16 : 15, lineHeight: 1, color: on ? gold : "rgba(255,255,255,0.28)", fontFamily: "inherit" }
+    }, on ? "\u2605" : "\u2606");
+  });
+  return h("div", {
+    className: "ks-card",
+    "data-track-id": t.id,
+    onClick: function () { p.onSelect(); },
+    style: { display: "flex", flexDirection: "column", gap: 8, padding: mobile ? "8px 10px" : "10px 12px", borderRadius: 14, cursor: "pointer", minWidth: 0, width: "100%", boxSizing: "border-box", overflow: "hidden", border: "1px solid " + (active ? t.theme.primary : "rgba(255,255,255,0.08)"), background: active ? "linear-gradient(90deg, " + t.theme.primary + "2e, rgba(255,255,255,0.02))" : "rgba(255,255,255,0.03)", boxShadow: active ? "0 0 22px " + t.theme.primary + "44" : "none" }
+  },
+    h("div", { style: { display: "flex", alignItems: "center", gap: mobile ? 8 : 12, minWidth: 0 } },
+      h("div", { style: { width: mobile ? 36 : 44, height: mobile ? 36 : 44, borderRadius: 12, flexShrink: 0, background: "radial-gradient(circle at 30% 30%, " + t.theme.secondary + ", " + t.theme.primary + " 55%, " + t.theme.bg + ")", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, color: "#fff" } }, active && p.playing ? "\u275A\u275A" : "\u25B6"),
+      h("div", { style: { minWidth: 0, flex: 1 } },
+        h("div", { style: { display: "flex", alignItems: "center", gap: 6, minWidth: 0 } },
+          h("div", { style: { fontWeight: 600, fontSize: mobile ? 14 : 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, t.title),
+          t.isNew ? h("span", { className: "ks-badge-new", style: { fontSize: 10, fontWeight: 700, letterSpacing: 0.6, textTransform: "uppercase", color: "#05050a", background: "#ffd166", borderRadius: 999, padding: "1px 6px", flexShrink: 0 } }, "New") : null,
+          t.revision ? h("span", { className: "ks-badge-revised", style: { fontSize: 10, fontWeight: 700, letterSpacing: 0.4, textTransform: "uppercase", color: "#fff", background: "#7c5cff", borderRadius: 999, padding: "1px 6px", flexShrink: 0 } }, "Revised") : null),
+        h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, (mobile ? t.bpm + " BPM \xB7 " + fmtTime(t.durationSec) + " \xB7 " : "") + (COLLECTION_NAME[t.collection] || t.collection) + " \xB7 " + t.subtitle)),
+      mobile ? null : h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, h("div", null, t.bpm + " BPM"), h("div", null, fmtTime(t.durationSec)))),
+    h("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 } },
+      inspire ? h("button", { type: "button", className: "ks-inspire", onClick: function (ev) { ev.stopPropagation(); p.onJumpInspired(t.inspiredBy); }, style: { border: "1px solid " + t.theme.secondary + "88", background: t.theme.secondary + "22", color: "#fff", borderRadius: 999, padding: "4px 8px", fontSize: 11, cursor: "pointer", fontFamily: "inherit", maxWidth: "100%" } }, "Inspired by " + inspire.title) : null,
+      h("button", { type: "button", className: "ks-drop-btn", onClick: function (ev) { ev.stopPropagation(); p.onJumpDrop(); }, style: { border: "1px solid " + t.theme.primary, background: t.theme.primary + "33", color: "#fff", borderRadius: 999, padding: "5px 10px", fontSize: 11, fontWeight: 700, cursor: "pointer", fontFamily: "inherit" } }, "Jump to drop"),
+      h("div", { style: { display: "flex", alignItems: "center", marginLeft: mobile ? 0 : "auto", flexShrink: 0 } }, stars),
+      ksListBadges(e)));
+}
+function ksNewSection(p) {
+  if (p.filter !== "all" && p.filter !== "new") return null;
+  var mobile = p.mobile;
+  var newIdx = p.list.filter(function (i) { return TRACKS[i].isNew; });
+  var lanes = NEW_LANES.map(function (lane) {
+    var ids = newIdx.filter(function (i) { return TRACKS[i].lane === lane.id; });
+    var inspire = trackById(lane.inspiredBy);
+    return h("div", { key: lane.id, className: "ks-lane", "data-lane": lane.id, style: { marginTop: 10 } },
+      h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginBottom: 6 } },
+        h("div", { style: { fontSize: 13, fontWeight: 700 } }, lane.label),
+        h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.5)" } }, lane.blurb)),
+      ids.length ? h("div", { style: { display: "grid", gridTemplateColumns: mobile ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))", gap: 8 } }, ids.map(function (i) { return p.renderCard(i); }))
+        : h("div", { style: { padding: "10px 12px", borderRadius: 12, border: "1px dashed rgba(255,255,255,0.12)", fontSize: 12, color: "rgba(255,255,255,0.45)" } }, "Incoming masters for this lane."));
+  });
+  var other = newIdx.filter(function (i) { return !TRACKS[i].lane || !NEW_LANES.some(function (ln) { return ln.id === TRACKS[i].lane; }); });
+  return h("section", { id: "ks-new-section", style: { marginTop: 4, marginBottom: 16, padding: mobile ? "12px 10px" : "16px 16px", borderRadius: 18, border: "1px solid rgba(255,209,102,0.28)", background: "linear-gradient(160deg, rgba(255,209,102,0.10), rgba(255,255,255,0.02) 55%)" } },
+    h("div", { style: { fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: "#ffd166", marginBottom: 4 } }, "Featured"),
+    h("div", { style: { fontSize: mobile ? 20 : 24, fontWeight: 700 } }, "New"),
+    h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 4 } }, "Three lanes inspired by Volt Funk Protocol, Solar Euphoria, and Glass Meridian. Tap Jump to drop to audition the hook."),
+    lanes,
+    other.length ? h("div", { style: { marginTop: 12 } },
+      h("div", { style: { fontSize: 13, fontWeight: 700, marginBottom: 6 } }, "More new"),
+      h("div", { style: { display: "grid", gridTemplateColumns: mobile ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))", gap: 8 } }, other.map(function (i) { return p.renderCard(i); }))) : null);
+}
+function ksRevisionBar(p) {
+  var t = p.track;
+  if (!t || !t.revision || !t.previousAsset) return null;
+  var mode = p.mode || "revised";
+  var btn = function (id, label) {
+    var on = mode === id;
+    return h("button", { type: "button", className: "ks-rev-toggle", "data-rev": id, onClick: function () { p.onMode(id); }, style: { border: "1px solid " + (on ? "#7c5cff" : "rgba(255,255,255,0.16)"), background: on ? "#7c5cff44" : "rgba(255,255,255,0.05)", color: "#fff", borderRadius: 999, padding: "7px 12px", fontSize: 12, cursor: "pointer", fontFamily: "inherit" } }, label);
+  };
+  return h("div", { id: "ks-revision", style: { marginTop: 12, padding: p.mobile ? "10px 12px" : "12px 14px", borderRadius: 14, border: "1px solid rgba(124,92,255,0.4)", background: "rgba(124,92,255,0.10)" } },
+    h("div", { style: { display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" } },
+      h("span", { className: "ks-badge-revised", style: { fontSize: 10, fontWeight: 700, letterSpacing: 0.4, textTransform: "uppercase", color: "#fff", background: "#7c5cff", borderRadius: 999, padding: "2px 7px" } }, "Revised"),
+      h("span", { style: { fontSize: 13, color: "rgba(255,255,255,0.8)" } }, "Same song id, new master."),
+      btn("original", "Original"),
+      btn("revised", "Revised")),
+    p.needsRerate ? h("div", { id: "ks-rerate", style: { marginTop: 8, fontSize: 12, color: "#ffd166" } }, "This track was revised. Your previous rating is still saved \u2014 tap a star to re-rate the new master.") : null);
+}
+
 function App() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [engineOverride, setEngineOverride] = useState(null);
@@ -1275,7 +1390,9 @@ function App() {
   const [volume, setVolume] = useState(0.9);
   const [audioLive, setAudioLive] = useState(false);
   const [vw, setVw] = useState(typeof window !== "undefined" ? window.innerWidth : 1200);
+  const [revMode, setRevMode] = useState({});
   const track = TRACKS[activeIdx];
+  const playSrc = playAssetOf(track, revMode[track.id] || "revised");
 
   const [fb, setFb] = useState(() => ksLoadFeedback());
   const fbRef = useRef(fb);
@@ -1525,7 +1642,7 @@ function App() {
   };
   const ksJump = (id) => {
     const idx = TRACKS.findIndex((t) => t.id === id);
-    if (idx >= 0) { setFilter("all"); setRateFilter("all"); selectTrack(idx, false); }
+    if (idx >= 0) { setFilter(TRACKS[idx].archived ? "archive" : "all"); setRateFilter("all"); selectTrack(idx, false); }
     setTasteOpen(false);
     window.setTimeout(() => { const el = document.getElementById("ks-feedback"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
   };
@@ -1542,6 +1659,7 @@ function App() {
   const loopRef = useRef(loop);
   const pendingPlayRef = useRef(false);
   const pendingSeekRef = useRef(null);
+  const scrubbingRef = useRef(false);
   const clipDoneRef = useRef(false);
   const idleTimer = useRef(null);
   engineRef.current = engine;
@@ -1713,14 +1831,14 @@ function App() {
       window.clearInterval(clipTimer);
       detach();
     };
-  }, [activeIdx, track.asset, track.durationSec, ensureGraph]);
+  }, [activeIdx, playSrc, track.durationSec, ensureGraph]);
   const filteredIdx = useMemo(() => {
-    return TRACKS.map((_, i) => i).filter((i) => filter === "all" || inFilter(TRACKS[i], filter));
+    return TRACKS.map((_, i) => i).filter((i) => inFilter(TRACKS[i], filter));
   }, [filter]);
   const advance = useCallback((dir, ended) => {
     if (ended && !autoAdvanceRef.current) return;
     setActiveIdx((prev) => {
-      const list2 = TRACKS.map((_, i) => i).filter((i) => filterRef.current === "all" || inFilter(TRACKS[i], filterRef.current));
+      const list2 = TRACKS.map((_, i) => i).filter((i) => inFilter(TRACKS[i], filterRef.current));
       if (shuffleRef.current && list2.length > 1) {
         let n = prev;
         while (n === prev) n = list2[Math.floor(Math.random() * list2.length)];
@@ -1756,31 +1874,74 @@ function App() {
     }
     setActiveIdx(idx);
   }, [activeIdx, findAudio, ensureGraph]);
-  const togglePlay = useCallback(() => {
-    const el = findAudio();
-    if (!el) return;
+  const playAudio = useCallback((el) => {
+    if (!el) {
+      pendingPlayRef.current = true;
+      return;
+    }
     audioElRef.current = el;
     ensureGraph(el);
-    if (el.paused) el.play().catch(() => {
-    });
+    const attempt = () => {
+      const p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(() => {
+          pendingPlayRef.current = true;
+          const retry = () => {
+            el.removeEventListener("canplay", retry);
+            el.play().catch(() => {});
+          };
+          el.addEventListener("canplay", retry);
+        });
+      }
+    };
+    attempt();
+  }, [ensureGraph]);
+  const togglePlay = useCallback(() => {
+    const el = findAudio();
+    if (!el) {
+      pendingPlayRef.current = true;
+      return;
+    }
+    audioElRef.current = el;
+    ensureGraph(el);
+    if (el.paused) playAudio(el);
     else el.pause();
-  }, [findAudio, ensureGraph]);
+  }, [findAudio, ensureGraph, playAudio]);
   const seekTo = useCallback((sec, autoPlay = false) => {
     const el = findAudio();
-    if (!el) return;
     const clamped = Math.max(0, Math.min((duration || track.durationSec) - 0.05, sec));
-    try {
-      el.currentTime = clipOf(track) + clamped;
-    } catch (e) {
+    if (!el) {
       pendingSeekRef.current = clamped;
+      if (autoPlay) pendingPlayRef.current = true;
+      setCurrentTime(clamped);
+      return;
     }
+    const target = clipOf(track) + clamped;
+    const applySeek = () => {
+      try {
+        el.currentTime = target;
+      } catch (e) {
+        pendingSeekRef.current = clamped;
+      }
+    };
+    applySeek();
+    window.setTimeout(() => {
+      if (Math.abs((el.currentTime || 0) - target) > 0.8) applySeek();
+    }, 140);
     setCurrentTime(clamped);
-    if (autoPlay && el.paused) {
-      ensureGraph(el);
-      el.play().catch(() => {
-      });
+    if (autoPlay && el.paused) playAudio(el);
+  }, [duration, track, findAudio, playAudio]);
+  const jumpToDrop = useCallback((idx) => {
+    const t = TRACKS[idx];
+    const drop = firstDropSec(t);
+    if (idx === activeIdx) {
+      seekTo(drop, true);
+      return;
     }
-  }, [duration, track, findAudio, ensureGraph]);
+    pendingSeekRef.current = drop;
+    pendingPlayRef.current = true;
+    selectTrack(idx, true);
+  }, [activeIdx, seekTo, selectTrack]);
   useEffect(() => {
     const el = findAudio();
     if (el) el.volume = volume;
@@ -1870,6 +2031,11 @@ function App() {
       flash: 0,
       beatEnv: 0,
       laserSeed: 0,
+      pauseSlam: 0,
+      vacuumHold: 0,
+      wasVacuum: false,
+      wasMarkedPause: false,
+      pauseDim: 0,
       heights: new Float32Array(64),
       p: hexToRgb(trackRef.current.theme.primary),
       q: hexToRgb(trackRef.current.theme.secondary),
@@ -1966,7 +2132,37 @@ function App() {
         vs.shocks.push({ r: 2, a: 0.6, w: 2, hue: Math.random() });
       }
       subAvg += (sub - subAvg) * alpha;
-      const vacuum = playing ? Math.max(0, Math.min(1, 1 - level / 0.22)) : 0.2;
+      const audioNow = audioElRef.current;
+      const playhead = audioNow ? Math.max(0, audioNow.currentTime - clipOf(trackRef.current)) : 0;
+      const markedPause = playing ? pauseAt(trackRef.current, playhead) : null;
+      let vacuum = playing ? Math.max(0, Math.min(1, 1 - level / 0.22)) : 0.2;
+      if (markedPause) vacuum = Math.max(vacuum, 0.92);
+      if (playing && vacuum > 0.72) {
+        vs.vacuumHold += dt;
+        vs.wasVacuum = vs.vacuumHold >= 0.28;
+      } else {
+        if (playing && vs.wasVacuum && (markedPause ? false : level > 0.26)) {
+          vs.pauseSlam = 1;
+          vs.flash = Math.max(vs.flash, 0.95);
+          vs.shocks.push({ r: 2, a: 1, w: 12, hue: 0.15 });
+          vs.shocks.push({ r: 10, a: 0.9, w: 5, hue: 0.85 });
+          vs.shocks.push({ r: 22, a: 0.7, w: 3, hue: 0.45 });
+          drop = Math.max(drop, 1);
+        }
+        vs.vacuumHold = 0;
+        vs.wasVacuum = false;
+      }
+      if (playing && vs.wasMarkedPause && !markedPause) {
+        vs.pauseSlam = 1;
+        vs.flash = Math.max(vs.flash, 0.95);
+        vs.shocks.push({ r: 2, a: 1, w: 12, hue: 0.15 });
+        vs.shocks.push({ r: 10, a: 0.9, w: 5, hue: 0.85 });
+        vs.shocks.push({ r: 22, a: 0.7, w: 3, hue: 0.45 });
+        drop = Math.max(drop, 1);
+      }
+      vs.wasMarkedPause = !!markedPause;
+      vs.pauseDim = markedPause ? 1 : Math.max(0, (vs.pauseDim || 0) - dt * 3.2);
+      vs.pauseSlam *= Math.pow(0.04, dt);
       vs.flash *= Math.pow(0.01, dt);
       const tr = trackRef.current.theme;
       const k = 1 - Math.exp(-dt * 2.2);
@@ -2013,6 +2209,7 @@ function App() {
         beatEnv: vs.beatEnv,
         drop,
         vacuum,
+        pauseSlam: vs.pauseSlam,
         playing,
         dt,
         w: cw,
@@ -2022,15 +2219,46 @@ function App() {
         bg: vs.bg
       };
       const eng = engineRef.current;
+      const dim = vs.pauseDim || 0;
+      if (dim > 0.02) {
+        ctx.save();
+        ctx.translate(cw / 2, ch / 2);
+        ctx.scale(1 - dim * 0.18, 1 - dim * 0.18);
+        ctx.translate(-cw / 2, -ch / 2);
+        ctx.globalAlpha = 1 - dim * 0.45;
+      }
       if (eng === "tunnel") drawTunnel(ctx, vs, f);
       else if (eng === "matrix") drawMatrix(ctx, vs, f);
       else if (eng === "eclipse") drawEclipse(ctx, vs, f);
       else if (eng === "nebula") drawNebula(ctx, vs, f);
       else drawScope(ctx, vs, f);
+      if (dim > 0.02) {
+        ctx.restore();
+        ctx.fillStyle = "rgba(0,0,0," + (0.28 * dim) + ")";
+        ctx.fillRect(0, 0, cw, ch);
+      }
       if (vs.flash > 0.01) {
         ctx.globalCompositeOperation = "lighter";
         ctx.fillStyle = rgba(mix(vs.q, [255, 255, 255], 0.6), vs.flash * 0.35);
         ctx.fillRect(0, 0, cw, ch);
+        ctx.globalCompositeOperation = "source-over";
+      }
+      if (vs.pauseSlam > 0.03) {
+        ctx.globalCompositeOperation = "lighter";
+        const slamR = Math.hypot(cw, ch) * (0.08 + (1 - vs.pauseSlam) * 0.55);
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, slamR, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(mix(vs.p, [255, 255, 255], 0.45), vs.pauseSlam * 0.9);
+        ctx.lineWidth = 4 + vs.pauseSlam * 10;
+        ctx.shadowColor = rgba(vs.q, 1);
+        ctx.shadowBlur = 24;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cw / 2, ch / 2, slamR * 0.62, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(vs.q, vs.pauseSlam * 0.7);
+        ctx.lineWidth = 2 + vs.pauseSlam * 6;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
         ctx.globalCompositeOperation = "source-over";
       }
       const vg = ctx.createRadialGradient(cw / 2, ch / 2, Math.min(cw, ch) * 0.35, cw / 2, ch / 2, Math.hypot(cw, ch) * 0.6);
@@ -2076,9 +2304,12 @@ function App() {
   });
   const onScrub = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const point = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+    if (!rect.width) return;
+    const u = Math.max(0, Math.min(1, (point.clientX - rect.left) / rect.width));
     seekTo(u * dur, false);
   };
+  const updatedBadge = (t) => t && t.updated ? h("span", { className: "ks-updated" }, "Updated") : null;
   const stageStyle = cinema ? { position: "fixed", inset: 0, zIndex: 9999, width: "100vw", height: "100dvh", background: "#000", overflow: "hidden", cursor: hideChrome ? "none" : "default" } : { position: "relative", width: "100%", height: mobile ? 420 : 600, borderRadius: 20, overflow: "hidden", background: "#000", border: "1px solid rgba(255,255,255,0.08)" };
   const chromeFade = {
     opacity: hideChrome ? 0 : 1,
@@ -2094,7 +2325,21 @@ function App() {
   });
   const feedbackCount = TRACKS.filter((t) => ksHasAny(fb[t.id])).length;
   const activeEntry = fb[track.id] || { rating: 0, tags: [], prompt: "" };
-  return /* @__PURE__ */ h("div", { style: { minHeight: "100vh", background: "radial-gradient(1200px 600px at 20% -10%, " + primary + "22, transparent 60%), radial-gradient(900px 500px at 90% 10%, " + secondary + "1a, transparent 60%), #05050a", color: "#f2f2f7", fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", padding: mobile ? "14px 10px 40px" : "28px 28px 60px", boxSizing: "border-box", transition: "background 800ms ease" } }, /* @__PURE__ */ h("div", { style: { maxWidth: 1280, margin: "0 auto" } }, /* @__PURE__ */ h("header", { style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginBottom: 16 } }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 4, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Keystone Sound Lab"), /* @__PURE__ */ h("h1", { style: { margin: 0, fontSize: mobile ? 24 : 36, fontWeight: 700, letterSpacing: -0.5 } }, "Complete Catalog & Live Visualizer"), /* @__PURE__ */ h("div", { style: { marginTop: 6, color: "rgba(255,255,255,0.6)", fontSize: mobile ? 12 : 14 } }, "44 full-length tracks \xB7 9 collections \xB7 5 real-time audio-reactive visualizers")), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { type: "button", id: "ks-taste-btn", onClick: () => setTasteOpen(true), style: { ...pill(tasteOpen || feedbackCount > 0, "#ffd166"), fontWeight: 700 } }, "★ Taste & Feedback (" + feedbackCount + ")"), COLLECTIONS.map((c) => /* @__PURE__ */ h("button", { key: c.id, onClick: () => setFilter(c.id), style: pill(filter === c.id, primary) }, c.label)))), /* @__PURE__ */ h(
+  const needsRerate = !!(track.revision && activeEntry.rating);
+  const renderCard = (i) => ksTrackCard({
+    track: TRACKS[i],
+    idx: i,
+    active: i === activeIdx,
+    playing: isPlaying,
+    mobile: mobile,
+    entry: fb[TRACKS[i].id],
+    onSelect: () => selectTrack(i, true),
+    onJumpDrop: () => jumpToDrop(i),
+    onJumpInspired: (id) => ksJump(id),
+    onRate: (n) => { ksUpdate(TRACKS[i].id, (c) => ({ rating: c.rating === n ? 0 : n })); if (i !== activeIdx) selectTrack(i, false); }
+  });
+  const catalogList = (filter === "all" || filter === "new") ? list.filter((i) => !TRACKS[i].isNew) : list;
+  return /* @__PURE__ */ h("div", { style: { minHeight: "100vh", background: "radial-gradient(1200px 600px at 20% -10%, " + primary + "22, transparent 60%), radial-gradient(900px 500px at 90% 10%, " + secondary + "1a, transparent 60%), #05050a", color: "#f2f2f7", fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif", padding: mobile ? "14px 10px 108px" : "28px 28px 60px", boxSizing: "border-box", transition: "background 800ms ease" } }, /* @__PURE__ */ h("div", { style: { maxWidth: 1280, margin: "0 auto" } }, /* @__PURE__ */ h("header", { style: { display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: 12, marginBottom: 16 } }, /* @__PURE__ */ h("div", null, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 4, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Keystone Sound Lab"), /* @__PURE__ */ h("h1", { style: { margin: 0, fontSize: mobile ? 24 : 36, fontWeight: 700, letterSpacing: -0.5 } }, "Complete Catalog & Live Visualizer"), /* @__PURE__ */ h("div", { id: "ks-catalog-count", style: { marginTop: 6, color: "rgba(255,255,255,0.6)", fontSize: mobile ? 12 : 14 } }, TRACKS.filter((t) => !t.archived).length + " full-length tracks \xB7 " + new Set(TRACKS.filter((t) => !t.archived).map((t) => t.collection)).size + " collections \xB7 5 real-time audio-reactive visualizers")), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { type: "button", id: "ks-taste-btn", onClick: () => setTasteOpen(true), style: { ...pill(tasteOpen || feedbackCount > 0, "#ffd166"), fontWeight: 700 } }, "★ Taste & Feedback (" + feedbackCount + ")"), COLLECTIONS.map((c) => /* @__PURE__ */ h("button", { key: c.id, id: "ks-col-" + c.id, onClick: () => setFilter(c.id), style: pill(filter === c.id, primary) }, c.label)))), /* @__PURE__ */ h(
     "div",
     {
       ref: stageRef,
@@ -2103,36 +2348,38 @@ function App() {
       onPointerDown: cinema ? bumpIdle : void 0
     },
     /* @__PURE__ */ h("canvas", { ref: canvasRef, style: { position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" } }),
-    /* @__PURE__ */ h("div", { style: { position: "absolute", top: 0, left: 0, right: 0, padding: mobile ? 10 : 16, display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10, background: "linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0))", ...chromeFade } }, /* @__PURE__ */ h("div", { style: { minWidth: 0 } }, /* @__PURE__ */ h("div", { style: { fontSize: 10, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, COLLECTION_NAME[track.collection]), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 20 : 30, fontWeight: 700, textShadow: "0 0 24px " + primary + "aa", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, track.title), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 11 : 13, color: "rgba(255,255,255,0.7)" } }, track.subtitle), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 } }, [track.bpm + " BPM", track.key, track.lufs.toFixed(1) + " LUFS", fmtTime(track.durationSec)].map((b) => /* @__PURE__ */ h("span", { key: b, style: { fontSize: 10, padding: "3px 8px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.18)", background: "rgba(0,0,0,0.35)", letterSpacing: 0.5 } }, b)))), /* @__PURE__ */ h("div", { style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 6 } }, /* @__PURE__ */ h("button", { onClick: toggleCinema, style: pill(cinema, secondary) }, cinema ? "Exit Cinema (F)" : "Cinema (F)"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", justifyContent: "flex-end", maxWidth: mobile ? 170 : 520 } }, ENGINES.map((en) => /* @__PURE__ */ h("button", { key: en.id, onClick: () => setEngineOverride(en.id), style: { ...pill(engine === en.id, primary), padding: mobile ? "4px 7px" : "5px 10px", fontSize: mobile ? 10 : 11 } }, en.key, mobile ? "" : " \xB7 " + en.label))))),
+    /* @__PURE__ */ h("div", { style: { position: "absolute", top: 0, left: 0, right: 0, padding: mobile ? 10 : 16, display: "flex", flexDirection: mobile ? "column" : "row", justifyContent: "space-between", alignItems: mobile ? "stretch" : "flex-start", gap: 10, background: "linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0))", ...chromeFade } }, /* @__PURE__ */ h("div", { style: { minWidth: 0 } }, /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8 } }, /* @__PURE__ */ h("div", { style: { minWidth: 0 } }, /* @__PURE__ */ h("div", { style: { fontSize: 10, letterSpacing: 3, textTransform: "uppercase", color: secondary } }, COLLECTION_NAME[track.collection]), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 20 : 30, fontWeight: 700, textShadow: "0 0 24px " + primary + "aa", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, track.title, updatedBadge(track)), /* @__PURE__ */ h("div", { style: { fontSize: mobile ? 11 : 13, color: "rgba(255,255,255,0.7)" } }, track.subtitle)), mobile ? /* @__PURE__ */ h("button", { onClick: toggleCinema, style: pill(cinema, secondary) }, cinema ? "Exit" : "Cinema") : null), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 } }, [track.bpm + " BPM", track.key, track.lufs.toFixed(1) + " LUFS", fmtTime(track.durationSec)].map((b) => /* @__PURE__ */ h("span", { key: b, style: { fontSize: 10, padding: "3px 8px", borderRadius: 999, border: "1px solid rgba(255,255,255,0.18)", background: "rgba(0,0,0,0.35)", letterSpacing: 0.5 } }, b)))), /* @__PURE__ */ h("div", { style: { display: "flex", flexDirection: mobile ? "row" : "column", alignItems: mobile ? "center" : "flex-end", justifyContent: mobile ? "space-between" : "flex-start", gap: 6 } }, mobile ? null : /* @__PURE__ */ h("button", { onClick: toggleCinema, style: pill(cinema, secondary) }, cinema ? "Exit Cinema (F)" : "Cinema (F)"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 4, flexWrap: "wrap", justifyContent: mobile ? "flex-start" : "flex-end", maxWidth: mobile ? "100%" : 520 } }, ENGINES.map((en) => /* @__PURE__ */ h("button", { key: en.id, onClick: () => setEngineOverride(en.id), style: { ...pill(engine === en.id, primary), padding: mobile ? "6px 9px" : "5px 10px", fontSize: mobile ? 11 : 11, minWidth: mobile ? 36 : void 0, minHeight: mobile ? 36 : void 0 } }, en.key, mobile ? "" : " \xB7 " + en.label))))),
     /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, bottom: cinema ? "18%" : mobile ? 118 : 126, display: "flex", justifyContent: "center", pointerEvents: "none", padding: "0 16px" } }, /* @__PURE__ */ h("div", { style: { opacity: lyric ? 1 : 0, transform: lyric ? "translateY(0)" : "translateY(8px)", transition: "opacity 450ms ease, transform 450ms ease", textAlign: "center", fontSize: mobile ? 18 : 28, fontWeight: 500, letterSpacing: mobile ? 1.5 : 3, color: "#fff", textShadow: "0 2px 18px rgba(0,0,0,0.9), 0 0 26px " + primary + "cc", maxWidth: 900 } }, lyric ? lyric[2] : "")),
     /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, bottom: 0, padding: mobile ? "8px 10px 10px" : "12px 18px 14px", background: "linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0))", ...chromeFade } }, /* @__PURE__ */ h(
       "div",
       {
-        onPointerDown: onScrub,
-        style: { position: "relative", height: 18, cursor: "pointer", display: "flex", alignItems: "center", touchAction: "none" }
+        className: "ks-scrub",
+        id: "ks-scrub",
+        onPointerDown: (e) => { scrubbingRef.current = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} if (e.cancelable) e.preventDefault(); onScrub(e); },
+        onPointerMove: (e) => { if (scrubbingRef.current) { if (e.cancelable) e.preventDefault(); onScrub(e); } },
+        onPointerUp: () => { scrubbingRef.current = false; },
+        onPointerCancel: () => { scrubbingRef.current = false; },
+        onTouchStart: (e) => { scrubbingRef.current = true; if (e.cancelable) e.preventDefault(); onScrub(e); },
+        onTouchMove: (e) => { if (scrubbingRef.current) { if (e.cancelable) e.preventDefault(); onScrub(e); } },
+        onTouchEnd: () => { scrubbingRef.current = false; },
+        style: { position: "relative", height: mobile ? 48 : 22, cursor: "pointer", display: "flex", alignItems: "center", touchAction: "none" }
       },
       /* @__PURE__ */ h("div", { style: { position: "absolute", left: 0, right: 0, height: 5, borderRadius: 3, background: "rgba(255,255,255,0.14)", overflow: "hidden" } }, /* @__PURE__ */ h("div", { style: { width: progress * 100 + "%", height: "100%", background: "linear-gradient(90deg, " + secondary + ", " + primary + ")", boxShadow: "0 0 12px " + primary } })),
       track.sections.map((s, i) => /* @__PURE__ */ h("div", { key: s[0] + i, title: s[0], style: { position: "absolute", left: s[1] / dur * 100 + "%", width: 2, height: 12, background: i === activeSection ? "#fff" : "rgba(255,255,255,0.45)", transform: "translateX(-1px)" } })),
-      /* @__PURE__ */ h("div", { style: { position: "absolute", left: progress * 100 + "%", width: 13, height: 13, borderRadius: 7, background: "#fff", transform: "translateX(-6px)", boxShadow: "0 0 12px " + primary } })
-    ), /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.65)", marginTop: 2 } }, /* @__PURE__ */ h("span", null, fmtTime(currentTime)), /* @__PURE__ */ h("span", { style: { color: primary } }, activeSection >= 0 ? track.sections[activeSection][0] : ""), /* @__PURE__ */ h("span", null, fmtTime(dur))), /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: mobile ? 6 : 10, marginTop: 6, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"), /* @__PURE__ */ h("button", { onClick: togglePlay, style: { ...iconBtn(true), width: 52, height: 52, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"), /* @__PURE__ */ h("button", { onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"), /* @__PURE__ */ h("button", { onClick: () => setShuffle((s) => !s), style: pill(shuffle, secondary) }, "Shuffle"), /* @__PURE__ */ h("button", { onClick: () => setLoop((s) => !s), style: pill(loop, secondary) }, "Loop"), /* @__PURE__ */ h("button", { onClick: () => setAutoAdvance((s) => !s), style: pill(autoAdvance, secondary) }, "Auto-next"), /* @__PURE__ */ h("label", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.7)" } }, "Vol", /* @__PURE__ */ h("input", { type: "range", min: 0, max: 1, step: 0.01, value: volume, onChange: (e) => setVolume(parseFloat(e.target.value)), style: { width: mobile ? 70 : 100, accentColor: primary } })))),
-    /* @__PURE__ */ h("div", { ref: audioWrapRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" } }, /* @__PURE__ */ h("audio", { key: "player", src: track.asset, preload: "metadata", crossOrigin: "anonymous", playsInline: true, ...{ playsinline: "true", "webkit-playsinline": "true" } }))
-  ), /* @__PURE__ */ ksFeedbackPanel({ track: track, entry: activeEntry, mobile: mobile, primary: primary, secondary: secondary, savedFlash: savedFlash, recording: recording, interim: interim, speechTip: speechTip, copiedSong: copiedSong, feedbackCount: feedbackCount, onRate: (n) => ksUpdate(track.id, (c) => ({ rating: c.rating === n ? 0 : n })), onToggleTag: (tg) => ksUpdate(track.id, (c) => ({ tags: c.tags.indexOf(tg) >= 0 ? c.tags.filter((x) => x !== tg) : KS_TAGS.filter((x) => c.tags.indexOf(x) >= 0 || x === tg) })), onToggleRecord: ksToggleRecord, onPrompt: (v) => ksUpdate(track.id, () => ({ prompt: v })), onCopySong: ksCopySong, onSendLive: () => lpSend("song"), liveBusy: lpBusy, sync: lpSync, onOpenTaste: () => setTasteOpen(true) }), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)", marginBottom: 8 } }, "Jump to section"), /* @__PURE__ */ h("div", { style: { display: "flex", gap: 8, overflowX: "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, onClick: () => seekTo(s[1], true), style: pill(i === activeSection, primary) }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ ksFilterBar({ fb: fb, baseIdx: filteredIdx, value: rateFilter, onChange: setRateFilter, mobile: mobile }), /* @__PURE__ */ h("div", { style: { marginTop: 0, display: "grid", gridTemplateColumns: mobile ? "1fr" : "repeat(2, minmax(0, 1fr))", gap: 10 } }, list.length === 0 ? /* @__PURE__ */ h("div", { id: "ks-empty", style: { gridColumn: "1 / -1", padding: 18, textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 14 } }, "No songs match this filter yet.") : null, list.map((i) => {
-    const t = TRACKS[i];
-    const active = i === activeIdx;
-    return /* @__PURE__ */ h(
-      "div",
-      {
-        key: t.id,
-        onClick: () => selectTrack(i, true),
-        style: { display: "flex", alignItems: "center", gap: 12, padding: "10px 12px", borderRadius: 14, cursor: "pointer", border: "1px solid " + (active ? t.theme.primary : "rgba(255,255,255,0.08)"), background: active ? "linear-gradient(90deg, " + t.theme.primary + "2e, rgba(255,255,255,0.02))" : "rgba(255,255,255,0.03)", boxShadow: active ? "0 0 22px " + t.theme.primary + "44" : "none" }
-      },
-      /* @__PURE__ */ h("div", { style: { width: 44, height: 44, borderRadius: 12, flexShrink: 0, background: "radial-gradient(circle at 30% 30%, " + t.theme.secondary + ", " + t.theme.primary + " 55%, " + t.theme.bg + ")", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 16, color: "#fff" } }, active && isPlaying ? "\u275A\u275A" : "\u25B6"),
-      /* @__PURE__ */ h("div", { style: { minWidth: 0, flex: 1 } }, /* @__PURE__ */ h("div", { style: { fontWeight: 600, fontSize: 15, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, t.title), /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, COLLECTION_NAME[t.collection], " \xB7 ", t.subtitle)),
-      /* @__PURE__ */ h("div", { style: { textAlign: "right", fontSize: 11, color: "rgba(255,255,255,0.55)", flexShrink: 0 } }, /* @__PURE__ */ h("div", null, t.bpm, " BPM"), /* @__PURE__ */ h("div", null, fmtTime(t.durationSec)), ksListBadges(fb[t.id]))
-    );
-  })), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", ".")), /* @__PURE__ */ ksTasteDrawer({ open: tasteOpen, fb: fb, mobile: mobile, primary: primary, secondary: secondary, canShare: typeof navigator !== "undefined" && !!navigator.share, copiedAll: copiedAll, status: drawerStatus, onClose: () => setTasteOpen(false), onCopyAll: ksCopyAll, onShare: ksShare, onExport: ksExport, onImportClick: ksImportClick, onImportFile: ksImportFile, onJump: ksJump, sync: lpSync, liveBusy: lpBusy, hasToken: lpHasToken, pendingCount: ksLpPendingIds(fb, lpSync).length, settingsOpen: lpSettingsOpen, onSendLive: () => lpSend("batch"), onToggleSettings: () => setLpSettingsOpen((v) => !v), settings: lpSettingsProps })),
+      (track.pauses || []).map((pz, i) => /* @__PURE__ */ h("div", { key: "pause" + i, className: "ks-pause-gap", title: pz.style || "pause", style: { position: "absolute", left: pz.startSec / dur * 100 + "%", width: "max(7px, " + ((pz.endSec - pz.startSec) / dur * 100) + "%)", height: 10, borderRadius: 2, background: "rgba(5,5,10,0.95)", border: "1px solid rgba(255,255,255,0.45)", boxSizing: "border-box" } })),
+      /* @__PURE__ */ h("div", { className: "ks-scrub-knob", style: { position: "absolute", left: progress * 100 + "%", width: mobile ? 22 : 13, height: mobile ? 22 : 13, borderRadius: mobile ? 11 : 7, background: "#fff", transform: mobile ? "translateX(-11px)" : "translateX(-6px)", boxShadow: "0 0 12px " + primary } })
+    ), /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.65)", marginTop: 2 } }, /* @__PURE__ */ h("span", null, fmtTime(currentTime)), /* @__PURE__ */ h("span", { style: { color: primary } }, activeSection >= 0 ? track.sections[activeSection][0] : ""), /* @__PURE__ */ h("span", null, fmtTime(dur))), /* @__PURE__ */ h("div", { style: { display: "flex", alignItems: "center", justifyContent: "center", gap: mobile ? 6 : 10, marginTop: 6, flexWrap: "wrap" } }, /* @__PURE__ */ h("button", { className: "ks-icon-btn", onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"), /* @__PURE__ */ h("button", { id: "ks-play-btn", className: "ks-play", onClick: togglePlay, style: { ...iconBtn(true), width: 52, height: 52, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"), /* @__PURE__ */ h("button", { className: "ks-icon-btn", onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"), /* @__PURE__ */ h("button", { onClick: () => setShuffle((s) => !s), style: pill(shuffle, secondary) }, "Shuffle"), /* @__PURE__ */ h("button", { onClick: () => setLoop((s) => !s), style: pill(loop, secondary) }, "Loop"), /* @__PURE__ */ h("button", { onClick: () => setAutoAdvance((s) => !s), style: pill(autoAdvance, secondary) }, "Auto-next"), /* @__PURE__ */ h("label", { style: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 11, color: "rgba(255,255,255,0.7)" } }, "Vol", /* @__PURE__ */ h("input", { type: "range", min: 0, max: 1, step: 0.01, value: volume, onChange: (e) => setVolume(parseFloat(e.target.value)), style: { width: mobile ? 70 : 100, accentColor: primary } })))),
+    /* @__PURE__ */ h("div", { ref: audioWrapRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" } }, /* @__PURE__ */ h("audio", { key: "player", src: playSrc, preload: "metadata", crossOrigin: "anonymous", playsInline: true, ...{ playsinline: "true", "webkit-playsinline": "true" } }))
+  ), /* @__PURE__ */ ksRevisionBar({ track: track, mode: revMode[track.id] || "revised", mobile: mobile, needsRerate: needsRerate, onMode: (mode) => setRevMode((cur) => ({ ...cur, [track.id]: mode })) }), /* @__PURE__ */ ksFeedbackPanel({ track: track, entry: activeEntry, mobile: mobile, primary: primary, secondary: secondary, savedFlash: savedFlash, recording: recording, interim: interim, speechTip: speechTip, copiedSong: copiedSong, feedbackCount: feedbackCount, onRate: (n) => ksUpdate(track.id, (c) => ({ rating: c.rating === n ? 0 : n })), onToggleTag: (tg) => ksUpdate(track.id, (c) => ({ tags: c.tags.indexOf(tg) >= 0 ? c.tags.filter((x) => x !== tg) : KS_TAGS.filter((x) => c.tags.indexOf(x) >= 0 || x === tg) })), onToggleRecord: ksToggleRecord, onPrompt: (v) => ksUpdate(track.id, () => ({ prompt: v })), onCopySong: ksCopySong, onSendLive: () => lpSend("song"), liveBusy: lpBusy, sync: lpSync, onOpenTaste: () => setTasteOpen(true) }), /* @__PURE__ */ h("div", { style: { marginTop: 14 } }, /* @__PURE__ */ h("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, marginBottom: 8 } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: "rgba(255,255,255,0.5)" } }, "Jump to section"), /* @__PURE__ */ h("button", { type: "button", className: "ks-drop-btn", onClick: () => jumpToDrop(activeIdx), style: pill(false, primary) }, "Jump to drop")), /* @__PURE__ */ h("div", { id: "ks-sections", style: { display: "flex", gap: 8, flexWrap: mobile ? "wrap" : "nowrap", overflowX: mobile ? "visible" : "auto", paddingBottom: 4 } }, track.sections.map((s, i) => /* @__PURE__ */ h("button", { key: s[0] + i, type: "button", className: "ks-section-jump", "data-section": s[0], onClick: () => seekTo(s[1], true), style: { ...pill(i === activeSection, primary), minHeight: mobile ? 44 : 32 } }, s[0], " ", /* @__PURE__ */ h("span", { style: { opacity: 0.6, marginLeft: 4 } }, fmtTime(s[1])))))), /* @__PURE__ */ ksNewSection({ filter: filter, list: list, mobile: mobile, renderCard: renderCard }), /* @__PURE__ */ ksFilterBar({ fb: fb, baseIdx: filteredIdx, value: rateFilter, onChange: setRateFilter, mobile: mobile }), /* @__PURE__ */ h("div", { style: { marginTop: 0, display: "grid", gridTemplateColumns: mobile ? "minmax(0, 1fr)" : "repeat(2, minmax(0, 1fr))", gap: 8 } }, catalogList.length === 0 && !(filter === "all" || filter === "new") ? /* @__PURE__ */ h("div", { id: "ks-empty", style: { gridColumn: "1 / -1", padding: 18, textAlign: "center", fontSize: 13, color: "rgba(255,255,255,0.5)", border: "1px dashed rgba(255,255,255,0.12)", borderRadius: 14 } }, "No songs match this filter yet.") : null, catalogList.map((i) => renderCard(i))), /* @__PURE__ */ h("div", { style: { marginTop: 18, padding: 16, borderRadius: 16, border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)" } }, /* @__PURE__ */ h("div", { style: { fontSize: 11, letterSpacing: 2, textTransform: "uppercase", color: secondary, marginBottom: 6 } }, "Now selected"), /* @__PURE__ */ h("div", { style: { fontSize: 18, fontWeight: 600 } }, track.title, updatedBadge(track), " ", /* @__PURE__ */ h("span", { style: { fontWeight: 400, color: "rgba(255,255,255,0.6)", fontSize: 14 } }, "\xB7 ", track.subtitle)), /* @__PURE__ */ h("div", { style: { fontSize: 13, color: "rgba(255,255,255,0.7)", marginTop: 6 } }, track.bpm, " BPM \xB7 ", track.key, " \xB7 ", track.lufs.toFixed(1), " LUFS integrated \xB7 ", fmtTime(track.durationSec)), track.credits.length > 0 ? /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.6)", marginTop: 8 } }, "Vocals: ", track.credits.join(" \xB7 ")) : null, /* @__PURE__ */ h("div", { style: { fontSize: 12, color: "rgba(255,255,255,0.45)", marginTop: 10 } }, "Shortcuts: Space play/pause \xB7 1\u20135 visualizers \xB7 F cinema \xB7 \u2190/\u2192 previous/next track. Visualizer feed: ", audioLive ? "live Web Audio analysis" : "starts on first play", ".")), /* @__PURE__ */ ksTasteDrawer({ open: tasteOpen, fb: fb, mobile: mobile, primary: primary, secondary: secondary, canShare: typeof navigator !== "undefined" && !!navigator.share, copiedAll: copiedAll, status: drawerStatus, onClose: () => setTasteOpen(false), onCopyAll: ksCopyAll, onShare: ksShare, onExport: ksExport, onImportClick: ksImportClick, onImportFile: ksImportFile, onJump: ksJump, sync: lpSync, liveBusy: lpBusy, hasToken: lpHasToken, pendingCount: ksLpPendingIds(fb, lpSync).length, settingsOpen: lpSettingsOpen, onSendLive: () => lpSend("batch"), onToggleSettings: () => setLpSettingsOpen((v) => !v), settings: lpSettingsProps })),
     ksLiveModal({ modal: lpModal, onClose: () => setLpModal(null), onGithubPost: lpGithubPost, onMarkPosted: lpMarkPosted, onToggleSettings: () => setLpModal((cur) => cur ? { ...cur, showSettings: !cur.showSettings } : cur), settings: lpSettingsProps }),
-    ksLiveToast({ toast: lpToast, onClose: () => setLpToast(null) }));
+    ksLiveToast({ toast: lpToast, onClose: () => setLpToast(null) }),
+    mobile ? h("div", { className: "ks-mobile-dock", id: "ks-mobile-dock" },
+      h("button", { type: "button", className: "ks-icon-btn", onClick: () => advanceRef.current(-1, false), style: iconBtn(), "aria-label": "Previous track" }, "\u23EE"),
+      h("button", { type: "button", id: "ks-mobile-play", className: "ks-play", onClick: togglePlay, style: { ...iconBtn(true), width: 56, height: 56, fontSize: 20, background: primary + "55" }, "aria-label": isPlaying ? "Pause" : "Play" }, isPlaying ? "\u275A\u275A" : "\u25B6"),
+      h("button", { type: "button", className: "ks-icon-btn", onClick: () => advanceRef.current(1, false), style: iconBtn(), "aria-label": "Next track" }, "\u23ED"),
+      h("div", { style: { minWidth: 0, flex: 1 } },
+        h("div", { style: { fontSize: 13, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" } }, track.title, updatedBadge(track)),
+        h("div", { style: { fontSize: 11, color: "rgba(255,255,255,0.6)" } }, fmtTime(currentTime) + " / " + fmtTime(dur)))) : null);
 }
 mountApp(App, document.getElementById("root"));
 
