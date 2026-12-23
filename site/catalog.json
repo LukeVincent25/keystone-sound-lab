@@ -704,6 +704,8 @@
       "updated": true,
       "revisionPending": false,
       "revisionNote": "v5 revision 2: instrumental FM slap, cyberfunk kit, Dexed POWERCLAV. No talk-bass.",
+      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+      "revision": 2,
       "lane": "cyber-funk",
       "inspiredBy": "v3-01",
       "pauses": [
@@ -732,9 +734,7 @@
           "endSec": 93.33,
           "style": "vacuum_pre_drop"
         }
-      ],
-      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
-      "revision": 2
+      ]
     },
     {
       "id": "v3-02",
@@ -1584,6 +1584,7 @@
       "updated": true,
       "lane": "cyber-funk",
       "inspiredBy": "v3-01",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 8.04,
@@ -1610,8 +1611,7 @@
           "endSec": 85.71,
           "style": "mid_drop_pocket"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-02",
@@ -1663,6 +1663,7 @@
       "updated": true,
       "lane": "cyber-funk",
       "inspiredBy": "v3-01",
+      "isNew": false,
       "pauses": [
         {
           "startSec": 8.08,
@@ -1690,8 +1691,7 @@
           "style": "mid_drop_pocket"
         }
       ],
-      "isNew": false,
-      "heldReason": "Held from this publish; follow after a later fix"
+      "unpublishedReason": "Held back for a later fix; audio and id kept."
     },
     {
       "id": "v5-03",
@@ -1748,6 +1748,7 @@
       "updated": true,
       "lane": "cyber-funk",
       "inspiredBy": "v3-01",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 15.25,
@@ -1769,8 +1770,7 @@
           "endSec": 81.36,
           "style": "fakeout_stop"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-04",
@@ -1822,6 +1822,7 @@
       "updated": true,
       "lane": "hyper-trance",
       "inspiredBy": "rave-3",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 24.0,
@@ -1843,8 +1844,7 @@
           "endSec": 89.6,
           "style": "fakeout_stop"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-05",
@@ -1896,6 +1896,7 @@
       "updated": true,
       "lane": "hyper-trance",
       "inspiredBy": "rave-3",
+      "isNew": false,
       "pauses": [
         {
           "startSec": 12.16,
@@ -1918,8 +1919,7 @@
           "style": "vacuum_pre_drop"
         }
       ],
-      "isNew": false,
-      "heldReason": "Held from this publish; follow after a later fix"
+      "unpublishedReason": "Held back for a later fix; audio and id kept."
     },
     {
       "id": "v5-06",
@@ -1976,6 +1976,7 @@
       "updated": true,
       "lane": "hyper-trance",
       "inspiredBy": "rave-3",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 24.47,
@@ -1997,8 +1998,7 @@
           "endSec": 101.05,
           "style": "mid_drop_pocket"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-07",
@@ -2053,6 +2053,7 @@
       "updated": true,
       "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 21.28,
@@ -2074,8 +2075,7 @@
           "endSec": 111.63,
           "style": "fakeout_stop"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-08",
@@ -2130,6 +2130,7 @@
       "updated": true,
       "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 21.88,
@@ -2151,8 +2152,7 @@
           "endSec": 107.29,
           "style": "tape_stop"
         }
-      ],
-      "isNew": true
+      ]
     },
     {
       "id": "v5-09",
@@ -2207,6 +2207,7 @@
       "updated": true,
       "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
+      "isNew": true,
       "pauses": [
         {
           "startSec": 21.03,
@@ -2233,8 +2234,7 @@
           "endSec": 110.34,
           "style": "mid_drop_pocket"
         }
-      ],
-      "isNew": true
+      ]
     }
   ]
 }

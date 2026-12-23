@@ -24,6 +24,7 @@ INDEX_PATH = os.path.join(REPO_ROOT, "index.html")
 CATALOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json")
 OVERLAY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_overlay.json")
 V5_MANIFEST_PATH = os.path.join(REPO_ROOT, "theory", "v5", "manifest.json")
+LANE_TAGS_PATH = os.path.join(REPO_ROOT, "engine", "masters", "v5", "lane_tags.json")
 
 # Ratings are keyed by these ids. Keep them stable even when audio is replaced.
 LIKED_IDS = ("v3-01", "rave-3", "v3-02")
@@ -294,12 +295,15 @@ def _replace_collections(html: str, catalog: dict, tracks: list) -> str:
     )
     if n != 1:
         raise ValueError("Could not replace COLLECTIONS in index.html")
-    html = re.sub(
-        r"const inFilter = \(t, f\) => .*?;",
+    html, n_filter = re.subn(
+        r"^const inFilter = .*$",
         IN_FILTER_JS,
         html,
         count=1,
+        flags=re.M,
     )
+    if n_filter != 1:
+        raise ValueError("Could not replace inFilter in index.html")
     listed = [t for t in tracks if not t.get("archived")]
     n_tracks = len(listed)
     n_collections = len({t["collection"] for t in listed})
@@ -406,20 +410,34 @@ def apply_overlay(tracks: list, overlay: Optional[dict] = None) -> list:
 
 
 def _v5_manifest_tags() -> Dict[str, dict]:
-    if not os.path.isfile(V5_MANIFEST_PATH):
-        return {}
-    with open(V5_MANIFEST_PATH, encoding="utf-8") as fh:
-        items = json.load(fh)
     tags = {}
-    for item in items if isinstance(items, list) else []:
-        tid = item.get("site_id") or item.get("id")
-        if not tid:
-            continue
-        tags[tid] = {
-            "lane": LANE_SLUG.get(item.get("lane") or "", item.get("lane")),
-            "inspiredBy": item.get("inspiredBy"),
-            "pauses": normalize_pauses(item.get("pauses"), item.get("bpm") or 120),
-        }
+    if os.path.isfile(V5_MANIFEST_PATH):
+        with open(V5_MANIFEST_PATH, encoding="utf-8") as fh:
+            items = json.load(fh)
+        for item in items if isinstance(items, list) else []:
+            tid = item.get("site_id") or item.get("id")
+            if not tid:
+                continue
+            tags[tid] = {
+                "lane": LANE_SLUG.get(item.get("lane") or "", item.get("lane")),
+                "inspiredBy": item.get("inspiredBy"),
+                "pauses": normalize_pauses(item.get("pauses"), item.get("bpm") or 120),
+            }
+    if os.path.isfile(LANE_TAGS_PATH):
+        with open(LANE_TAGS_PATH, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        for item in payload.get("tracks") or []:
+            tid = item.get("id")
+            if not tid:
+                continue
+            current = tags.get(tid) or {}
+            current["lane"] = LANE_SLUG.get(item.get("lane") or current.get("lane") or "", item.get("lane") or current.get("lane"))
+            current["inspiredBy"] = item.get("inspiredBy") or current.get("inspiredBy")
+            if item.get("pauses"):
+                current["pauses"] = normalize_pauses(item.get("pauses"), 120)
+            if "listed" in item:
+                current["listed"] = item.get("listed")
+            tags[tid] = current
     return tags
 
 
@@ -444,11 +462,12 @@ def apply_v5_tags(catalog: dict) -> dict:
                 track[key] = extra[key]
         if track.get("lane"):
             track["lane"] = LANE_SLUG.get(track["lane"], track["lane"])
-        if tid in held:
+        if tid in held or meta.get("listed") is False:
             track["listed"] = False
-            track["status"] = "unpublished"
+            if tid in held or str(track.get("status") or "") == "unpublished":
+                track["status"] = "unpublished"
             track["isNew"] = False
-            if tid not in unpublished:
+            if tid not in unpublished and tid in held:
                 unpublished.append(tid)
         if tid in archived:
             track["listed"] = False

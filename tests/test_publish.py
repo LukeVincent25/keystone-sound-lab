@@ -150,6 +150,8 @@ def test_new_section_metadata_and_pauses_are_wired():
         assert tracks[track_id]["asset"].startswith("./v5-showcase/")
     assert "ks-pause-gap" in html
     assert "pauseAt" in html
+    assert html.count("const inFilter =") == 1
+    assert 'if (t.archived) return f === "archive"' in html
     assert "Revised" in html
     assert "previousAsset" in html
     assert "ks-rerate" in html
