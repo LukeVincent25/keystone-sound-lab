@@ -1,0 +1,217 @@
+{
+  "id": "v4_03_prism_collapse",
+  "title": "Prism Collapse",
+  "genre": "Piano/Harp \u00d7 Hyper-Trance Festival",
+  "bpm": 150,
+  "key": "G minor \u2192 Bb major",
+  "structure_archetype": "Piano/Harp Motif \u2192 Tape-Stop Vacuum \u2192 Trance Drop 1 \u2192 Brand-New Bridge \u2192 Fakeout Slam \u2192 Bb-Major Festival Drop 2 \u2192 Harp Outro",
+  "total_bars": 108,
+  "duration_sec": 172.8,
+  "recommended_engines": [
+    "FluidSynth (Grand Piano + Concert Harp)",
+    "Surge XT (supersaw + rolling trance bass)",
+    "Odin2 (festival lead)",
+    "Trance/hardstyle kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_factory/Basses/Festival Sub.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Trance Roller.fxp"
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "gm_program": 0,
+      "note": "Acoustic Grand Piano"
+    },
+    "lead_melody": {
+      "engine": "fluidsynth",
+      "gm_program": 46,
+      "note": "Orchestral Harp motif"
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "note": "Odin2 festival counter lead"
+    },
+    "drums": {
+      "engine": "internal_kit",
+      "note": "Hyper-trance / hardstyle kit"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 5,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D"
+  ],
+  "pauses": [
+    {
+      "name": "tape_stop_silence_drop1",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "tape_stop"
+    },
+    {
+      "name": "drop1_mid_pocket",
+      "start_bar": 27,
+      "start_beat": 110.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "fakeout_slam_vacuum",
+      "start_bar": 63,
+      "start_beat": 253.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.0,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "drop2_final_breath",
+      "start_bar": 79,
+      "start_beat": 318.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "outro_breath",
+      "start_bar": 95,
+      "start_beat": 382.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "vacuum_pre_drop"
+    }
+  ],
+  "midi_file": "v4_03_prism_collapse.mid",
+  "rig": "hyper_trance",
+  "role": "reworked",
+  "replaces": "v4_03_prism_collapse",
+  "feedback_notes": "Reworked away from color-bass/riddim into the liked hyper-trance / piano lane. Original comb-growl color-bass identity is dropped.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 883,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 716,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 716,
+      "cc_events": 4466
+    },
+    "chords_pad": {
+      "notes": 217,
+      "cc_events": 3510
+    },
+    "lead_melody": {
+      "notes": 543,
+      "cc_events": 4596
+    },
+    "counter_melody": {
+      "notes": 165,
+      "cc_events": 3675
+    }
+  },
+  "sections": [
+    {
+      "name": "piano_harp_intro",
+      "bars": 16,
+      "energy": 0.44,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "trance_drop_1",
+      "bars": 24,
+      "energy": 0.98,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "hardstyle",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "new_melody_bridge",
+      "bars": 16,
+      "energy": 0.46,
+      "motif": "B",
+      "prog": "bridge",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "fakeout_slam",
+      "bars": 8,
+      "energy": 0.78,
+      "motif": "A",
+      "prog": "bridge",
+      "drum_mode": "four_on_floor",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "bb_major_festival_drop_2",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "lift",
+      "mod_root": "Bb",
+      "mod_scale": "major",
+      "drum_mode": "hardstyle",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "harp_outro",
+      "bars": 12,
+      "energy": 0.36,
+      "motif": "D",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": true
+    }
+  ]
+}

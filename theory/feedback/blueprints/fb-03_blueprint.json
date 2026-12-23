@@ -1,0 +1,231 @@
+{
+  "id": "fb-03",
+  "title": "Ivory Undertow",
+  "genre": "Acoustic Piano \u00d7 Liquid Melodic DnB",
+  "bpm": 174,
+  "key": "C# minor \u2192 E major",
+  "structure_archetype": "Piano Intro \u2192 Rolling Build \u2192 Liquid Drop 1 \u2192 Harp/Piano Bridge \u2192 E-Major Drop 2 \u2192 Counter Fill \u2192 Piano Resolve",
+  "total_bars": 120,
+  "duration_sec": 165.52,
+  "recommended_engines": [
+    "FluidSynth (Acoustic Grand Piano + Concert Harp)",
+    "Surge XT (liquid sub + soft Reese)",
+    "Odin2 (air pad / glass counter)",
+    "Liquid DnB kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_factory/Basses/Liquid Sub.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Vospi/Basses/Soft Liquid Reese.fxp"
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "gm_program": 0,
+      "note": "Acoustic Grand Piano"
+    },
+    "lead_melody": {
+      "engine": "fluidsynth",
+      "gm_program": 46,
+      "note": "Orchestral Harp answers over piano"
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "note": "Odin2 glass air counter-melody"
+    },
+    "drums": {
+      "engine": "internal_kit",
+      "note": "Liquid two-step with ghost rims"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 5,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D"
+  ],
+  "pauses": [
+    {
+      "name": "build_dead_air",
+      "start_bar": 23,
+      "start_beat": 93.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.034,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 39,
+      "start_beat": 158.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "bridge_breath",
+      "start_bar": 71,
+      "start_beat": 286.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop2_fakeout",
+      "start_bar": 87,
+      "start_beat": 350.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "fill_tape_stop",
+      "start_bar": 111,
+      "start_beat": 446.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "tape_stop"
+    }
+  ],
+  "midi_file": "fb-03.mid",
+  "rig": "jumpup_dnb",
+  "role": "new",
+  "replaces": null,
+  "feedback_notes": "New piano-led liquid DnB in the Glass Meridian lane, different key and modulation.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1321,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 406,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 406,
+      "cc_events": 5064
+    },
+    "chords_pad": {
+      "notes": 260,
+      "cc_events": 3900
+    },
+    "lead_melody": {
+      "notes": 495,
+      "cc_events": 4890
+    },
+    "counter_melody": {
+      "notes": 173,
+      "cc_events": 4073
+    }
+  },
+  "sections": [
+    {
+      "name": "piano_intro",
+      "bars": 16,
+      "energy": 0.4,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "rolling_build",
+      "bars": 8,
+      "energy": 0.68,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "liquid_drop_1",
+      "bars": 32,
+      "energy": 0.98,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "liquid_dnb",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "harp_piano_bridge",
+      "bars": 16,
+      "energy": 0.44,
+      "motif": "B",
+      "prog": "bridge",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "e_major_drop_2",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "lift",
+      "mod_root": "E",
+      "mod_scale": "major",
+      "drum_mode": "liquid_dnb",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "counter_fill",
+      "bars": 8,
+      "energy": 0.78,
+      "motif": "D",
+      "prog": "lift",
+      "mod_root": "E",
+      "mod_scale": "major",
+      "drum_mode": "liquid_dnb",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": true
+    },
+    {
+      "name": "piano_resolve",
+      "bars": 8,
+      "energy": 0.38,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    }
+  ]
+}

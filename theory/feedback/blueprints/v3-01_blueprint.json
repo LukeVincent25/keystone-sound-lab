@@ -1,0 +1,226 @@
+{
+  "id": "v3-01",
+  "title": "Volt Funk Protocol",
+  "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass",
+  "bpm": 108,
+  "key": "D Phrygian",
+  "structure_archetype": "Cold Slap Tease \u2192 Cyber-Funk Drop 1 \u2192 Slap-Bass Strip \u2192 Glassy FM Breakdown \u2192 Clean Octave Slap Drop 2 \u2192 Call-and-Response Fill \u2192 DJ Outro",
+  "total_bars": 88,
+  "duration_sec": 195.56,
+  "recommended_engines": [
+    "Surge XT (4-op FM slap bass + glassy FM keys)",
+    "Odin2 (cyber FM lead, no formant/talk path)",
+    "FluidSynth (GM Clavinet stabs)",
+    "Midtempo funk kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_factory/Basses/Deep Sub.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic FM Slap.fxp"
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Damon Armani/Pads/Glass Keys.fxp"
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "note": "Odin2 4-op FM cyber lead, formant/talk modules off"
+    },
+    "counter_melody": {
+      "engine": "fluidsynth",
+      "gm_program": 7,
+      "note": "Clavinet funk stabs"
+    },
+    "drums": {
+      "engine": "internal_kit",
+      "note": "Midtempo funk kit: dry kick, tight snare, 16th hats"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 5,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D"
+  ],
+  "pauses": [
+    {
+      "name": "tease_vacuum",
+      "start_bar": 7,
+      "start_beat": 30.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 1.5,
+      "dur_sec": 0.833,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "pre_drop2_dead_air",
+      "start_bar": 47,
+      "start_beat": 189.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.389,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop2_pocket",
+      "start_bar": 63,
+      "start_beat": 254.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "fill_fakeout",
+      "start_bar": 71,
+      "start_beat": 286.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "fakeout_stop"
+    }
+  ],
+  "midi_file": "v3-01.mid",
+  "rig": "tech_house",
+  "role": "revised",
+  "replaces": "v3-01",
+  "feedback_notes": "Revised v3-01. Drop 2 is a clean instrumental octave slap-bass. The original 'Octave Talk-Bass Switch-Up' layer is removed.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1445,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 583,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 583,
+      "cc_events": 4043
+    },
+    "chords_pad": {
+      "notes": 128,
+      "cc_events": 2860
+    },
+    "lead_melody": {
+      "notes": 362,
+      "cc_events": 3584
+    },
+    "counter_melody": {
+      "notes": 133,
+      "cc_events": 2993
+    }
+  },
+  "sections": [
+    {
+      "name": "cold_slap_tease",
+      "bars": 8,
+      "energy": 0.74,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "midtempo_funk",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "drop1_cyber_funk_groove",
+      "bars": 16,
+      "energy": 0.96,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "slap_bass_strip",
+      "bars": 8,
+      "energy": 0.7,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    },
+    {
+      "name": "glassy_fm_breakdown",
+      "bars": 16,
+      "energy": 0.46,
+      "motif": "B",
+      "prog": "glass",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "drop2_clean_octave_slap",
+      "bars": 24,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "peak",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "call_response_fill",
+      "bars": 8,
+      "energy": 0.82,
+      "motif": "D",
+      "prog": "peak",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "cyber_funk_outro",
+      "bars": 8,
+      "energy": 0.52,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "midtempo_funk",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}
