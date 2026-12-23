@@ -1,0 +1,1008 @@
+{
+  "version": 1,
+  "featuredCollection": "v4",
+  "likedIds": [
+    "v3-01",
+    "rave-3",
+    "v3-02"
+  ],
+  "retiredIds": [
+    "rave-4"
+  ],
+  "unpublishedIds": [
+    "v4-03"
+  ],
+  "collections": [
+    {
+      "id": "v4",
+      "label": "Featured: Rave R&D v4",
+      "featured": true,
+      "match": "prefix:v4"
+    },
+    {
+      "id": "all",
+      "label": "All",
+      "match": "all"
+    },
+    {
+      "id": "v3",
+      "label": "Bespoke v3",
+      "match": "prefix:v3_"
+    },
+    {
+      "id": "rave",
+      "label": "Rave Swarm v1",
+      "match": "rave"
+    },
+    {
+      "id": "v3_bass",
+      "label": "FM, Comb & Brass Bass",
+      "match": "v3_bass"
+    },
+    {
+      "id": "v3_house",
+      "label": "UKG, Wavefolder & Prog",
+      "match": "v3_house"
+    },
+    {
+      "id": "v3_dnb",
+      "label": "Piano DnB & Raw Amen",
+      "match": "v3_dnb"
+    }
+  ],
+  "collectionNames": {
+    "v4_rave": "Rave R&D v4",
+    "rave": "Rave Swarm v1",
+    "v3_bass": "Keystone v3 · FM, Comb & Brass Bass",
+    "v3_house": "Keystone v3 · UKG, Wavefolder & Prog",
+    "v3_dnb": "Keystone v3 · Piano DnB & Raw Amen"
+  },
+  "tracks": [
+    {
+      "id": "v4-01",
+      "collection": "v4_rave",
+      "title": "Cathode Ritual",
+      "subtitle": "Hard Acid Techno × Schranz Warehouse",
+      "asset": "./rave-rnd-v4/01_cathode_ritual_acid_techno.mp3",
+      "bpm": 148,
+      "key": "F phrygian",
+      "durationSec": 155.7,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#ff2d55",
+        "secondary": "#ffe66d",
+        "bg": "#090407"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Cold Drop Opener",
+          0.0,
+          25.95
+        ],
+        [
+          "Stripback Groove",
+          25.95,
+          51.89
+        ],
+        [
+          "Phrygian Tension Break",
+          51.89,
+          77.84
+        ],
+        [
+          "Fakeout Slam Drop",
+          77.84,
+          129.73
+        ],
+        [
+          "Warehouse Outro",
+          129.73,
+          155.68
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v4-02",
+      "collection": "v4_rave",
+      "title": "Kinetic Fracture",
+      "subtitle": "Neurofunk × Melodic Dancefloor DnB",
+      "asset": "./rave-rnd-v4/02_kinetic_fracture_neuro_dnb.mp3",
+      "bpm": 174,
+      "key": "E natural_minor",
+      "durationSec": 176.6,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#00f5d4",
+        "secondary": "#7c5cff",
+        "bg": "#04090a"
+      },
+      "defaultEngine": "matrix",
+      "sections": [
+        [
+          "Piano Atmo Intro",
+          0.0,
+          22.07
+        ],
+        [
+          "Halftime Fakeout Drop",
+          22.07,
+          44.14
+        ],
+        [
+          "Neuro 174 Drop 1",
+          44.14,
+          88.28
+        ],
+        [
+          "Liquid Breakdown",
+          88.28,
+          110.34
+        ],
+        [
+          "Euphoric Neuro Drop 2",
+          110.34,
+          154.48
+        ],
+        [
+          "Roller Outro",
+          154.48,
+          176.55
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v4-03",
+      "collection": "v4_rave",
+      "title": "Prism Leviathan",
+      "subtitle": "Melodic Color-Bass × Heavy Festival Dubstep",
+      "asset": "./rave-rnd-v4/03_prism_leviathan_color_bass.mp3",
+      "bpm": 146,
+      "key": "D harmonic_minor",
+      "durationSec": 144.7,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#c77dff",
+        "secondary": "#80ffdb",
+        "bg": "#07040e"
+      },
+      "defaultEngine": "nebula",
+      "sections": [
+        [
+          "Harp Tension Intro",
+          0.0,
+          19.73
+        ],
+        [
+          "Bass Solo Call Response",
+          19.73,
+          26.3
+        ],
+        [
+          "Heavy Halftime Drop 1",
+          26.3,
+          65.75
+        ],
+        [
+          "Orchestral Color Bridge",
+          65.75,
+          92.05
+        ],
+        [
+          "Color Bass Finale",
+          92.05,
+          131.51
+        ],
+        [
+          "Sub Decay Outro",
+          131.51,
+          144.66
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": false,
+      "status": "unpublished",
+      "retiredReason": "Unpublished color-bass dubstep; do not list",
+      "updated": false
+    },
+    {
+      "id": "v4-04",
+      "collection": "v4_rave",
+      "title": "Mirage Afterhours",
+      "subtitle": "Peak-Time Melodic Tech-House × Acid Groove",
+      "asset": "./rave-rnd-v4/04_mirage_afterhours_tech_house.mp3",
+      "bpm": 128,
+      "key": "A dorian",
+      "durationSec": 180.0,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#f4a261",
+        "secondary": "#2a9d8f",
+        "bg": "#0a0704"
+      },
+      "defaultEngine": "scope",
+      "sections": [
+        [
+          "Act1 Hypnotic Club Groove",
+          0.0,
+          30.0
+        ],
+        [
+          "Act2 Bass Only Strip",
+          30.0,
+          45.0
+        ],
+        [
+          "Act2 Acid Lock",
+          45.0,
+          90.0
+        ],
+        [
+          "Act3 Dorian Bloom",
+          90.0,
+          120.0
+        ],
+        [
+          "Act3 Euphoric Peak",
+          120.0,
+          165.0
+        ],
+        [
+          "Dj Mix Outro",
+          165.0,
+          180.0
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v4-05",
+      "collection": "v4_rave",
+      "title": "Helios Overdrive",
+      "subtitle": "Hyper-Trance × Euphoric Hard-Rave Anthem",
+      "asset": "./rave-rnd-v4/05_helios_overdrive_hyper_trance.mp3",
+      "bpm": 152,
+      "key": "G natural_minor",
+      "durationSec": 151.6,
+      "lufs": -10.3,
+      "theme": {
+        "primary": "#ffd166",
+        "secondary": "#ef476f",
+        "bg": "#0a0704"
+      },
+      "defaultEngine": "eclipse",
+      "sections": [
+        [
+          "Bell Hook Intro",
+          0.0,
+          25.26
+        ],
+        [
+          "Rolling Psy Drop 1",
+          25.26,
+          63.16
+        ],
+        [
+          "Euphoric Clouds Break",
+          63.16,
+          88.42
+        ],
+        [
+          "Modulated Festival Finale",
+          88.42,
+          138.95
+        ],
+        [
+          "Afterglow Outro",
+          138.95,
+          151.58
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v4-06",
+      "collection": "v4_rave",
+      "title": "Obsidian Canopy",
+      "subtitle": "Dark Atmospheric Jungle × Liquid-Neuro Roller",
+      "asset": "./rave-rnd-v4/06_obsidian_canopy_jungle_reese.mp3",
+      "bpm": 170,
+      "key": "C natural_minor",
+      "durationSec": 180.7,
+      "lufs": -10.2,
+      "theme": {
+        "primary": "#84cc16",
+        "secondary": "#22d3ee",
+        "bg": "#050904"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Mist Pad Intro",
+          0.0,
+          22.59
+        ],
+        [
+          "Amen Fakeout Roller",
+          22.59,
+          45.18
+        ],
+        [
+          "Liquid Jungle Drop",
+          45.18,
+          90.35
+        ],
+        [
+          "Underwater Break",
+          90.35,
+          112.94
+        ],
+        [
+          "Neuro Reese Drop 2",
+          112.94,
+          158.12
+        ],
+        [
+          "Canopy Outro",
+          158.12,
+          180.71
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "rave-1",
+      "collection": "rave",
+      "title": "Chrome Overdose",
+      "subtitle": "Acid Techno × Industrial Hard-Rave",
+      "asset": "./rave-swarm-v1/01_chrome_overdose_acid_rave.mp3",
+      "bpm": 145,
+      "key": "F# minor",
+      "durationSec": 211.86,
+      "lufs": -9,
+      "theme": {
+        "primary": "#ff1e56",
+        "secondary": "#00f5d4",
+        "bg": "#07050a"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Cinematic Warehouse Intro",
+          0,
+          39.72
+        ],
+        [
+          "Buildup 1 & Fakeout Slam",
+          39.72,
+          66.21
+        ],
+        [
+          "Drop 1: Acid Warehouse Inferno",
+          66.21,
+          119.17
+        ],
+        [
+          "Hypnotic Breakdown & Buildup 2",
+          119.17,
+          152.28
+        ],
+        [
+          "Drop 2: Zaag x Acid-Octave Switch-Up",
+          152.28,
+          192
+        ],
+        [
+          "Outro: DJ Ride-Out & Decay",
+          192,
+          211.86
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "rave-2",
+      "collection": "rave",
+      "title": "Hyperion Fracture",
+      "subtitle": "Neurofunk DnB × Tearout Bass",
+      "asset": "./rave-swarm-v1/02_hyperion_fracture_neuro_dnb.mp3",
+      "bpm": 174,
+      "key": "E minor",
+      "durationSec": 204.14,
+      "lufs": -9,
+      "theme": {
+        "primary": "#00ff87",
+        "secondary": "#60efff",
+        "bg": "#040a08"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Epic Sci-Fi Intro",
+          0,
+          38.62
+        ],
+        [
+          "Buildup 1 — Hyperion Charge",
+          38.62,
+          60.69
+        ],
+        [
+          "Drop 1A — Half-Time Tearout Fakeout",
+          60.69,
+          71.72
+        ],
+        [
+          "Drop 1B — 174 BPM Neurofunk Explosion",
+          71.72,
+          115.86
+        ],
+        [
+          "Atmospheric Breakdown",
+          115.86,
+          132.41
+        ],
+        [
+          "Buildup 2 — Singularity Ignition",
+          132.41,
+          148.97
+        ],
+        [
+          "Drop 2 — Double-Time Neuro-Laser Frenzy",
+          148.97,
+          193.1
+        ],
+        [
+          "Outro — Shimmer Ride-Out",
+          193.1,
+          204.14
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "rave-3",
+      "collection": "rave",
+      "title": "Solar Euphoria",
+      "subtitle": "Hyper-Trance × Hardstyle Festival Anthem",
+      "asset": "./rave-swarm-v1/03_solar_euphoria_hard_trance.mp3",
+      "bpm": 150,
+      "key": "G minor / Bb major",
+      "durationSec": 214.4,
+      "lufs": -9,
+      "theme": {
+        "primary": "#ffb703",
+        "secondary": "#fb5607",
+        "bg": "#0a0704"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Epic Festival Intro",
+          0,
+          41.6
+        ],
+        [
+          "Buildup 1",
+          41.6,
+          67.2
+        ],
+        [
+          "Drop 1: Euphoric Hardstyle",
+          67.2,
+          118.4
+        ],
+        [
+          "Emotional Breakdown & Buildup 2",
+          118.4,
+          156.8
+        ],
+        [
+          "Drop 2: Psy-Trance Triplet & Climax",
+          156.8,
+          198.4
+        ],
+        [
+          "Festival Outro",
+          198.4,
+          214.4
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "rave-4",
+      "collection": "rave",
+      "title": "Neon Leviathan",
+      "subtitle": "Alien Dubstep × Color-Bass / Riddim",
+      "asset": "./rave-swarm-v1/04_neon_leviathan_color_dubstep.mp3",
+      "bpm": 150,
+      "key": "D minor",
+      "durationSec": 203.7,
+      "lufs": -9.2,
+      "theme": {
+        "primary": "#c77dff",
+        "secondary": "#00f5d4",
+        "bg": "#07040e"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Mysterious Alien Intro",
+          0,
+          38.4
+        ],
+        [
+          "Buildup 1 & Tape-Stop Fakeout",
+          38.4,
+          64
+        ],
+        [
+          "Drop 1: Headbanging Color-Bass x Riddim Groove",
+          64,
+          115.2
+        ],
+        [
+          "Crystalline Breakdown & Buildup 2",
+          115.2,
+          147.2
+        ],
+        [
+          "Drop 2: Double-Time Drumstep / Tearout Switch-Up",
+          147.2,
+          188.8
+        ],
+        [
+          "Outro: Crystalline Alien Chimes & Sub Decay",
+          188.8,
+          203.2
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": false,
+      "status": "retired",
+      "retiredReason": "Rated 1 star; keep audio in repo for restore",
+      "updated": false
+    },
+    {
+      "id": "v3-01",
+      "collection": "v3_bass",
+      "title": "Volt Funk Protocol",
+      "subtitle": "FM Cyber-Funk × Midtempo Slap-Bass",
+      "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+      "bpm": 108,
+      "key": "D Phrygian",
+      "durationSec": 177.78,
+      "lufs": -10.87,
+      "theme": {
+        "primary": "#ffbe0b",
+        "secondary": "#ff006e",
+        "bg": "#0b0704"
+      },
+      "defaultEngine": "scope",
+      "sections": [
+        [
+          "Cold-Drop Slap-FM Tease & Vacuum Pause",
+          0,
+          4.44
+        ],
+        [
+          "Drop 1: Syncopated Cyber-Funk Groove",
+          4.44,
+          57.78
+        ],
+        [
+          "Glassy FM Breakdown & Modulation",
+          57.78,
+          93.33
+        ],
+        [
+          "Drop 2: Octave Talk-Bass Switch-Up",
+          93.33,
+          155.56
+        ],
+        [
+          "Cyber-Funk Outro",
+          155.56,
+          177.78
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false,
+      "revisionPending": true,
+      "revisionNote": "Revised Volt Funk Protocol will replace audio later; keep id v3-01. Show Updated only after replacement audio is published."
+    },
+    {
+      "id": "v3-02",
+      "collection": "v3_dnb",
+      "title": "Glass Meridian",
+      "subtitle": "Acoustic Piano × Liquid Melodic DnB",
+      "asset": "./keystone-v3/02_glass_meridian_piano_liquid_dnb.mp3",
+      "bpm": 174,
+      "key": "F# minor → A major",
+      "durationSec": 187.59,
+      "lufs": -10.86,
+      "theme": {
+        "primary": "#38bdf8",
+        "secondary": "#f472b6",
+        "bg": "#04080f"
+      },
+      "defaultEngine": "nebula",
+      "sections": [
+        [
+          "Cinematic Piano & Harp Intro",
+          0,
+          33.1
+        ],
+        [
+          "Rolling Build & 1.5s Dead-Air Pause",
+          33.1,
+          44.14
+        ],
+        [
+          "Drop 1: Liquid Breakbeat & Moog Sub",
+          44.14,
+          99.31
+        ],
+        [
+          "Emotional Harp Bridge",
+          99.31,
+          121.38
+        ],
+        [
+          "Drop 2: A-Major Modulation & Counter-Melody",
+          121.38,
+          171.03
+        ],
+        [
+          "Piano Resolve Outro",
+          171.03,
+          187.59
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-03",
+      "collection": "v3_bass",
+      "title": "Comb Fracture",
+      "subtitle": "Wavetable & Comb-Resonator Dubstep × Trap",
+      "asset": "./keystone-v3/03_comb_fracture_wt_comb_dubstep.mp3",
+      "bpm": 140,
+      "key": "C minor",
+      "durationSec": 178.29,
+      "lufs": -10.78,
+      "theme": {
+        "primary": "#a855f7",
+        "secondary": "#22d3ee",
+        "bg": "#07040e"
+      },
+      "defaultEngine": "matrix",
+      "sections": [
+        [
+          "Koto Noir Intro",
+          0,
+          27.43
+        ],
+        [
+          "Half-Time Fakeout & Tape-Stop Pause",
+          27.43,
+          34.29
+        ],
+        [
+          "Drop 1: Morphing Wavetable & Comb Bass",
+          34.29,
+          89.14
+        ],
+        [
+          "Melodic Koto & Bell Breakdown",
+          89.14,
+          116.57
+        ],
+        [
+          "Drop 2: Double-Time Switch-Up",
+          116.57,
+          164.57
+        ],
+        [
+          "Sub-Decay Outro",
+          164.57,
+          178.29
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-04",
+      "collection": "v3_house",
+      "title": "Velvet 2-Step",
+      "subtitle": "UK Garage 2-Step × M1 Organ & Reese Bass",
+      "asset": "./keystone-v3/04_velvet_2step_ukg_organ_reese.mp3",
+      "bpm": 132,
+      "key": "A Dorian",
+      "durationSec": 178.18,
+      "lufs": -10.86,
+      "theme": {
+        "primary": "#10b981",
+        "secondary": "#fbbf24",
+        "bg": "#040a08"
+      },
+      "defaultEngine": "nebula",
+      "sections": [
+        [
+          "Swung 2-Step Rhodes Intro",
+          0,
+          21.82
+        ],
+        [
+          "Groove A: M1 Organ & Rolling Reese Bass",
+          21.82,
+          80
+        ],
+        [
+          "Minimal Bass-Only Strip-Back",
+          80,
+          101.82
+        ],
+        [
+          "1-Bar Mute Pause & Chopped-Chord Climax",
+          101.82,
+          161.82
+        ],
+        [
+          "UKG Ride-Out",
+          161.82,
+          178.18
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-05",
+      "collection": "v3_bass",
+      "title": "Iron Overture",
+      "subtitle": "Cinematic Brass × Dark Trap / Phonk-Electro",
+      "asset": "./keystone-v3/05_iron_overture_cinematic_brass_trap.mp3",
+      "bpm": 126,
+      "key": "G harmonic minor",
+      "durationSec": 179.05,
+      "lufs": -10.78,
+      "theme": {
+        "primary": "#ef4444",
+        "secondary": "#f59e0b",
+        "bg": "#0b0405"
+      },
+      "defaultEngine": "eclipse",
+      "sections": [
+        [
+          "Noir Cello & Distant Brass Tension",
+          0,
+          30.48
+        ],
+        [
+          "Orchestral Swell & 2-Beat Total Silence",
+          30.48,
+          38.1
+        ],
+        [
+          "Drop 1: Brass Stabs & Overdriven 808 Glide",
+          38.1,
+          91.43
+        ],
+        [
+          "Act 2 Counter-Melody Breakdown",
+          91.43,
+          118.1
+        ],
+        [
+          "Drop 2: Sub-Octave Brass Climax",
+          118.1,
+          163.81
+        ],
+        [
+          "Noir Cello Fade",
+          163.81,
+          179.05
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-06",
+      "collection": "v3_house",
+      "title": "Foldback Arcade",
+      "subtitle": "Chiptune-Hybrid × Wavefolder Hyper-Electro",
+      "asset": "./keystone-v3/06_foldback_arcade_wavefolder_electro.mp3",
+      "bpm": 138,
+      "key": "E minor",
+      "durationSec": 180.87,
+      "lufs": -10.8,
+      "theme": {
+        "primary": "#f43f5e",
+        "secondary": "#38bdf8",
+        "bg": "#09040b"
+      },
+      "defaultEngine": "matrix",
+      "sections": [
+        [
+          "Glassy Wavefolder Bell Intro",
+          0,
+          20.87
+        ],
+        [
+          "Drop 1: Octave Electro Bass & Solo Synth Fills",
+          20.87,
+          83.48
+        ],
+        [
+          "West-Coast Chiptune Bridge",
+          83.48,
+          111.3
+        ],
+        [
+          "Drop 2: Screaming Wavefolder Hyper-Climax",
+          111.3,
+          166.96
+        ],
+        [
+          "Arcade Shutdown Outro",
+          166.96,
+          180.87
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-07",
+      "collection": "v3_house",
+      "title": "Tidal Marimba",
+      "subtitle": "Deep Progressive House × Organic Synthwave",
+      "asset": "./keystone-v3/07_tidal_marimba_progressive_synthwave.mp3",
+      "bpm": 122,
+      "key": "Bb minor",
+      "durationSec": 192.79,
+      "lufs": -11.02,
+      "theme": {
+        "primary": "#06b6d4",
+        "secondary": "#f97316",
+        "bg": "#04080b"
+      },
+      "defaultEngine": "nebula",
+      "sections": [
+        [
+          "Act 1: Marimba Arps & Emerging Juno Pads",
+          0,
+          62.95
+        ],
+        [
+          "Act 2: Rolling Sub-Bass & Poly-Brass Swell",
+          62.95,
+          123.93
+        ],
+        [
+          "1.4s Strip-Back Pause & Act 3 Peak",
+          123.93,
+          177.05
+        ],
+        [
+          "Organic Sunset Decay",
+          177.05,
+          192.79
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    },
+    {
+      "id": "v3-08",
+      "collection": "v3_dnb",
+      "title": "Subway Amen",
+      "subtitle": "Raw Jungle × Breakcore-Lite Amen Roller",
+      "asset": "./keystone-v3/08_subway_amen_jungle_roller.mp3",
+      "bpm": 168,
+      "key": "Eb minor",
+      "durationSec": 180,
+      "lufs": -10.73,
+      "theme": {
+        "primary": "#84cc16",
+        "secondary": "#eab308",
+        "bg": "#050904"
+      },
+      "defaultEngine": "scope",
+      "sections": [
+        [
+          "Dub-Siren & Spring Reverb Intro",
+          0,
+          11.43
+        ],
+        [
+          "Drop 1: Chopped Amen & Switching Sub Riffs",
+          11.43,
+          80
+        ],
+        [
+          "Dub Chamber Breakdown & Vacuum Slam",
+          80,
+          91.43
+        ],
+        [
+          "Drop 2: Breakcore-Lite Stutters & Motif C",
+          91.43,
+          168.57
+        ],
+        [
+          "Spring-Dub Ride-Out",
+          168.57,
+          180
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": false
+    }
+  ]
+}
