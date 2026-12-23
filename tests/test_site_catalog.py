@@ -127,14 +127,30 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
     visible_ids = {t["id"] for t in tracks if not t.get("archived")}
     catalog = load_catalog(CATALOG)
     catalog_by_id = {t["id"]: t for t in catalog["tracks"]}
-    for track_id in ("v5-01", "v5-03", "v5-04", "v5-06", "v5-07", "v5-08", "v5-09"):
+    for track_id in ("v5-01", "v5-02", "v5-03", "v5-04", "v5-05", "v5-06", "v5-07", "v5-08", "v5-09"):
         assert track_id in visible_ids
         assert catalog_by_id[track_id].get("listed") is True
-    for track_id in ("v5-02", "v5-05"):
-        assert track_id not in visible_ids
-        assert catalog_by_id[track_id].get("listed") is False
-        assert catalog_by_id[track_id].get("status") == "unpublished"
-        assert os.path.isfile(os.path.join(ROOT, catalog_by_id[track_id]["asset"].lstrip("./")))
+        assert catalog_by_id[track_id].get("status") == "published"
+    assert catalog_by_id["v5-02"]["asset"].endswith("v5-02_static_groove_r2.mp3")
+    assert catalog_by_id["v5-05"]["asset"].endswith("v5-05_solar_flare_r2.mp3")
+    assert catalog_by_id["v5-02"]["isNew"] is True
+    assert catalog_by_id["v5-05"]["isNew"] is True
+    assert "revision" not in catalog_by_id["v5-02"]
+    assert "previousAsset" not in catalog_by_id["v5-02"]
+    assert "revision" not in catalog_by_id["v5-05"]
+    assert "previousAsset" not in catalog_by_id["v5-05"]
+    assert catalog_by_id["v5-02"]["lane"] == "cyber-funk"
+    assert catalog_by_id["v5-02"]["inspiredBy"] == "v3-01"
+    assert catalog_by_id["v5-05"]["lane"] == "hyper-trance"
+    assert catalog_by_id["v5-05"]["inspiredBy"] == "rave-3"
+    index_by_id = {t["id"]: t for t in tracks}
+    assert index_by_id["v5-02"]["isNew"] is True
+    assert index_by_id["v5-05"]["isNew"] is True
+    assert "revision" not in index_by_id["v5-02"]
+    assert "previousAsset" not in index_by_id["v5-02"]
+    assert "revision" not in index_by_id["v5-05"]
+    assert "previousAsset" not in index_by_id["v5-05"]
+    assert "inspiredBy" not in catalog_by_id["v3-01"]
     for track_id in ("v4-01", "v4-02", "v4-04", "v4-05", "v4-06", "fb-01", "fb-02", "fb-03", "v4-07", "v4-08", "v4-09", "v4-10", "v4-11"):
         assert track_id not in visible_ids
     volt = catalog_by_id["v3-01"]

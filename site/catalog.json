@@ -23,9 +23,7 @@
     "v4-08",
     "v4-09",
     "v4-10",
-    "v4-11",
-    "v5-02",
-    "v5-05"
+    "v4-11"
   ],
   "collections": [
     {
@@ -707,7 +705,6 @@
       "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
       "revision": 3,
       "lane": "cyber-funk",
-      "inspiredBy": "v3-01",
       "pauses": [
         {
           "startSec": 3.89,
@@ -1618,12 +1615,12 @@
       "id": "v5-02",
       "collection": "v5_rave",
       "title": "Static Groove",
-      "subtitle": "Phase-Distortion Cyber-Funk \u00d7 Brass Stabs",
-      "asset": "./v5-showcase/v5-02_static_groove.mp3",
+      "subtitle": "Phase-Distortion Cyber-Funk × Brass Stabs",
+      "asset": "./v5-showcase/v5-02_static_groove_r2.mp3",
       "bpm": 104,
       "key": "C Phrygian",
       "durationSec": 120.0,
-      "lufs": -10.5,
+      "lufs": -10.3,
       "theme": {
         "primary": "#f59e0b",
         "secondary": "#fb7185",
@@ -1632,7 +1629,7 @@
       "defaultEngine": "tunnel",
       "sections": [
         [
-          "Stop Start Intro",
+          "Percussion Intro",
           0.0,
           18.46
         ],
@@ -1642,7 +1639,7 @@
           46.15
         ],
         [
-          "Halftime Pocket",
+          "Sparse Halftime Break",
           46.15,
           64.62
         ],
@@ -1659,12 +1656,12 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": false,
-      "status": "unpublished",
+      "listed": true,
+      "status": "published",
       "updated": true,
       "lane": "cyber-funk",
       "inspiredBy": "v3-01",
-      "isNew": false,
+      "isNew": true,
       "pauses": [
         {
           "startSec": 8.08,
@@ -1691,8 +1688,7 @@
           "endSec": 83.08,
           "style": "mid_drop_pocket"
         }
-      ],
-      "unpublishedReason": "Held back for a later fix; audio and id kept."
+      ]
     },
     {
       "id": "v5-03",
@@ -1857,12 +1853,12 @@
       "id": "v5-05",
       "collection": "v5_rave",
       "title": "Solar Flare",
-      "subtitle": "Gated Trance Lead \u00d7 Rolling Offbeat Bass",
-      "asset": "./v5-showcase/v5-05_solar_flare.mp3",
+      "subtitle": "Gated Trance Lead × Rolling Offbeat Bass",
+      "asset": "./v5-showcase/v5-05_solar_flare_r2.mp3",
       "bpm": 148,
       "key": "A minor",
       "durationSec": 129.7,
-      "lufs": -10.5,
+      "lufs": -10.3,
       "theme": {
         "primary": "#fbbf24",
         "secondary": "#fb7185",
@@ -1881,7 +1877,7 @@
           51.89
         ],
         [
-          "Long Euphoric Breakdown",
+          "Sparse Euphoric Breakdown",
           51.89,
           90.81
         ],
@@ -1898,12 +1894,12 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": false,
-      "status": "unpublished",
+      "listed": true,
+      "status": "published",
       "updated": true,
       "lane": "hyper-trance",
       "inspiredBy": "rave-3",
-      "isNew": false,
+      "isNew": true,
       "pauses": [
         {
           "startSec": 12.16,
@@ -1925,8 +1921,7 @@
           "endSec": 90.81,
           "style": "vacuum_pre_drop"
         }
-      ],
-      "unpublishedReason": "Held back for a later fix; audio and id kept."
+      ]
     },
     {
       "id": "v5-06",

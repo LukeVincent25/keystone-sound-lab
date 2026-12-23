@@ -65,8 +65,10 @@ VISIBLE_PROTECTED_IDS = {
     "v3-07",
     "v3-08",
     "v5-01",
+    "v5-02",
     "v5-03",
     "v5-04",
+    "v5-05",
     "v5-06",
     "v5-07",
     "v5-08",
@@ -80,11 +82,9 @@ HIDDEN_IDS = {
     "v4-04",
     "v4-05",
     "v4-06",
-    "v5-02",
-    "v5-05",
 }
 ARCHIVE_PLAYER_IDS = {"rave-4", "v4-03"}
-HELD_IDS = {"v5-02", "v5-05"}
+HELD_IDS = set()
 PLAYER_FIELDS = (
     "id",
     "collection",
@@ -454,8 +454,11 @@ def apply_v5_tags(catalog: dict) -> dict:
         extra = (overlay.get("tracks") or {}).get(tid) or {}
         if meta.get("lane") and not track.get("lane"):
             track["lane"] = meta["lane"]
-        if meta.get("inspiredBy") and not track.get("inspiredBy"):
-            track["inspiredBy"] = meta["inspiredBy"]
+        inspired = meta.get("inspiredBy")
+        if inspired and inspired != tid and not track.get("inspiredBy"):
+            track["inspiredBy"] = inspired
+        if track.get("inspiredBy") == tid:
+            track.pop("inspiredBy", None)
         if meta.get("pauses") and not track.get("pauses"):
             track["pauses"] = meta["pauses"]
         for key in OPTIONAL_TRACK_KEYS:
