@@ -35,6 +35,11 @@
       "match": "prefix:v5"
     },
     {
+      "id": "new",
+      "label": "New",
+      "match": "new"
+    },
+    {
       "id": "v4",
       "label": "Rave R&D v4",
       "featured": false,
@@ -69,6 +74,11 @@
       "id": "v3_dnb",
       "label": "Piano DnB & Raw Amen",
       "match": "v3_dnb"
+    },
+    {
+      "id": "archive",
+      "label": "Archive",
+      "match": "archive"
     }
   ],
   "collectionNames": {
@@ -238,7 +248,8 @@
       "listed": false,
       "status": "unpublished",
       "retiredReason": "Unpublished color-bass dubstep; do not list",
-      "updated": false
+      "updated": false,
+      "archived": true
     },
     {
       "id": "v4-04",
@@ -625,7 +636,8 @@
       "listed": false,
       "status": "retired",
       "retiredReason": "Rated 1 star; keep audio in repo for restore",
-      "updated": false
+      "updated": false,
+      "archived": true
     },
     {
       "id": "v3-01",
@@ -693,7 +705,36 @@
       "revisionPending": false,
       "revisionNote": "v5 revision 2: instrumental FM slap, cyberfunk kit, Dexed POWERCLAV. No talk-bass.",
       "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
-      "revision": 2
+      "revision": 2,
+      "lane": "cyber-funk",
+      "inspiredBy": "v3-01",
+      "pauses": [
+        {
+          "startSec": 3.89,
+          "endSec": 4.44,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 21.11,
+          "endSec": 22.22,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 38.89,
+          "endSec": 40.0,
+          "style": "fakeout_stop"
+        },
+        {
+          "startSec": 73.89,
+          "endSec": 75.56,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 92.22,
+          "endSec": 93.33,
+          "style": "vacuum_pre_drop"
+        }
+      ]
     },
     {
       "id": "v3-02",
@@ -1541,7 +1582,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Cyber-Funk",
+      "lane": "cyber-funk",
       "inspiredBy": "v3-01",
       "isNew": true,
       "pauses": [
@@ -1620,9 +1661,9 @@
       "listed": false,
       "status": "unpublished",
       "updated": true,
-      "lane": "Cyber-Funk",
+      "lane": "cyber-funk",
       "inspiredBy": "v3-01",
-      "isNew": true,
+      "isNew": false,
       "pauses": [
         {
           "startSec": 8.08,
@@ -1705,7 +1746,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Cyber-Funk",
+      "lane": "cyber-funk",
       "inspiredBy": "v3-01",
       "isNew": true,
       "pauses": [
@@ -1779,7 +1820,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Hyper-Trance",
+      "lane": "hyper-trance",
       "inspiredBy": "rave-3",
       "isNew": true,
       "pauses": [
@@ -1853,9 +1894,9 @@
       "listed": false,
       "status": "unpublished",
       "updated": true,
-      "lane": "Hyper-Trance",
+      "lane": "hyper-trance",
       "inspiredBy": "rave-3",
-      "isNew": true,
+      "isNew": false,
       "pauses": [
         {
           "startSec": 12.16,
@@ -1933,7 +1974,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Hyper-Trance",
+      "lane": "hyper-trance",
       "inspiredBy": "rave-3",
       "isNew": true,
       "pauses": [
@@ -2010,7 +2051,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Piano Liquid DnB",
+      "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
       "isNew": true,
       "pauses": [
@@ -2087,7 +2128,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Piano Liquid DnB",
+      "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
       "isNew": true,
       "pauses": [
@@ -2164,7 +2205,7 @@
       "listed": true,
       "status": "published",
       "updated": true,
-      "lane": "Piano Liquid DnB",
+      "lane": "piano-liquid-dnb",
       "inspiredBy": "v3-02",
       "isNew": true,
       "pauses": [
