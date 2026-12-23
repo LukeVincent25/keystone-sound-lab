@@ -53,12 +53,48 @@ def _listed(html=None):
     return [t for t in _tracks(html) if not t.get("archived")]
 
 
+# Original Volt Funk Protocol bytes from main, used when CI has no origin/main ref.
+ORIGINAL_VOLT_FUNK_SHA256 = "fcced95d009c389d324e65eff8aec16990ac9f3d214d005848ae53ec28440535"
+ORIGINAL_VOLT_FUNK_PATH = "keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+
+
 def _sha256(path):
     digest = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _git_show_bytes(ref_path):
+    try:
+        return subprocess.check_output(
+            ["git", "show", ref_path],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
+def _main_original_volt_funk_bytes():
+    """Return main's original Volt Funk MP3 without requiring a checked-out origin/main."""
+    for ref in ("origin/main", "main"):
+        data = _git_show_bytes(f"{ref}:{ORIGINAL_VOLT_FUNK_PATH}")
+        if data:
+            return data
+    subprocess.run(
+        ["git", "fetch", "--depth=1", "origin", "main"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    for ref in ("origin/main", "FETCH_HEAD"):
+        data = _git_show_bytes(f"{ref}:{ORIGINAL_VOLT_FUNK_PATH}")
+        if data:
+            return data
+    return None
 
 
 def test_index_keeps_feedback_visualizer_and_legacy_ids():
@@ -160,12 +196,11 @@ def test_new_section_metadata_and_pauses_are_wired():
     assert volt["asset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
     assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
     assert os.path.isfile(os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3"))
-    original = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk.mp3")
-    main_bytes = subprocess.check_output(
-        ["git", "show", "origin/main:keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"],
-        cwd=ROOT,
-    )
-    assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
+    original = os.path.join(ROOT, ORIGINAL_VOLT_FUNK_PATH)
+    assert _sha256(original) == ORIGINAL_VOLT_FUNK_SHA256
+    main_bytes = _main_original_volt_funk_bytes()
+    if main_bytes is not None:
+        assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
     revised = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
     assert _sha256(revised) != _sha256(original)
 
