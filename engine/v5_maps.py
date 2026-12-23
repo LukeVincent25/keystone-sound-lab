@@ -49,7 +49,11 @@ V5 = {
         "stems": {
             "drums": {"engine": "kit", "preset": "electronic/cyberfunk, section voice swaps"},
             "sub_bass": {"engine": "surge_xt", "preset": "patches_factory/Basses/Rubber Bass.fxp"},
-            "melodic_bass": {"engine": "odin2", "preset": "Odin2 PM-style funk bass, formant off"},
+            "melodic_bass": {
+                "engine": "odin2",
+                "preset": "Bass/PM Bass [XR].odin",
+                "patch": "Bass/PM Bass [XR].odin",
+            },
             "chords_pad": {"engine": "surge_xt", "preset": "patches_3rdparty/Giana Brotherz/Keys/Glassy E-Piano.fxp"},
             "lead_melody": {"engine": "surge_xt", "preset": "patches_factory/Leads/Rundfunk Funk.fxp"},
             "counter_melody": {"engine": "fluidsynth", "gm_program": 61, "preset": "Brass Section"},

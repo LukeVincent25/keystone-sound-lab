@@ -25,6 +25,7 @@ def render_surge_stem(
     duration: float,
     bpm: float,
     sr: int = 48000,
+    full_cutoff: bool = False,
 ) -> np.ndarray:
     """Render one MIDI stem through the real Surge XT engine. Returns (n, 2) float32."""
     import surgepy
@@ -62,7 +63,8 @@ def render_surge_stem(
             values = _cc_at(ccs_sorted, beat)
             if 74 in values:
                 lo, hi = synth.getParamMin(cutoff), synth.getParamMax(cutoff)
-                synth.setParamVal(cutoff, lo + (hi - lo) * (0.18 + 0.78 * values[74]))
+                amount = values[74] if full_cutoff else (0.18 + 0.78 * values[74])
+                synth.setParamVal(cutoff, lo + (hi - lo) * amount)
             if 71 in values:
                 lo, hi = synth.getParamMin(resonance), synth.getParamMax(resonance)
                 synth.setParamVal(resonance, lo + (hi - lo) * (0.08 + 0.84 * values[71]))

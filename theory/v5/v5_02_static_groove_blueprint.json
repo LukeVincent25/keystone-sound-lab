@@ -7,7 +7,7 @@
   "genre": "Phase-Distortion Cyber-Funk \u00d7 Brass Stabs",
   "bpm": 104,
   "key": "C Phrygian",
-  "structure_archetype": "Stop-start funk \u2192 Half-time pocket \u2192 Double-time closer",
+  "structure_archetype": "Percussion intro \u2192 Brass funk drop \u2192 Drumless sparse break \u2192 Double-time closer",
   "total_bars": 52,
   "duration_sec": 120.0,
   "recommended_engines": [
@@ -18,9 +18,9 @@
   "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
   "motifs_count": 4,
   "repetition": {
-    "active_2bar_bass_phrases": 26,
-    "unique_2bar_bass_phrases": 24,
-    "unique_ratio": 0.92,
+    "active_2bar_bass_phrases": 22,
+    "unique_2bar_bass_phrases": 20,
+    "unique_ratio": 0.91,
     "longest_identical_run": 1
   },
   "pauses": [
@@ -75,27 +75,27 @@
       "endSec": 83.08
     }
   ],
-  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_02_static_groove.mid",
+  "midi_file": "theory/v5/v5_02_static_groove.mid",
   "track_stats": {
     "drums": {
-      "notes": 538,
+      "notes": 421,
       "cc_events": 0
     },
     "sub_bass": {
-      "notes": 264,
+      "notes": 256,
       "cc_events": 0
     },
     "melodic_bass": {
-      "notes": 264,
-      "cc_events": 818
+      "notes": 256,
+      "cc_events": 786
     },
     "chords_pad": {
       "notes": 476,
       "cc_events": 234
     },
     "lead_melody": {
-      "notes": 230,
-      "cc_events": 710
+      "notes": 197,
+      "cc_events": 638
     },
     "counter_melody": {
       "notes": 55,
@@ -110,7 +110,7 @@
       "start_sec": 0.0,
       "end_sec": 18.46,
       "motif": "B",
-      "drum_mode": "funk_a",
+      "drum_mode": "perc_only",
       "key": "C phrygian",
       "evolution": [
         "state",
@@ -133,13 +133,13 @@
       ]
     },
     {
-      "name": "halftime_pocket",
+      "name": "sparse_halftime_break",
       "start_bar": 20,
       "bars": 8,
       "start_sec": 46.15,
       "end_sec": 64.62,
       "motif": "C",
-      "drum_mode": "funk_halftime",
+      "drum_mode": "none",
       "key": "C phrygian",
       "evolution": [
         "state",
