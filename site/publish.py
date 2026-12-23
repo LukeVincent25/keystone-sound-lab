@@ -4,6 +4,9 @@ The source of truth is site/catalog.json. A manifest can add, replace, or
 retire tracks; the publisher then writes TRACKS / COLLECTIONS into index.html
 without rewriting ratings, the voice-prompt recorder, visualizers, or the
 GitHub PR #1 live feedback pipe.
+Optional catalog metadata (lane, inspiredBy, isNew, pauses, revision,
+previousAsset, archived) is written onto each listed track so the listening
+site can feature, hide, or revise songs without hand-editing index.html.
 """
 
 from __future__ import annotations
@@ -19,10 +22,37 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_PATH = os.path.join(REPO_ROOT, "index.html")
 CATALOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json")
+OVERLAY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog_overlay.json")
+V5_MANIFEST_PATH = os.path.join(REPO_ROOT, "theory", "v5", "manifest.json")
+LANE_TAGS_PATH = os.path.join(REPO_ROOT, "engine", "masters", "v5", "lane_tags.json")
 
 # Ratings are keyed by these ids. Keep them stable even when audio is replaced.
 LIKED_IDS = ("v3-01", "rave-3", "v3-02")
 PROTECTED_IDS = {
+    "rave-1",
+    "rave-2",
+    "rave-3",
+    "rave-4",
+    "v3-01",
+    "v3-02",
+    "v3-03",
+    "v3-04",
+    "v3-05",
+    "v3-06",
+    "v3-07",
+    "v3-08",
+    "v4-03",
+    "v5-01",
+    "v5-02",
+    "v5-03",
+    "v5-04",
+    "v5-05",
+    "v5-06",
+    "v5-07",
+    "v5-08",
+    "v5-09",
+}
+VISIBLE_PROTECTED_IDS = {
     "rave-1",
     "rave-2",
     "rave-3",
@@ -34,6 +64,13 @@ PROTECTED_IDS = {
     "v3-06",
     "v3-07",
     "v3-08",
+    "v5-01",
+    "v5-03",
+    "v5-04",
+    "v5-06",
+    "v5-07",
+    "v5-08",
+    "v5-09",
 }
 HIDDEN_IDS = {
     "rave-4",
@@ -43,7 +80,11 @@ HIDDEN_IDS = {
     "v4-04",
     "v4-05",
     "v4-06",
+    "v5-02",
+    "v5-05",
 }
+ARCHIVE_PLAYER_IDS = {"rave-4", "v4-03"}
+HELD_IDS = {"v5-02", "v5-05"}
 PLAYER_FIELDS = (
     "id",
     "collection",
@@ -62,13 +103,38 @@ PLAYER_FIELDS = (
     "updated",
     "clipStart",
 )
+OPTIONAL_TRACK_KEYS = (
+    "lane",
+    "inspiredBy",
+    "isNew",
+    "pauses",
+    "revision",
+    "previousAsset",
+    "archived",
+)
+LANE_SLUG = {
+    "Cyber-Funk": "cyber-funk",
+    "Hyper-Trance": "hyper-trance",
+    "Piano Liquid DnB": "piano-liquid-dnb",
+    "cyber-funk": "cyber-funk",
+    "hyper-trance": "hyper-trance",
+    "piano-liquid-dnb": "piano-liquid-dnb",
+}
+NEW_LANES = (
+    {"id": "cyber-funk", "label": "Cyber-Funk", "inspiredBy": "v3-01"},
+    {"id": "hyper-trance", "label": "Hyper-Trance", "inspiredBy": "rave-3"},
+    {"id": "piano-liquid-dnb", "label": "Piano Liquid DnB", "inspiredBy": "v3-02"},
+)
 FEEDBACK_HOOKS = [
     "keystone_feedback_v1",
+    "keystone_gh_token_v1",
+    "keystone_live_sync_v1",
     "ks-record-btn",
     "ks-stars",
     "Feedback Queue PR #1",
     "KS_FB_KEY",
     "ksLiveModal",
+    "SpeechRecognition",
     "drawTunnel",
     "drawMatrix",
     "drawEclipse",
@@ -76,6 +142,13 @@ FEEDBACK_HOOKS = [
     "drawScope",
     "ks-prompt",
 ]
+IN_FILTER_JS = (
+    'const inFilter = (t, f) => { if (t.archived) return f === "archive"; '
+    'if (f === "archive") return false; if (f === "all") return true; '
+    'if (f === "new") return !!t.isNew; if (f === "v3") return t.collection.startsWith("v3_"); '
+    'if (f === "v4") return t.collection.startsWith("v4"); '
+    'if (f === "v5") return t.collection.startsWith("v5"); return t.collection === f; };'
+)
 
 
 def load_catalog(path: str = CATALOG_PATH) -> dict:
@@ -116,10 +189,29 @@ def player_track(track: dict) -> dict:
     for key in PLAYER_FIELDS:
         if key in track:
             out[key] = track[key]
+    for key in OPTIONAL_TRACK_KEYS:
+        if key in track and track[key] is not None:
+            out[key] = track[key]
+    if out.get("lane"):
+        out["lane"] = LANE_SLUG.get(out["lane"], out["lane"])
+    if out.get("pauses"):
+        out["pauses"] = normalize_pauses(out.get("pauses"), out.get("bpm") or 120)
     out.setdefault("lyrics", [])
     out.setdefault("credits", [])
     out.setdefault("updated", False)
+    _validate_revision(out)
     return out
+
+
+def player_catalog_tracks(catalog: dict) -> List[dict]:
+    tracks = [player_track(t) for t in visible_tracks(catalog)]
+    seen = {t["id"] for t in tracks}
+    for track in catalog.get("tracks") or []:
+        if track["id"] in ARCHIVE_PLAYER_IDS and track["id"] not in seen:
+            item = player_track(track)
+            item["archived"] = True
+            tracks.append(item)
+    return tracks
 
 
 def _matches_collection(track: dict, filt: str, catalog: Optional[dict] = None) -> bool:
@@ -141,10 +233,18 @@ def _matches_collection(track: dict, filt: str, catalog: Optional[dict] = None) 
 
 
 def collection_payload(catalog: dict, tracks: List[dict]) -> Tuple[list, dict]:
+    listed = [t for t in tracks if not t.get("archived")]
     collections = []
     for spec in catalog.get("collections") or []:
         cid = spec["id"]
-        n = sum(1 for t in tracks if _matches_collection(t, cid, catalog))
+        if cid == "new":
+            n = sum(1 for t in listed if t.get("isNew"))
+        elif cid == "archive":
+            n = sum(1 for t in tracks if t.get("archived"))
+        elif cid == "all":
+            n = len(listed)
+        else:
+            n = sum(1 for t in listed if _matches_collection(t, cid, catalog))
         label = spec.get("label") or cid
         if spec.get("featured") and not str(label).lower().startswith("featured"):
             label = "Featured: " + label
@@ -195,14 +295,18 @@ def _replace_collections(html: str, catalog: dict, tracks: list) -> str:
     )
     if n != 1:
         raise ValueError("Could not replace COLLECTIONS in index.html")
-    html = re.sub(
-        r'const inFilter = \(t, f\) => .*?;',
-        'const inFilter = (t, f) => f === "all" ? true : f === "v3" ? t.collection.startsWith("v3_") : f === "v4" ? t.collection.startsWith("v4") : t.collection === f;',
+    html, n_filter = re.subn(
+        r"^const inFilter = .*$",
+        IN_FILTER_JS,
         html,
         count=1,
+        flags=re.M,
     )
-    n_tracks = len(tracks)
-    n_collections = len({t["collection"] for t in tracks})
+    if n_filter != 1:
+        raise ValueError("Could not replace inFilter in index.html")
+    listed = [t for t in tracks if not t.get("archived")]
+    n_tracks = len(listed)
+    n_collections = len({t["collection"] for t in listed})
     html = re.sub(
         r"\d+ full-length tracks \\xB7 \d+ collections \\xB7 5 real-time audio-reactive visualizers",
         lambda _m: f"{n_tracks} full-length tracks \\xB7 {n_collections} collections \\xB7 5 real-time audio-reactive visualizers",
@@ -216,6 +320,162 @@ def _replace_collections(html: str, catalog: dict, tracks: list) -> str:
         count=1,
     )
     return html
+
+
+def normalize_pauses(raw, bpm: float) -> list:
+    """Accept publisher {startSec,endSec,style} or blueprint {start_beat,dur_sec,style}."""
+    if not raw:
+        return []
+    bpm = float(bpm or 120.0) or 120.0
+    out = []
+    for pause in raw:
+        if not isinstance(pause, dict):
+            continue
+        style = pause.get("style") or pause.get("name") or "pause"
+        if pause.get("startSec") is not None and pause.get("endSec") is not None:
+            start = float(pause["startSec"])
+            end = float(pause["endSec"])
+        else:
+            start_beat = pause.get("start_beat")
+            if start_beat is None and pause.get("start_bar") is not None:
+                start_beat = float(pause["start_bar"]) * 4.0
+            if start_beat is None:
+                continue
+            start = float(start_beat) * 60.0 / bpm
+            if pause.get("dur_sec") is not None:
+                dur = float(pause["dur_sec"])
+            elif pause.get("dur_beats") is not None:
+                dur = float(pause["dur_beats"]) * 60.0 / bpm
+            else:
+                continue
+            end = start + dur
+        if end <= start:
+            continue
+        out.append({"startSec": round(start, 3), "endSec": round(end, 3), "style": style})
+    return out
+
+
+def _asset_basename(path: Optional[str]) -> str:
+    if not path:
+        return ""
+    return os.path.basename(str(path).split("?")[0])
+
+
+def _validate_revision(track: dict) -> None:
+    revision = track.get("revision")
+    previous = track.get("previousAsset")
+    if not revision and not previous:
+        return
+    if revision and not previous:
+        raise RuntimeError(f"Revised track {track.get('id')} is missing previousAsset")
+    if previous and _asset_basename(track.get("asset")) == _asset_basename(previous):
+        raise RuntimeError(
+            f"Revised track {track.get('id')} must use a new filename so cached MP3s are not served"
+        )
+
+
+def load_overlay(path: str = OVERLAY_PATH) -> dict:
+    if not os.path.isfile(path):
+        return {"archived": [], "held": [], "tracks": {}}
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    if not isinstance(data, dict):
+        return {"archived": [], "held": [], "tracks": {}}
+    data.setdefault("archived", [])
+    data.setdefault("held", [])
+    data.setdefault("tracks", {})
+    return data
+
+
+def apply_overlay(tracks: list, overlay: Optional[dict] = None) -> list:
+    overlay = overlay if overlay is not None else load_overlay()
+    archived = set(overlay.get("archived") or [])
+    extras = overlay.get("tracks") or {}
+    out = []
+    for track in tracks:
+        item = dict(track)
+        extra = extras.get(item["id"]) or {}
+        for key in OPTIONAL_TRACK_KEYS:
+            if key in extra and extra[key] is not None:
+                item[key] = extra[key]
+        if item.get("lane"):
+            item["lane"] = LANE_SLUG.get(item["lane"], item["lane"])
+        if item.get("pauses"):
+            item["pauses"] = normalize_pauses(item.get("pauses"), item.get("bpm") or 120)
+        if item["id"] in archived or extra.get("archived"):
+            item["archived"] = True
+        _validate_revision(item)
+        out.append(item)
+    return out
+
+
+def _v5_manifest_tags() -> Dict[str, dict]:
+    tags = {}
+    if os.path.isfile(V5_MANIFEST_PATH):
+        with open(V5_MANIFEST_PATH, encoding="utf-8") as fh:
+            items = json.load(fh)
+        for item in items if isinstance(items, list) else []:
+            tid = item.get("site_id") or item.get("id")
+            if not tid:
+                continue
+            tags[tid] = {
+                "lane": LANE_SLUG.get(item.get("lane") or "", item.get("lane")),
+                "inspiredBy": item.get("inspiredBy"),
+                "pauses": normalize_pauses(item.get("pauses"), item.get("bpm") or 120),
+            }
+    if os.path.isfile(LANE_TAGS_PATH):
+        with open(LANE_TAGS_PATH, encoding="utf-8") as fh:
+            payload = json.load(fh)
+        for item in payload.get("tracks") or []:
+            tid = item.get("id")
+            if not tid:
+                continue
+            current = tags.get(tid) or {}
+            current["lane"] = LANE_SLUG.get(item.get("lane") or current.get("lane") or "", item.get("lane") or current.get("lane"))
+            current["inspiredBy"] = item.get("inspiredBy") or current.get("inspiredBy")
+            if item.get("pauses"):
+                current["pauses"] = normalize_pauses(item.get("pauses"), 120)
+            if "listed" in item:
+                current["listed"] = item.get("listed")
+            tags[tid] = current
+    return tags
+
+
+def apply_v5_tags(catalog: dict) -> dict:
+    tags = _v5_manifest_tags()
+    overlay = load_overlay()
+    held = set(HELD_IDS) | set(overlay.get("held") or [])
+    archived = set(ARCHIVE_PLAYER_IDS) | set(overlay.get("archived") or [])
+    unpublished = catalog.setdefault("unpublishedIds", [])
+    for track in catalog.get("tracks") or []:
+        tid = track["id"]
+        meta = tags.get(tid) or {}
+        extra = (overlay.get("tracks") or {}).get(tid) or {}
+        if meta.get("lane") and not track.get("lane"):
+            track["lane"] = meta["lane"]
+        if meta.get("inspiredBy") and not track.get("inspiredBy"):
+            track["inspiredBy"] = meta["inspiredBy"]
+        if meta.get("pauses") and not track.get("pauses"):
+            track["pauses"] = meta["pauses"]
+        for key in OPTIONAL_TRACK_KEYS:
+            if key in extra and extra[key] is not None:
+                track[key] = extra[key]
+        if track.get("lane"):
+            track["lane"] = LANE_SLUG.get(track["lane"], track["lane"])
+        if tid in held or meta.get("listed") is False:
+            track["listed"] = False
+            if tid in held or str(track.get("status") or "") == "unpublished":
+                track["status"] = "unpublished"
+            track["isNew"] = False
+            if tid not in unpublished and tid in held:
+                unpublished.append(tid)
+        if tid in archived:
+            track["listed"] = False
+            track["archived"] = True
+        if tid.startswith("v5-") and track.get("listed") is not False and tid not in held:
+            track["isNew"] = True
+        _validate_revision(track)
+    return catalog
 
 
 def _sections_from_blueprint(item: dict) -> list:
@@ -253,6 +513,17 @@ def track_from_manifest_item(item: dict, lufs: float, duration: float) -> dict:
         "status": "published",
         "updated": bool(item.get("updated") or site.get("updated")),
     }
+    for key in OPTIONAL_TRACK_KEYS:
+        if key in item and item[key] is not None:
+            track[key] = item[key]
+        if key in site and site[key] is not None:
+            track[key] = site[key]
+    if track.get("lane"):
+        track["lane"] = LANE_SLUG.get(track["lane"], track["lane"])
+    pauses = normalize_pauses(site.get("pauses") or item.get("pauses"), item.get("bpm") or 120)
+    if pauses:
+        track["pauses"] = pauses
+    _validate_revision(track)
     return track
 
 
@@ -380,23 +651,38 @@ def _hidden_ids(catalog: dict) -> set:
 
 def verify_hooks(html: str, catalog: Optional[dict] = None) -> List[str]:
     missing = [hook for hook in FEEDBACK_HOOKS if hook not in html]
-    visible = _extract_tracks(html)
-    visible_ids = {t["id"] for t in visible}
-    for track_id in PROTECTED_IDS:
-        if track_id not in visible_ids and f'"id":"{track_id}"' not in html and f'"id": "{track_id}"' not in html:
+    player = _extract_tracks(html)
+    player_ids = {t["id"] for t in player}
+    listed_ids = {t["id"] for t in player if not t.get("archived")}
+    catalog_ids = {t["id"] for t in (catalog or {}).get("tracks") or []}
+    for track_id in VISIBLE_PROTECTED_IDS:
+        if track_id not in listed_ids and f'"id":"{track_id}"' not in html and f'"id": "{track_id}"' not in html:
             missing.append(f"track:{track_id}")
+    for track_id in PROTECTED_IDS:
+        in_html = track_id in player_ids or f'"id":"{track_id}"' in html or f'"id": "{track_id}"' in html
+        in_catalog = (not catalog_ids) or track_id in catalog_ids
+        if not in_html and not in_catalog:
+            missing.append(f"protected:{track_id}")
+        if track_id in HELD_IDS and track_id in listed_ids:
+            missing.append(f"held-listed:{track_id}")
+        if track_id in ARCHIVE_PLAYER_IDS and track_id in listed_ids:
+            missing.append(f"archive-listed:{track_id}")
     hidden = _hidden_ids(catalog) if catalog else set(HIDDEN_IDS)
     for track_id in hidden:
-        if track_id in visible_ids:
+        match = next((t for t in player if t["id"] == track_id), None)
+        if match and not match.get("archived"):
             missing.append(f"hidden-listed:{track_id}")
+        if track_id in HELD_IDS and track_id in player_ids:
+            missing.append(f"held-listed:{track_id}")
     for track_id in LIKED_IDS:
-        if track_id not in visible_ids:
+        if track_id not in listed_ids:
             missing.append(f"liked:{track_id}")
     return missing
 
 
 def render_index(html: str, catalog: dict) -> str:
-    tracks = [player_track(t) for t in visible_tracks(catalog)]
+    catalog = apply_v5_tags(catalog)
+    tracks = apply_overlay(player_catalog_tracks(catalog))
     html = _replace_tracks(html, tracks)
     html = _replace_collections(html, catalog, tracks)
     return html
@@ -425,7 +711,7 @@ def publish(
     index_path: str = INDEX_PATH,
     catalog_path: str = CATALOG_PATH,
 ) -> dict:
-    catalog = load_catalog(catalog_path)
+    catalog = apply_v5_tags(load_catalog(catalog_path))
     html = open(index_path, encoding="utf-8").read()
     existing = _extract_tracks(html)
     published = []
@@ -481,9 +767,13 @@ def publish(
     if missing:
         raise RuntimeError(f"Publish would break required hooks/IDs: {missing}")
     visible_ids = {t["id"] for t in visible_tracks(catalog)}
-    for pid in PROTECTED_IDS:
+    catalog_ids = {t["id"] for t in catalog.get("tracks") or []}
+    for pid in VISIBLE_PROTECTED_IDS:
         if pid not in visible_ids:
             raise RuntimeError(f"Protected track id lost: {pid}")
+    for pid in PROTECTED_IDS:
+        if pid not in catalog_ids:
+            raise RuntimeError(f"Protected track id missing from catalog: {pid}")
     for hid in hidden:
         if hid in visible_ids:
             raise RuntimeError(f"Hidden track id leaked into catalog: {hid}")

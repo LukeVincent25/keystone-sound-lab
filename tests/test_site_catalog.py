@@ -37,12 +37,16 @@ def test_retired_and_unpublished_tracks_stay_hidden():
     visible = {t["id"] for t in _tracks()}
     catalog_ids = {t["id"] for t in catalog["tracks"]}
 
+    listed = {t["id"] for t in _tracks() if not t.get("archived")}
+    archived = {t["id"]: t for t in _tracks() if t.get("archived")}
     assert "rave-4" in catalog_ids
     assert "v4-03" in catalog_ids
-    assert "rave-4" not in visible
-    assert "v4-03" not in visible
-    assert "Neon Leviathan" not in json.dumps(_tracks())
-    assert "Prism Leviathan" not in json.dumps(_tracks())
+    assert "rave-4" not in listed
+    assert "v4-03" not in listed
+    assert archived["rave-4"]["archived"] is True
+    assert archived["v4-03"]["archived"] is True
+    assert "rave-4" in visible
+    assert "v4-03" in visible
 
     retired = next(t for t in catalog["tracks"] if t["id"] == "rave-4")
     unpublished = next(t for t in catalog["tracks"] if t["id"] == "v4-03")
@@ -75,8 +79,7 @@ def test_liked_tracks_remain_with_stable_ids():
 def test_feedback_and_voice_prompt_hooks_still_exist():
     html = _html()
     missing = verify_hooks(html, load_catalog(CATALOG))
-    # index.html is rewritten by the site publisher; catalog already hides these two.
-    assert set(missing) <= {"hidden-listed:v5-02", "hidden-listed:v5-05"}
+    assert missing == []
     for hook in FEEDBACK_HOOKS:
         assert hook in html
     for hook in (
@@ -121,13 +124,14 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
     assert pending.get("updated") is True
     assert "ks-updated" in html
     assert "Updated" in html
-    visible_ids = {t["id"] for t in tracks}
+    visible_ids = {t["id"] for t in tracks if not t.get("archived")}
     catalog = load_catalog(CATALOG)
     catalog_by_id = {t["id"]: t for t in catalog["tracks"]}
     for track_id in ("v5-01", "v5-03", "v5-04", "v5-06", "v5-07", "v5-08", "v5-09"):
         assert track_id in visible_ids
         assert catalog_by_id[track_id].get("listed") is True
     for track_id in ("v5-02", "v5-05"):
+        assert track_id not in visible_ids
         assert catalog_by_id[track_id].get("listed") is False
         assert catalog_by_id[track_id].get("status") == "unpublished"
         assert os.path.isfile(os.path.join(ROOT, catalog_by_id[track_id]["asset"].lstrip("./")))
@@ -138,6 +142,10 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
     assert volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
     assert volt["previousAsset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
     assert volt["revision"] == 2
+    index_volt = next(t for t in tracks if t["id"] == "v3-01")
+    assert index_volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
+    assert index_volt.get("previousAsset") == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+    assert index_volt.get("revision") == 2
 
 
 def test_manifest_can_replace_retire_and_restore_without_changing_ids(tmp_path):
