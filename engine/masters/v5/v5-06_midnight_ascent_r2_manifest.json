@@ -1,0 +1,95 @@
+{
+  "id": "v5_06_midnight_ascent",
+  "title": "Midnight Ascent",
+  "rig": "midnight_ascent",
+  "note": "",
+  "bpm": 152.0,
+  "duration_sec": 126.32,
+  "wav": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-06_midnight_ascent_r2.wav",
+  "mp3": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-06_midnight_ascent_r2.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/hypertrance",
+      "preset": "electronic/hypertrance",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 876,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Deep End.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 521,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1420,
+      "notes": 521,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Polysynths/Anthemish 1.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 360,
+      "notes": 386,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "dexed",
+      "host": "pedalboard/Dexed.vst3",
+      "preset": "glassbell",
+      "gm_program": null,
+      "cart": "SynprezFM/SynprezFM_01.syx",
+      "cc_events": 1152,
+      "notes": 389,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Arps & Sequences/Dreamy ARP [psylion].odin",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1152,
+      "notes": 162,
+      "fallback_dsp": false,
+      "patch": "Arps & Sequences/Dreamy ARP [psylion].odin",
+      "patch_loaded": true,
+      "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Arps & Sequences/Dreamy ARP [psylion].odin",
+      "cc_applied": 1152,
+      "cc_param_updates": 7581,
+      "cc_borrowed_from_song": true
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [],
+  "kit": "hypertrance",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -3.4,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.46,
+    "pauses": 4,
+    "evolutionHz": 577.0,
+    "centroidStepHz": 577.0,
+    "centroidStdHz": 488.0,
+    "pass": true,
+    "issues": []
+  }
+}

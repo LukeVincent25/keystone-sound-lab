@@ -6,8 +6,9 @@
   "held": [],
   "tracks": {
     "v3-01": {
-      "revision": 2,
-      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+      "revision": 3,
+      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
+      "originalAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
     },
     "v5-01": {
       "isNew": true,
@@ -22,12 +23,16 @@
     "v5-03": {
       "isNew": true,
       "lane": "cyber-funk",
-      "inspiredBy": "v3-01"
+      "inspiredBy": "v3-01",
+      "revision": 2,
+      "previousAsset": "./v5-showcase/v5-03_circuit_breaker.mp3"
     },
     "v5-04": {
       "isNew": true,
       "lane": "hyper-trance",
-      "inspiredBy": "rave-3"
+      "inspiredBy": "rave-3",
+      "revision": 2,
+      "previousAsset": "./v5-showcase/v5-04_aurelia.mp3"
     },
     "v5-05": {
       "isNew": true,
@@ -37,7 +42,9 @@
     "v5-06": {
       "isNew": true,
       "lane": "hyper-trance",
-      "inspiredBy": "rave-3"
+      "inspiredBy": "rave-3",
+      "revision": 2,
+      "previousAsset": "./v5-showcase/v5-06_midnight_ascent.mp3"
     },
     "v5-07": {
       "isNew": true,
@@ -47,7 +54,9 @@
     "v5-08": {
       "isNew": true,
       "lane": "piano-liquid-dnb",
-      "inspiredBy": "v3-02"
+      "inspiredBy": "v3-02",
+      "revision": 2,
+      "previousAsset": "./v5-showcase/v5-08_glass_harbor.mp3"
     },
     "v5-09": {
       "isNew": true,

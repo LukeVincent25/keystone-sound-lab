@@ -7,8 +7,8 @@
       "note": "",
       "bpm": 108.0,
       "duration_sec": 142.22,
-      "wav": "engine/masters/v5/v3-01_volt_funk_protocol_r2.wav",
-      "mp3": "engine/masters/v5/v3-01_volt_funk_protocol_r2.mp3",
+      "wav": "engine/masters/v5/v3-01_volt_funk_protocol_r3.wav",
+      "mp3": "engine/masters/v5/v3-01_volt_funk_protocol_r3.mp3",
       "pauses_applied": 5,
       "stems": {
         "drums": {
@@ -54,12 +54,17 @@
         "lead_melody": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 FM cyber lead, formant off",
+          "preset": "Keys/Funky-D6 [Photonic].odin",
           "gm_program": null,
           "cart": null,
           "cc_events": 776,
           "notes": 238,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Keys/Funky-D6 [Photonic].odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Keys/Funky-D6 [Photonic].odin",
+          "cc_applied": 776,
+          "cc_param_updates": 8345
         },
         "counter_melody": {
           "engine": "fluidsynth",
@@ -78,18 +83,16 @@
       "kit": "cyberfunk",
       "qa": {
         "lufs": -10.3,
-        "truePeakDb": -4.9,
+        "truePeakDb": -4.4,
         "subCorr": 1.0,
         "stereoWidthHi": 0.42,
         "pauses": 5,
-        "evolutionHz": 401.0,
+        "evolutionHz": 418.0,
+        "centroidStepHz": 344.0,
+        "centroidStdHz": 418.0,
         "pass": true,
         "issues": []
-      },
-      "site_id": "v3-01",
-      "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
-      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
-      "revision": 2
+      }
     },
     {
       "id": "v5_01_chrome_slap",
@@ -274,8 +277,8 @@
       "note": "",
       "bpm": 118.0,
       "duration_sec": 113.9,
-      "wav": "engine/masters/v5/v5-03_circuit_breaker.wav",
-      "mp3": "engine/masters/v5/v5-03_circuit_breaker.mp3",
+      "wav": "engine/masters/v5/v5-03_circuit_breaker_r2.wav",
+      "mp3": "engine/masters/v5/v5-03_circuit_breaker_r2.mp3",
       "pauses_applied": 4,
       "stems": {
         "drums": {
@@ -321,12 +324,17 @@
         "lead_melody": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 wavefold answer, formant off",
+          "preset": "Leads/Karplus Lead.odin",
           "gm_program": null,
           "cart": null,
           "cc_events": 728,
           "notes": 232,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Leads/Karplus Lead.odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Leads/Karplus Lead.odin",
+          "cc_applied": 728,
+          "cc_param_updates": 6834
         },
         "counter_melody": {
           "engine": "fluidsynth",
@@ -344,12 +352,14 @@
       "credits": [],
       "kit": "cyberfunk",
       "qa": {
-        "lufs": -8.8,
-        "truePeakDb": -1.9,
+        "lufs": -10.5,
+        "truePeakDb": -3.2,
         "subCorr": 1.0,
-        "stereoWidthHi": 0.43,
-        "pauses": 4,
-        "evolutionHz": 449.0,
+        "stereoWidthHi": 0.44,
+        "pauses": 7,
+        "evolutionHz": 620.0,
+        "centroidStepHz": 246.0,
+        "centroidStdHz": 620.0,
         "pass": true,
         "issues": []
       }
@@ -361,8 +371,8 @@
       "note": "",
       "bpm": 150.0,
       "duration_sec": 115.2,
-      "wav": "engine/masters/v5/v5-04_aurelia.wav",
-      "mp3": "engine/masters/v5/v5-04_aurelia.mp3",
+      "wav": "engine/masters/v5/v5-04_aurelia_r2.wav",
+      "mp3": "engine/masters/v5/v5-04_aurelia_r2.mp3",
       "pauses_applied": 4,
       "stems": {
         "drums": {
@@ -388,12 +398,17 @@
         "melodic_bass": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 PWM trance bass, formant off",
+          "preset": "Bass/BS PWM Bass XY.odin",
           "gm_program": null,
           "cart": null,
           "cc_events": 1012,
           "notes": 335,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Bass/BS PWM Bass XY.odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Bass/BS PWM Bass XY.odin",
+          "cc_applied": 1012,
+          "cc_param_updates": 5880
         },
         "chords_pad": {
           "engine": "fluidsynth",
@@ -408,12 +423,17 @@
         "lead_melody": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 unison festival lead, formant off",
+          "preset": "Leads/Unison Glide Lead.odin",
           "gm_program": null,
           "cart": null,
           "cc_events": 980,
           "notes": 316,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Leads/Unison Glide Lead.odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Leads/Unison Glide Lead.odin",
+          "cc_applied": 980,
+          "cc_param_updates": 6912
         },
         "counter_melody": {
           "engine": "surge_xt",
@@ -431,12 +451,14 @@
       "credits": [],
       "kit": "hypertrance",
       "qa": {
-        "lufs": -10.4,
-        "truePeakDb": -3.9,
+        "lufs": -10.5,
+        "truePeakDb": -3.4,
         "subCorr": 1.0,
         "stereoWidthHi": 0.43,
-        "pauses": 21,
-        "evolutionHz": 471.0,
+        "pauses": 22,
+        "evolutionHz": 267.0,
+        "centroidStepHz": 267.0,
+        "centroidStdHz": 236.0,
         "pass": true,
         "issues": []
       }
@@ -537,8 +559,8 @@
       "note": "",
       "bpm": 152.0,
       "duration_sec": 126.32,
-      "wav": "engine/masters/v5/v5-06_midnight_ascent.wav",
-      "mp3": "engine/masters/v5/v5-06_midnight_ascent.mp3",
+      "wav": "engine/masters/v5/v5-06_midnight_ascent_r2.wav",
+      "mp3": "engine/masters/v5/v5-06_midnight_ascent_r2.mp3",
       "pauses_applied": 4,
       "stems": {
         "drums": {
@@ -594,12 +616,18 @@
         "counter_melody": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 dream arp, formant off",
+          "preset": "Arps & Sequences/Dreamy ARP [psylion].odin",
           "gm_program": null,
           "cart": null,
-          "cc_events": 0,
+          "cc_events": 1152,
           "notes": 162,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Arps & Sequences/Dreamy ARP [psylion].odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Arps & Sequences/Dreamy ARP [psylion].odin",
+          "cc_applied": 1152,
+          "cc_param_updates": 7581,
+          "cc_borrowed_from_song": true
         }
       },
       "fallback_dsp": false,
@@ -607,12 +635,14 @@
       "credits": [],
       "kit": "hypertrance",
       "qa": {
-        "lufs": -9.2,
-        "truePeakDb": -2.6,
+        "lufs": -10.5,
+        "truePeakDb": -3.4,
         "subCorr": 1.0,
-        "stereoWidthHi": 0.48,
+        "stereoWidthHi": 0.46,
         "pauses": 4,
-        "evolutionHz": 537.0,
+        "evolutionHz": 577.0,
+        "centroidStepHz": 577.0,
+        "centroidStdHz": 488.0,
         "pass": true,
         "issues": []
       }
@@ -714,8 +744,8 @@
       "note": "",
       "bpm": 170.0,
       "duration_sec": 135.53,
-      "wav": "engine/masters/v5/v5-08_glass_harbor.wav",
-      "mp3": "engine/masters/v5/v5-08_glass_harbor.mp3",
+      "wav": "engine/masters/v5/v5-08_glass_harbor_r2.wav",
+      "mp3": "engine/masters/v5/v5-08_glass_harbor_r2.mp3",
       "pauses_applied": 4,
       "stems": {
         "drums": {
@@ -731,12 +761,18 @@
         "sub_bass": {
           "engine": "odin2",
           "host": "pedalboard/Odin2.vst3",
-          "preset": "Odin2 deep bass, formant off",
+          "preset": "Bass/DeepBass [Photonic].odin",
           "gm_program": null,
           "cart": null,
-          "cc_events": 0,
+          "cc_events": 784,
           "notes": 334,
-          "fallback_dsp": false
+          "fallback_dsp": false,
+          "patch": "Bass/DeepBass [Photonic].odin",
+          "patch_loaded": true,
+          "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Bass/DeepBass [Photonic].odin",
+          "cc_applied": 784,
+          "cc_param_updates": 4970,
+          "cc_borrowed_from_song": true
         },
         "melodic_bass": {
           "engine": "surge_xt",
@@ -787,12 +823,14 @@
       ],
       "kit": "liquid",
       "qa": {
-        "lufs": -9.9,
-        "truePeakDb": -2.7,
+        "lufs": -10.3,
+        "truePeakDb": -2.0,
         "subCorr": 1.0,
-        "stereoWidthHi": 0.47,
-        "pauses": 9,
-        "evolutionHz": 502.0,
+        "stereoWidthHi": 0.49,
+        "pauses": 4,
+        "evolutionHz": 412.0,
+        "centroidStepHz": 233.0,
+        "centroidStdHz": 412.0,
         "pass": true,
         "issues": []
       }

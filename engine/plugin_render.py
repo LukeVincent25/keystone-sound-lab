@@ -12,7 +12,7 @@ from engine.fluid_host import render_fluid_stem
 from engine.kit_drums import render_kit_drums
 from engine.piano_sampler import render_salamander_stem
 from engine.master import encode_mp3, finalize_club_master, force_mono_sub, measure_lufs_tp, true_peak_limit, write_wav
-from engine.midi_io import parse_smf, song_by_name
+from engine.midi_io import CCEvent, parse_smf, song_by_name
 from engine.odin_host import render_odin_stem
 from engine.render import apply_pauses, load_blueprint
 from engine.tone import apply_rig_tone
@@ -63,6 +63,29 @@ def _fit(stereo: np.ndarray, n: int) -> np.ndarray:
     return np.concatenate([stereo, pad], axis=0)
 
 
+def _odin_ccs_for_stem(stem_name: str, track, tracks: dict) -> tuple[list, bool]:
+    """Use the stem's own CC lane, or borrow existing song CC when that lane is empty."""
+    ccs = list(track.ccs)
+    if ccs:
+        return ccs, False
+    donor = None
+    for name in ("lead_melody", "melodic_bass", "chords_pad"):
+        candidate = tracks.get(name)
+        if candidate is not None and candidate.ccs:
+            donor = candidate
+            break
+    if donor is None:
+        return ccs, False
+    channel = track.notes[0].channel if track.notes else donor.ccs[0].channel
+    borrowed = []
+    for event in donor.ccs:
+        # Keep sub fundamentals stable: skip cutoff sweeps on the Odin2 sub.
+        if stem_name == "sub_bass" and event.cc == 74:
+            continue
+        borrowed.append(CCEvent(beat=event.beat, cc=event.cc, val=event.val, channel=channel))
+    return borrowed, True
+
+
 def render_showcase_track(
     track_id: str,
     out_dir: str = MASTER_DIR,
@@ -92,7 +115,11 @@ def render_showcase_track(
         track = tracks[stem_name]
         engine = mapping["engine"]
         loaded_voice = None
+        odin_proof: dict = {}
         ccs = list(track.ccs)
+        borrowed_cc = False
+        if engine == "odin2":
+            ccs, borrowed_cc = _odin_ccs_for_stem(stem_name, track, tracks)
         if track_id == SOLAR_FLARE_ID:
             channel = track.notes[0].channel if track.notes else 0
             ccs = remap_solar_flare_ccs(stem_name, ccs, channel)
@@ -154,6 +181,7 @@ def render_showcase_track(
                 sr=SR,
                 ccs=ccs,
                 patch=mapping.get("patch"),
+                proof=odin_proof,
             )
             host = "pedalboard/Odin2.vst3"
         else:
@@ -177,6 +205,19 @@ def render_showcase_track(
             "notes": len(track.notes),
             "fallback_dsp": False,
         }
+        if engine == "odin2":
+            manifest_stems[stem_name].update(
+                {
+                    "patch": mapping.get("patch"),
+                    "patch_loaded": bool(odin_proof.get("patch_loaded")),
+                    "patch_path": odin_proof.get("patch_path"),
+                    "cc_applied": int(odin_proof.get("cc_applied") or 0),
+                    "cc_param_updates": int(odin_proof.get("cc_param_updates") or 0),
+                    "cc_borrowed_from_song": borrowed_cc,
+                }
+            )
+            if mapping.get("patch") and not odin_proof.get("patch_loaded"):
+                raise RuntimeError(f"{track_id} stem {stem_name} did not load Odin2 patch {mapping.get('patch')}")
 
     stems = apply_arrangement(track_id, stems, bpm, SR)
     mix = sum(stems.values())
@@ -203,8 +244,8 @@ def render_showcase_track(
     mp3 = os.path.join(out_dir, spec["filename"])
     write_wav(wav, mix, SR)
     lufs, tp = measure_lufs_tp(wav)
-    if lufs is not None and lufs < -10.3:
-        mix = mix * (10 ** ((-9.9 - lufs) / 20.0))
+    if lufs is not None and lufs < -10.4:
+        mix = mix * (10 ** ((-10.1 - lufs) / 20.0))
         mix = true_peak_limit(mix, -1.05)
         mix = force_mono_sub(mix, SR, 140.0)
         write_wav(wav, mix, SR)
