@@ -112,13 +112,17 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
     tracks = _tracks()
     assert tracks[0]["id"].startswith("v4-")
     volt = next(t for t in tracks if t["id"] == "v3-01")
-    # Replacement audio is not published yet, so the Updated marker stays off.
-    assert volt.get("updated") is False
     catalog = load_catalog(CATALOG)
     pending = next(t for t in catalog["tracks"] if t["id"] == "v3-01")
-    assert pending.get("revisionPending") is True
+    # Revised Volt Funk audio is published under the stable v3-01 id.
+    assert volt.get("updated") is True
+    assert pending.get("revisionPending") is False
+    assert pending.get("updated") is True
     assert "ks-updated" in html
     assert "Updated" in html
+    visible_ids = {t["id"] for t in tracks}
+    for track_id in ("fb-01", "fb-02", "fb-03", "v4-07", "v4-08", "v4-09", "v4-10", "v4-11"):
+        assert track_id in visible_ids
 
 
 def test_manifest_can_replace_retire_and_restore_without_changing_ids(tmp_path):

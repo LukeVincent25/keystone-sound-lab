@@ -31,6 +31,16 @@ GAINS = {
 }
 
 
+def _tame_ultrasonics(stereo: np.ndarray, sr: int) -> np.ndarray:
+    """Drop unstable energy above 16 kHz so MP3 masters keep their club loudness."""
+    from scipy import signal
+
+    sos = signal.butter(4, 16000, btype="low", fs=sr, output="sos")
+    left = signal.sosfiltfilt(sos, stereo[:, 0])
+    right = signal.sosfiltfilt(sos, stereo[:, 1])
+    return np.stack([left, right], axis=1).astype(np.float32)
+
+
 def _fit(stereo: np.ndarray, n: int) -> np.ndarray:
     if len(stereo) == n:
         return stereo
@@ -40,11 +50,21 @@ def _fit(stereo: np.ndarray, n: int) -> np.ndarray:
     return np.concatenate([stereo, pad], axis=0)
 
 
-def render_showcase_track(track_id: str, out_dir: str = MASTER_DIR, preview_sec: float | None = None) -> dict:
-    spec = SHOWCASE[track_id]
-    blueprint_json = os.path.join(BLUEPRINT_DIR, f"{track_id}_blueprint.json")
+def render_showcase_track(
+    track_id: str,
+    out_dir: str = MASTER_DIR,
+    preview_sec: float | None = None,
+    maps: dict | None = None,
+    blueprint_dir: str | None = None,
+) -> dict:
+    catalog = maps or SHOWCASE
+    spec = catalog[track_id]
+    bp_dir = blueprint_dir or BLUEPRINT_DIR
+    blueprint_json = os.path.join(bp_dir, f"{track_id}_blueprint.json")
     blueprint = load_blueprint(blueprint_json)
-    midi_path = os.path.join(BLUEPRINT_DIR, f"{track_id}.mid")
+    midi_path = os.path.join(bp_dir, f"{track_id}.mid")
+    if not os.path.isfile(midi_path):
+        midi_path = blueprint.get("midi_file") or midi_path
     song = parse_smf(midi_path)
     tracks = song_by_name(song)
     bpm = float(blueprint["bpm"])
@@ -94,6 +114,7 @@ def render_showcase_track(track_id: str, out_dir: str = MASTER_DIR, preview_sec:
 
     mix = sum(stems.values())
     mix = apply_rig_tone(mix.astype(np.float32), SR, spec["rig"])
+    mix = _tame_ultrasonics(mix, SR)
     pauses = [p for p in blueprint.get("pauses", []) if float(p["start_beat"]) * 60.0 / bpm < duration]
     mix = apply_pauses(mix.astype(np.float32), pauses, SR, bpm)
     mix = finalize_club_master(mix, SR)

@@ -608,8 +608,8 @@
       "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
       "bpm": 108,
       "key": "D Phrygian",
-      "durationSec": 177.78,
-      "lufs": -10.87,
+      "durationSec": 195.6,
+      "lufs": -10.4,
       "theme": {
         "primary": "#ffbe0b",
         "secondary": "#ff006e",
@@ -618,38 +618,48 @@
       "defaultEngine": "scope",
       "sections": [
         [
-          "Cold-Drop Slap-FM Tease & Vacuum Pause",
-          0,
-          4.44
+          "Cold Slap Tease",
+          0.0,
+          17.78
         ],
         [
-          "Drop 1: Syncopated Cyber-Funk Groove",
-          4.44,
-          57.78
+          "Drop1 Cyber Funk Groove",
+          17.78,
+          53.33
         ],
         [
-          "Glassy FM Breakdown & Modulation",
-          57.78,
-          93.33
+          "Slap Bass Strip",
+          53.33,
+          71.11
         ],
         [
-          "Drop 2: Octave Talk-Bass Switch-Up",
-          93.33,
-          155.56
+          "Glassy Fm Breakdown",
+          71.11,
+          106.67
         ],
         [
-          "Cyber-Funk Outro",
-          155.56,
+          "Drop2 Clean Octave Slap",
+          106.67,
+          160.0
+        ],
+        [
+          "Call Response Fill",
+          160.0,
           177.78
+        ],
+        [
+          "Cyber Funk Outro",
+          177.78,
+          195.56
         ]
       ],
       "lyrics": [],
       "credits": [],
       "listed": true,
       "status": "published",
-      "updated": false,
-      "revisionPending": true,
-      "revisionNote": "Revised Volt Funk Protocol will replace audio later; keep id v3-01. Show Updated only after replacement audio is published."
+      "updated": true,
+      "revisionPending": false,
+      "revisionNote": "Revised instrumental slap-bass render; talk-bass removed."
     },
     {
       "id": "v3-02",
@@ -1003,6 +1013,433 @@
       "listed": true,
       "status": "published",
       "updated": false
+    },
+    {
+      "id": "fb-01",
+      "collection": "v4_rave",
+      "title": "Chrome Relay",
+      "subtitle": "FM Cyber-Funk × Midtempo Slap-Bass",
+      "asset": "./feedback-pass/fb-01_chrome_relay_cyberfunk.mp3",
+      "bpm": 114,
+      "key": "C Phrygian",
+      "durationSec": 176.8,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#22d3ee",
+        "secondary": "#f472b6",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Instant Pocket Opener",
+          0.0,
+          33.68
+        ],
+        [
+          "Halftime Fakeout",
+          33.68,
+          50.53
+        ],
+        [
+          "Slap Drop 1",
+          50.53,
+          92.63
+        ],
+        [
+          "Clav Rhodes Break",
+          92.63,
+          117.89
+        ],
+        [
+          "Octave Slap Peak",
+          117.89,
+          160.0
+        ],
+        [
+          "Relay Outro",
+          160.0,
+          176.84
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "fb-02",
+      "collection": "v4_rave",
+      "title": "Nova Circuit",
+      "subtitle": "Hyper-Trance × Hardstyle Festival Anthem",
+      "asset": "./feedback-pass/fb-02_nova_circuit_hyper_trance.mp3",
+      "bpm": 150,
+      "key": "A minor → C major",
+      "durationSec": 179.2,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#fbbf24",
+        "secondary": "#fb7185",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Cold Supersaw Hook",
+          0.0,
+          25.6
+        ],
+        [
+          "Rolling Drop 1",
+          25.6,
+          64.0
+        ],
+        [
+          "Bell Piano Breakdown",
+          64.0,
+          89.6
+        ],
+        [
+          "C Major Keylift Drop 2",
+          89.6,
+          140.8
+        ],
+        [
+          "Anthem Fill",
+          140.8,
+          166.4
+        ],
+        [
+          "Afterglow Outro",
+          166.4,
+          179.2
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "fb-03",
+      "collection": "v4_rave",
+      "title": "Ivory Undertow",
+      "subtitle": "Acoustic Piano × Liquid Melodic DnB",
+      "asset": "./feedback-pass/fb-03_ivory_undertow_piano_liquid_dnb.mp3",
+      "bpm": 174,
+      "key": "C# minor → E major",
+      "durationSec": 165.5,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#93c5fd",
+        "secondary": "#c4b5fd",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Piano Intro",
+          0.0,
+          22.07
+        ],
+        [
+          "Rolling Build",
+          22.07,
+          33.1
+        ],
+        [
+          "Liquid Drop 1",
+          33.1,
+          77.24
+        ],
+        [
+          "Harp Piano Bridge",
+          77.24,
+          99.31
+        ],
+        [
+          "E Major Drop 2",
+          99.31,
+          143.45
+        ],
+        [
+          "Counter Fill",
+          143.45,
+          154.48
+        ],
+        [
+          "Piano Resolve",
+          154.48,
+          165.52
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v4-07",
+      "collection": "v4_rave",
+      "title": "Blackout Siren",
+      "subtitle": "Festival Dancefloor × Jump-Up DnB",
+      "asset": "./feedback-pass/v4-07_blackout_siren_piano_dnb.mp3",
+      "bpm": 174,
+      "key": "F natural_minor",
+      "durationSec": 149.0,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#34d399",
+        "secondary": "#60a5fa",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Cold Siren Intro",
+          0.0,
+          16.55
+        ],
+        [
+          "Sub Only Fakeout",
+          16.55,
+          22.07
+        ],
+        [
+          "Melodic Drop 1",
+          22.07,
+          66.21
+        ],
+        [
+          "Acoustic Piano Breakdown",
+          66.21,
+          88.28
+        ],
+        [
+          "Key Lift Drop 2",
+          88.28,
+          132.41
+        ],
+        [
+          "Outro Roller",
+          132.41,
+          148.97
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v4-08",
+      "collection": "v4_rave",
+      "title": "Warehouse 909",
+      "subtitle": "Peak-Time Acid × Hard Techno",
+      "asset": "./feedback-pass/v4-08_warehouse_909_acid_techno.mp3",
+      "bpm": 144,
+      "key": "C# phrygian",
+      "durationSec": 166.7,
+      "lufs": -10.0,
+      "theme": {
+        "primary": "#f97316",
+        "secondary": "#fde047",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Cold Rumble Opener",
+          0.0,
+          26.67
+        ],
+        [
+          "Rave Stab Climax 1",
+          26.67,
+          66.67
+        ],
+        [
+          "Tribal Bass Bridge",
+          66.67,
+          93.33
+        ],
+        [
+          "Warehouse Overdrive",
+          93.33,
+          146.67
+        ],
+        [
+          "Dj Outro",
+          146.67,
+          166.67
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v4-09",
+      "collection": "v4_rave",
+      "title": "Prism Collapse",
+      "subtitle": "Piano/Harp × Hyper-Trance Festival",
+      "asset": "./feedback-pass/v4-09_prism_collapse_piano_hyper_trance.mp3",
+      "bpm": 150,
+      "key": "G minor → Bb major",
+      "durationSec": 172.8,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#a78bfa",
+        "secondary": "#67e8f9",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Piano Harp Intro",
+          0.0,
+          25.6
+        ],
+        [
+          "Trance Drop 1",
+          25.6,
+          64.0
+        ],
+        [
+          "New Melody Bridge",
+          64.0,
+          89.6
+        ],
+        [
+          "Fakeout Slam",
+          89.6,
+          102.4
+        ],
+        [
+          "Bb Major Festival Drop 2",
+          102.4,
+          153.6
+        ],
+        [
+          "Harp Outro",
+          153.6,
+          172.8
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v4-10",
+      "collection": "v4_rave",
+      "title": "Kinetix",
+      "subtitle": "Peak-Hour Melodic Tech House",
+      "asset": "./feedback-pass/v4-10_kinetix_fm_house.mp3",
+      "bpm": 128,
+      "key": "A dorian",
+      "durationSec": 172.5,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#fb7185",
+        "secondary": "#2dd4bf",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Instant Dj Groove",
+          0.0,
+          30.0
+        ],
+        [
+          "Main Festival Groove",
+          30.0,
+          75.0
+        ],
+        [
+          "Filter Sweep Breakdown",
+          75.0,
+          105.0
+        ],
+        [
+          "Stacked Stab Peak",
+          105.0,
+          157.5
+        ],
+        [
+          "Dj Mix Outro",
+          157.5,
+          172.5
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v4-11",
+      "collection": "v4_rave",
+      "title": "Riftwalker",
+      "subtitle": "Dark Atmospheric Jungle × Liquid-Neuro Roller",
+      "asset": "./feedback-pass/v4-11_riftwalker_jungle_reese.mp3",
+      "bpm": 170,
+      "key": "D natural_minor",
+      "durationSec": 163.8,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#84cc16",
+        "secondary": "#38bdf8",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Rain Sub Intro",
+          0.0,
+          22.59
+        ],
+        [
+          "Evolving Reese Drop 1",
+          22.59,
+          67.76
+        ],
+        [
+          "Jazz Rhodes Bridge",
+          67.76,
+          90.35
+        ],
+        [
+          "Halftime Switch",
+          90.35,
+          101.65
+        ],
+        [
+          "Rolling Jungle Finale",
+          101.65,
+          146.82
+        ],
+        [
+          "Atmo Outro",
+          146.82,
+          163.76
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
     }
   ]
 }

@@ -12,6 +12,10 @@ def render_odin_stem(notes: list[NoteEvent], duration: float, bpm: float, sr: in
     from pedalboard import load_plugin
 
     plugin = load_plugin(odin2_vst3_path())
+    # Keep Odin2 instrumental: formant filters stay closed so leads cannot turn vocal.
+    for key in ("filter1_formant_transition", "filter2_formant_transition"):
+        if key in plugin.parameters:
+            plugin.parameters[key].raw_value = 0.0
     spb = 60.0 / bpm
     events = []
     for note in notes:

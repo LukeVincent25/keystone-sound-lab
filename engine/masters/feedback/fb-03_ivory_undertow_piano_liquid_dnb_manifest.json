@@ -1,0 +1,79 @@
+{
+  "id": "fb-03",
+  "title": "Ivory Undertow",
+  "rig": "piano_liquid_dnb",
+  "note": "",
+  "bpm": 174.0,
+  "duration_sec": 165.52,
+  "wav": "engine/masters/feedback/fb-03_ivory_undertow_piano_liquid_dnb.wav",
+  "mp3": "engine/masters/feedback/fb-03_ivory_undertow_piano_liquid_dnb.mp3",
+  "pauses_applied": 5,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1321,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Mellow.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 406,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp",
+      "gm_program": null,
+      "cc_events": 5064,
+      "notes": 406,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Acoustic Grand Piano",
+      "gm_program": 0,
+      "cc_events": 3900,
+      "notes": 260,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Orchestral Harp",
+      "gm_program": 46,
+      "cc_events": 4890,
+      "notes": 495,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 glass air counter, formant off",
+      "gm_program": null,
+      "cc_events": 4073,
+      "notes": 173,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -4.6,
+    "subCorr": 0.999,
+    "stereoWidthHi": 0.4,
+    "pauses": 4,
+    "evolutionHz": 215.0,
+    "pass": true,
+    "issues": []
+  }
+}

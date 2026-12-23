@@ -34,6 +34,10 @@ RIG_TILT = {
     "piano_liquid_dnb": [("peak", 2800, 2.8), ("air", 7000, 2.2), ("peak", 180, -1.4)],
     "fm_cyberfunk_slap": [("peak", 900, 3.0), ("peak", 2200, 2.2), ("air", 8000, -1.5)],
     "hyper_trance_festival": [("peak", 400, -1.8), ("peak", 3500, 2.0), ("air", 7500, 3.4)],
+    "chrome_relay_funk": [("peak", 700, 2.4), ("peak", 1800, 1.6), ("air", 6500, -1.0)],
+    "prism_piano_trance": [("peak", 500, -1.2), ("peak", 4200, 2.4), ("air", 8500, 2.8)],
+    "blackout_piano_dnb": [("peak", 2500, 2.2), ("air", 7500, 1.8), ("peak", 160, -1.0)],
+    "kinetix_fm_house": [("peak", 1100, 2.6), ("peak", 2400, 1.4), ("air", 9000, -1.2)],
 }
 
 
