@@ -1,0 +1,10 @@
+{
+  "archived": ["rave-4", "v4-03"],
+  "tracks": {
+    "v4-01": { "isNew": true },
+    "v4-02": { "isNew": true },
+    "v4-04": { "isNew": true },
+    "v4-05": { "isNew": true, "lane": "hyper-trance", "inspiredBy": "rave-3" },
+    "v4-06": { "isNew": true }
+  }
+}
