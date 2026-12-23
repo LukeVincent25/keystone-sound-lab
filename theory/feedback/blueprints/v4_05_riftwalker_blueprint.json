@@ -1,0 +1,200 @@
+{
+  "id": "v4_05_riftwalker",
+  "title": "Riftwalker",
+  "genre": "Dark Atmospheric Jungle / Liquid-Neuro Roller",
+  "bpm": 170,
+  "key": "D natural_minor",
+  "structure_archetype": "Dark Rain/Sub Intro \u2192 Evolving Reese Drop \u2192 Jazz-Chord Rhodes Bridge \u2192 Half-Time Switch \u2192 Rolling Jungle Finale",
+  "total_bars": 116,
+  "duration_sec": 163.76,
+  "recommended_engines": [
+    "Surge XT (From Subs To Reeses + Primitive Reese)",
+    "FluidSynth (Electric Piano Rhodes)",
+    "Surge XT (Shimmer Glimmer + Taped Plucks)"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Bass/From Subs To Reeses & Back Again.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp"
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "gm_program": 4,
+      "note": "Electric Piano Rhodes jazz chords + Surge shimmer pad"
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp"
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 4,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C"
+  ],
+  "pauses": [
+    {
+      "name": "intro_breath_cutout",
+      "start_bar": 15,
+      "start_beat": 62.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.529,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_bar16_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "halftime_entry_vacuum",
+      "start_bar": 63,
+      "start_beat": 253.5,
+      "dur_beats": 2.5,
+      "dur_sec": 0.882,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "switch_to_finale_cut",
+      "start_bar": 71,
+      "start_beat": 286.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.706,
+      "style": "fakeout_stop"
+    }
+  ],
+  "midi_file": "v4_05_riftwalker.mid",
+  "rig": "jungle_reese",
+  "role": "aligned",
+  "replaces": null,
+  "feedback_notes": "Aligned v4 blueprint included for engine render.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1240,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 411,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 411,
+      "cc_events": 5115
+    },
+    "chords_pad": {
+      "notes": 243,
+      "cc_events": 3770
+    },
+    "lead_melody": {
+      "notes": 355,
+      "cc_events": 4480
+    },
+    "counter_melody": {
+      "notes": 159,
+      "cc_events": 3929
+    }
+  },
+  "sections": [
+    {
+      "name": "rain_sub_intro",
+      "bars": 16,
+      "energy": 0.42,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    },
+    {
+      "name": "evolving_reese_drop_1",
+      "bars": 32,
+      "energy": 0.96,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "jazz_rhodes_bridge",
+      "bars": 16,
+      "energy": 0.45,
+      "motif": "B",
+      "prog": "jazz",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "halftime_switch",
+      "bars": 8,
+      "energy": 0.85,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "halftime_dubstep",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "rolling_jungle_finale",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "atmo_outro",
+      "bars": 12,
+      "energy": 0.45,
+      "motif": "B",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}

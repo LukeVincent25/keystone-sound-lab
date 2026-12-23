@@ -1,0 +1,37 @@
+{
+  "track_id": "v3-01",
+  "title": "Volt Funk Protocol",
+  "file": "keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+  "duration_sec": 177.78,
+  "bpm": 108,
+  "key": "D Phrygian",
+  "listener_tags": ["More Like This", "Cleaner Vocals", "Too Repetitive"],
+  "lyrics": [],
+  "credits": [],
+  "section_notes": [
+    {"name": "Cold-Drop Slap-FM Tease & Vacuum Pause", "start_sec": 0.0, "end_sec": 4.44},
+    {"name": "Drop 1: Syncopated Cyber-Funk Groove", "start_sec": 4.44, "end_sec": 57.78},
+    {"name": "Glassy FM Breakdown & Modulation", "start_sec": 57.78, "end_sec": 93.33},
+    {"name": "Drop 2: Octave Talk-Bass Switch-Up", "start_sec": 93.33, "end_sec": 155.56},
+    {"name": "Cyber-Funk Outro", "start_sec": 155.56, "end_sec": 177.78}
+  ],
+  "findings": {
+    "natural_human_vocal": false,
+    "likely_culprit_section": "Drop 2: Octave Talk-Bass Switch-Up",
+    "likely_culprit_window_sec": [93.33, 155.56],
+    "summary": "No lyrics or vocal credits are attached. Drop 2 is labeled as an octave talk-bass switch-up, which is a vocal-like synth technique. Spectrogram inspection of 96-104s shows stacked midrange harmonic ridges around 2-6 kHz that read as formant/talk-bass rather than the broadband slap transients of Drop 1. Combined with the Cleaner Vocals tag, the revision replaces that layer with a clean instrumental octave slap-bass.",
+    "drop1_vs_drop2": {
+      "drop1_character": "Broadband slap/funk transients and hat energy, cyber-funk groove",
+      "drop2_character": "Denser mid-harmonic ladders and talk-bass labeling across the longest section of the song",
+      "breakdown_character": "Glassy FM harmonic stacks, clearly instrumental"
+    }
+  },
+  "revision": {
+    "kept_id": "v3-01",
+    "kept_bpm": 108,
+    "kept_key": "D Phrygian",
+    "talk_bass_removed": true,
+    "replacement": "clean instrumental octave slap-bass",
+    "motifs": ["A", "A2", "B", "C", "D"]
+  }
+}

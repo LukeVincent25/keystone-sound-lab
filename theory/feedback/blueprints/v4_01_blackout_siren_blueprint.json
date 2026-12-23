@@ -1,0 +1,203 @@
+{
+  "id": "v4_01_blackout_siren",
+  "title": "Blackout Siren",
+  "genre": "Festival Dancefloor / Jump-Up DnB",
+  "bpm": 174,
+  "key": "F natural_minor",
+  "structure_archetype": "Cold Siren Intro \u2192 4-Bar Sub-Only Fakeout \u2192 Melodic Drop 1 \u2192 Piano Breakdown \u2192 Key-Lift Drop 2 (Ab Major)",
+  "total_bars": 108,
+  "duration_sec": 148.97,
+  "recommended_engines": [
+    "Surge XT (808er Than 808 + Neuro bass)",
+    "FluidSynth (Acoustic Grand Piano breakdown)",
+    "Odin2 (stereo unison rave lead)",
+    "Club DnB Kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/A.Liv/Basses/808er Than 808.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Altenberg/Basses/Neuro.fxp"
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "gm_program": 0,
+      "note": "Acoustic Grand Piano breakdown + Surge pad"
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Giana Brotherz/Basses/Wobbler.fxp"
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "note": "Odin2 stereo unison rave lead"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 4,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C"
+  ],
+  "pauses": [
+    {
+      "name": "pre_fakeout_breath",
+      "start_bar": 11,
+      "start_beat": 46.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "fakeout_to_drop1_vacuum",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "drop1_mid_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "key_lift_pre_drop_vacuum",
+      "start_bar": 63,
+      "start_beat": 253.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.034,
+      "style": "vacuum_pre_drop"
+    }
+  ],
+  "midi_file": "v4_01_blackout_siren.mid",
+  "rig": "jumpup_dnb",
+  "role": "aligned",
+  "replaces": null,
+  "feedback_notes": "Aligned v4 blueprint included for engine render. Instrumental only.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1237,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 380,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 380,
+      "cc_events": 4592
+    },
+    "chords_pad": {
+      "notes": 207,
+      "cc_events": 3510
+    },
+    "lead_melody": {
+      "notes": 442,
+      "cc_events": 4394
+    },
+    "counter_melody": {
+      "notes": 159,
+      "cc_events": 3669
+    }
+  },
+  "sections": [
+    {
+      "name": "cold_siren_intro",
+      "bars": 12,
+      "energy": 0.55,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "sub_only_fakeout",
+      "bars": 4,
+      "energy": 0.78,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "none",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    },
+    {
+      "name": "melodic_drop_1",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "acoustic_piano_breakdown",
+      "bars": 16,
+      "energy": 0.42,
+      "motif": "B",
+      "prog": "lift",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "key_lift_drop_2",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "lift",
+      "mod_root": "Ab",
+      "mod_scale": "major",
+      "drum_mode": "dnb_two_step",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "outro_roller",
+      "bars": 12,
+      "energy": 0.5,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "dnb_two_step",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}
