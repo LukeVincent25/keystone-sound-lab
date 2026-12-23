@@ -1,0 +1,191 @@
+{
+  "id": "v5_03_circuit_breaker",
+  "site_id": "v5-03",
+  "title": "Circuit Breaker",
+  "lane": "Cyber-Funk",
+  "inspiredBy": "v3-01",
+  "genre": "Modal Pluck \u00d7 Wavefolded Slap-Bass",
+  "bpm": 118,
+  "key": "G Dorian",
+  "structure_archetype": "Three-act build \u2192 Drumless bridge \u2192 Wavefold climax",
+  "total_bars": 56,
+  "duration_sec": 113.9,
+  "recommended_engines": [
+    "Csound modal plucks",
+    "Surge XT wavefolded slap bass",
+    "FluidSynth electric piano (GM 4)"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 22,
+    "unique_2bar_bass_phrases": 22,
+    "unique_ratio": 1.0,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "act1_to_2",
+      "start_bar": 7,
+      "start_beat": 30.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.017,
+      "style": "vacuum_pre_drop",
+      "startSec": 15.25,
+      "endSec": 16.27
+    },
+    {
+      "name": "act2_pocket",
+      "start_bar": 15,
+      "start_beat": 62.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.763,
+      "style": "mid_drop_pocket",
+      "startSec": 31.78,
+      "endSec": 32.54
+    },
+    {
+      "name": "bridge_silence",
+      "start_bar": 27,
+      "start_beat": 109.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.525,
+      "style": "vacuum_pre_drop",
+      "startSec": 55.42,
+      "endSec": 56.95
+    },
+    {
+      "name": "climax_fakeout",
+      "start_bar": 39,
+      "start_beat": 158.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.017,
+      "style": "fakeout_stop",
+      "startSec": 80.34,
+      "endSec": 81.36
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_03_circuit_breaker.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 500,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 224,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 224,
+      "cc_events": 744
+    },
+    "chords_pad": {
+      "notes": 544,
+      "cc_events": 252
+    },
+    "lead_melody": {
+      "notes": 232,
+      "cc_events": 728
+    },
+    "counter_melody": {
+      "notes": 39,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "act1_pluck_seed",
+      "start_bar": 0,
+      "bars": 8,
+      "start_sec": 0.0,
+      "end_sec": 16.27,
+      "motif": "C",
+      "drum_mode": "perc_only",
+      "key": "G dorian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "act2_slap_lock",
+      "start_bar": 8,
+      "bars": 12,
+      "start_sec": 16.27,
+      "end_sec": 40.68,
+      "motif": "A",
+      "drum_mode": "funk_disco",
+      "key": "G dorian",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop"
+      ]
+    },
+    {
+      "name": "drumless_bridge",
+      "start_bar": 20,
+      "bars": 8,
+      "start_sec": 40.68,
+      "end_sec": 56.95,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "G dorian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "act3_wavefold_climax",
+      "start_bar": 28,
+      "bars": 16,
+      "start_sec": 56.95,
+      "end_sec": 89.49,
+      "motif": "D",
+      "drum_mode": "funk_double",
+      "key": "G dorian",
+      "evolution": [
+        "lift",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "dorian_release",
+      "start_bar": 44,
+      "bars": 8,
+      "start_sec": 89.49,
+      "end_sec": 105.76,
+      "motif": "B",
+      "drum_mode": "funk_a",
+      "key": "G dorian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "outro",
+      "start_bar": 52,
+      "bars": 4,
+      "start_sec": 105.76,
+      "end_sec": 113.9,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "G dorian",
+      "evolution": [
+        "state"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

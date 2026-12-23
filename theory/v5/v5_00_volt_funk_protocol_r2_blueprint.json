@@ -1,0 +1,228 @@
+{
+  "id": "v5_00_volt_funk_protocol_r2",
+  "site_id": "v3-01",
+  "title": "Volt Funk Protocol",
+  "lane": "Cyber-Funk",
+  "inspiredBy": "v3-01",
+  "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass (revision 2)",
+  "bpm": 108,
+  "key": "D Phrygian \u2192 D Dorian",
+  "structure_archetype": "Signature slap tease \u2192 Evolving funk drop \u2192 Clav stop-start \u2192 Glassy breakdown \u2192 Half-time slap \u2192 Dorian octave finale",
+  "total_bars": 64,
+  "duration_sec": 142.22,
+  "recommended_engines": [
+    "Surge XT FM Slap (patches_factory/Basses/FM Slap.fxp), no talk-formant",
+    "FluidSynth clavinet (GM 7)",
+    "FluidSynth brass section (GM 61)"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 28,
+    "unique_2bar_bass_phrases": 24,
+    "unique_ratio": 0.86,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "tease_vacuum",
+      "start_bar": 1,
+      "start_beat": 7.0,
+      "dur_beats": 1.0,
+      "dur_sec": 0.556,
+      "style": "vacuum_pre_drop",
+      "startSec": 3.89,
+      "endSec": 4.44
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 9,
+      "start_beat": 38.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "mid_drop_pocket",
+      "startSec": 21.11,
+      "endSec": 22.22
+    },
+    {
+      "name": "stop_start_cut",
+      "start_bar": 17,
+      "start_beat": 70.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "fakeout_stop",
+      "startSec": 38.89,
+      "endSec": 40.0
+    },
+    {
+      "name": "breakdown_silence",
+      "start_bar": 33,
+      "start_beat": 133.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.667,
+      "style": "vacuum_pre_drop",
+      "startSec": 73.89,
+      "endSec": 75.56
+    },
+    {
+      "name": "finale_slam",
+      "start_bar": 41,
+      "start_beat": 166.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.111,
+      "style": "vacuum_pre_drop",
+      "startSec": 92.22,
+      "endSec": 93.33
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_00_volt_funk_protocol_r2.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 637,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 293,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 293,
+      "cc_events": 924
+    },
+    "chords_pad": {
+      "notes": 644,
+      "cc_events": 288
+    },
+    "lead_melody": {
+      "notes": 238,
+      "cc_events": 776
+    },
+    "counter_melody": {
+      "notes": 72,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "signature_slap_tease",
+      "start_bar": 0,
+      "bars": 2,
+      "start_sec": 0.0,
+      "end_sec": 4.44,
+      "motif": "A",
+      "drum_mode": "none",
+      "key": "D phrygian",
+      "evolution": [
+        "state"
+      ]
+    },
+    {
+      "name": "funk_drop_1a",
+      "start_bar": 2,
+      "bars": 8,
+      "start_sec": 4.44,
+      "end_sec": 22.22,
+      "motif": "A",
+      "drum_mode": "funk_a",
+      "key": "D phrygian",
+      "evolution": [
+        "answer",
+        "octave_pop"
+      ]
+    },
+    {
+      "name": "funk_drop_1b_brass",
+      "start_bar": 10,
+      "bars": 8,
+      "start_sec": 22.22,
+      "end_sec": 40.0,
+      "motif": "B",
+      "drum_mode": "funk_disco",
+      "key": "D phrygian",
+      "evolution": [
+        "answer",
+        "octave_pop"
+      ]
+    },
+    {
+      "name": "clav_stop_start",
+      "start_bar": 18,
+      "bars": 8,
+      "start_sec": 40.0,
+      "end_sec": 57.78,
+      "motif": "C",
+      "drum_mode": "funk_a",
+      "key": "D phrygian",
+      "evolution": [
+        "gap_fill",
+        "retro_bar2"
+      ]
+    },
+    {
+      "name": "glassy_breakdown",
+      "start_bar": 26,
+      "bars": 8,
+      "start_sec": 57.78,
+      "end_sec": 75.56,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "D phrygian",
+      "evolution": [
+        "invert_tail",
+        "lift"
+      ]
+    },
+    {
+      "name": "halftime_slap",
+      "start_bar": 34,
+      "bars": 8,
+      "start_sec": 75.56,
+      "end_sec": 93.33,
+      "motif": "B",
+      "drum_mode": "funk_halftime",
+      "key": "D phrygian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "dorian_octave_finale",
+      "start_bar": 42,
+      "bars": 16,
+      "start_sec": 93.33,
+      "end_sec": 128.89,
+      "motif": "D",
+      "drum_mode": "funk_double",
+      "key": "D dorian",
+      "evolution": [
+        "octave_pop",
+        "lift",
+        "answer",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "signature_outro",
+      "start_bar": 58,
+      "bars": 6,
+      "start_sec": 128.89,
+      "end_sec": 142.22,
+      "motif": "A",
+      "drum_mode": "funk_a",
+      "key": "D phrygian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

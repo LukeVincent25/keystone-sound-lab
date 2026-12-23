@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "featuredCollection": "v4",
+  "featuredCollection": "v5",
   "likedIds": [
     "v3-01",
     "rave-3",
@@ -10,13 +10,32 @@
     "rave-4"
   ],
   "unpublishedIds": [
-    "v4-03"
+    "fb-01",
+    "fb-02",
+    "fb-03",
+    "v4-01",
+    "v4-02",
+    "v4-03",
+    "v4-04",
+    "v4-05",
+    "v4-06",
+    "v4-07",
+    "v4-08",
+    "v4-09",
+    "v4-10",
+    "v4-11"
   ],
   "collections": [
     {
-      "id": "v4",
-      "label": "Featured: Rave R&D v4",
+      "id": "v5",
+      "label": "Featured: Rave R&D v5",
       "featured": true,
+      "match": "prefix:v5"
+    },
+    {
+      "id": "v4",
+      "label": "Rave R&D v4",
+      "featured": false,
       "match": "prefix:v4"
     },
     {
@@ -55,7 +74,8 @@
     "rave": "Rave Swarm v1",
     "v3_bass": "Keystone v3 · FM, Comb & Brass Bass",
     "v3_house": "Keystone v3 · UKG, Wavefolder & Prog",
-    "v3_dnb": "Keystone v3 · Piano DnB & Raw Amen"
+    "v3_dnb": "Keystone v3 · Piano DnB & Raw Amen",
+    "v5_rave": "Rave R&D v5"
   },
   "tracks": [
     {
@@ -103,9 +123,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": false
+      "listed": false,
+      "status": "unpublished",
+      "updated": false,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-02",
@@ -157,9 +178,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": false
+      "listed": false,
+      "status": "unpublished",
+      "updated": false,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-03",
@@ -266,9 +288,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": false
+      "listed": false,
+      "status": "unpublished",
+      "updated": false,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-05",
@@ -315,9 +338,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": false
+      "listed": false,
+      "status": "unpublished",
+      "updated": false,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-06",
@@ -369,9 +393,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": false
+      "listed": false,
+      "status": "unpublished",
+      "updated": false,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "rave-1",
@@ -607,9 +632,9 @@
       "subtitle": "FM Cyber-Funk × Midtempo Slap-Bass",
       "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
       "bpm": 108,
-      "key": "D Phrygian",
-      "durationSec": 195.6,
-      "lufs": -10.4,
+      "key": "D Phrygian → D Dorian",
+      "durationSec": 142.2,
+      "lufs": -10.3,
       "theme": {
         "primary": "#ffbe0b",
         "secondary": "#ff006e",
@@ -618,39 +643,44 @@
       "defaultEngine": "scope",
       "sections": [
         [
-          "Cold Slap Tease",
+          "Signature Slap Tease",
           0.0,
-          17.78
+          4.44
         ],
         [
-          "Drop1 Cyber Funk Groove",
-          17.78,
-          53.33
+          "Funk Drop 1A",
+          4.44,
+          22.22
         ],
         [
-          "Slap Bass Strip",
-          53.33,
-          71.11
+          "Funk Drop 1B Brass",
+          22.22,
+          40.0
         ],
         [
-          "Glassy Fm Breakdown",
-          71.11,
-          106.67
+          "Clav Stop Start",
+          40.0,
+          57.78
         ],
         [
-          "Drop2 Clean Octave Slap",
-          106.67,
-          160.0
+          "Glassy Breakdown",
+          57.78,
+          75.56
         ],
         [
-          "Call Response Fill",
-          160.0,
-          177.78
+          "Halftime Slap",
+          75.56,
+          93.33
         ],
         [
-          "Cyber Funk Outro",
-          177.78,
-          195.56
+          "Dorian Octave Finale",
+          93.33,
+          128.89
+        ],
+        [
+          "Signature Outro",
+          128.89,
+          142.22
         ]
       ],
       "lyrics": [],
@@ -659,7 +689,7 @@
       "status": "published",
       "updated": true,
       "revisionPending": false,
-      "revisionNote": "Revised instrumental slap-bass render; talk-bass removed."
+      "revisionNote": "v5 revision 2: instrumental FM slap, cyberfunk kit, Dexed POWERCLAV. No talk-bass."
     },
     {
       "id": "v3-02",
@@ -1064,9 +1094,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "fb-02",
@@ -1118,9 +1149,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "fb-03",
@@ -1177,9 +1209,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-07",
@@ -1231,9 +1264,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-08",
@@ -1280,9 +1314,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-09",
@@ -1334,9 +1369,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-10",
@@ -1383,9 +1419,10 @@
       ],
       "lyrics": [],
       "credits": [],
-      "listed": true,
-      "status": "published",
-      "updated": true
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
     },
     {
       "id": "v4-11",
@@ -1437,6 +1474,477 @@
       ],
       "lyrics": [],
       "credits": [],
+      "listed": false,
+      "status": "unpublished",
+      "updated": true,
+      "unpublishedReason": "Superseded by the v5 showcase or the first-commit v4 render is hidden."
+    },
+    {
+      "id": "v5-01",
+      "collection": "v5_rave",
+      "title": "Chrome Slap",
+      "subtitle": "FM Cyber-Funk × Disco Slap-Bass",
+      "asset": "./v5-showcase/v5-01_chrome_slap.mp3",
+      "bpm": 112,
+      "key": "E minor",
+      "durationSec": 120.0,
+      "lufs": -10.1,
+      "theme": {
+        "primary": "#22d3ee",
+        "secondary": "#f472b6",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Bass Only Opener",
+          0.0,
+          8.57
+        ],
+        [
+          "Funk Groove",
+          8.57,
+          25.71
+        ],
+        [
+          "Disco Break",
+          25.71,
+          42.86
+        ],
+        [
+          "Clav Breakdown",
+          42.86,
+          60.0
+        ],
+        [
+          "Fakeout Tease",
+          60.0,
+          68.57
+        ],
+        [
+          "Octave Jump Finale",
+          68.57,
+          102.86
+        ],
+        [
+          "Outro",
+          102.86,
+          120.0
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-02",
+      "collection": "v5_rave",
+      "title": "Static Groove",
+      "subtitle": "Phase-Distortion Cyber-Funk × Brass Stabs",
+      "asset": "./v5-showcase/v5-02_static_groove.mp3",
+      "bpm": 104,
+      "key": "C Phrygian",
+      "durationSec": 120.0,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#f59e0b",
+        "secondary": "#fb7185",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Stop Start Intro",
+          0.0,
+          18.46
+        ],
+        [
+          "Brass Funk Drop",
+          18.46,
+          46.15
+        ],
+        [
+          "Halftime Pocket",
+          46.15,
+          64.62
+        ],
+        [
+          "Double Time Closer",
+          64.62,
+          101.54
+        ],
+        [
+          "Phrygian Outro",
+          101.54,
+          120.0
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-03",
+      "collection": "v5_rave",
+      "title": "Circuit Breaker",
+      "subtitle": "Modal Pluck × Wavefolded Slap-Bass",
+      "asset": "./v5-showcase/v5-03_circuit_breaker.mp3",
+      "bpm": 118,
+      "key": "G Dorian",
+      "durationSec": 113.9,
+      "lufs": -8.8,
+      "theme": {
+        "primary": "#a3e635",
+        "secondary": "#38bdf8",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Act1 Pluck Seed",
+          0.0,
+          16.27
+        ],
+        [
+          "Act2 Slap Lock",
+          16.27,
+          40.68
+        ],
+        [
+          "Drumless Bridge",
+          40.68,
+          56.95
+        ],
+        [
+          "Act3 Wavefold Climax",
+          56.95,
+          89.49
+        ],
+        [
+          "Dorian Release",
+          89.49,
+          105.76
+        ],
+        [
+          "Outro",
+          105.76,
+          113.9
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-04",
+      "collection": "v5_rave",
+      "title": "Aurelia",
+      "subtitle": "Hyper-Trance × Hardstyle Festival Anthem",
+      "asset": "./v5-showcase/v5-04_aurelia.mp3",
+      "bpm": 150,
+      "key": "F# minor → G# minor",
+      "durationSec": 115.2,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#c084fc",
+        "secondary": "#f9a8d4",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Gated Arp Intro",
+          0.0,
+          25.6
+        ],
+        [
+          "Festival Drop 1",
+          25.6,
+          51.2
+        ],
+        [
+          "Strings Breakdown",
+          51.2,
+          76.8
+        ],
+        [
+          "Key Lift Drop 2",
+          76.8,
+          102.4
+        ],
+        [
+          "Afterglow",
+          102.4,
+          115.2
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-05",
+      "collection": "v5_rave",
+      "title": "Solar Flare",
+      "subtitle": "Gated Trance Lead × Rolling Offbeat Bass",
+      "asset": "./v5-showcase/v5-05_solar_flare.mp3",
+      "bpm": 148,
+      "key": "A minor",
+      "durationSec": 129.7,
+      "lufs": -10.5,
+      "theme": {
+        "primary": "#fbbf24",
+        "secondary": "#fb7185",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Rolling Groove",
+          0.0,
+          25.95
+        ],
+        [
+          "Lead Entry Drop",
+          25.95,
+          51.89
+        ],
+        [
+          "Long Euphoric Breakdown",
+          51.89,
+          90.81
+        ],
+        [
+          "Reverse Swell Final Drop",
+          90.81,
+          116.76
+        ],
+        [
+          "Outro",
+          116.76,
+          129.73
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-06",
+      "collection": "v5_rave",
+      "title": "Midnight Ascent",
+      "subtitle": "FM Bell Trance × Progressive Ascent",
+      "asset": "./v5-showcase/v5-06_midnight_ascent.mp3",
+      "bpm": 152,
+      "key": "B minor → D major",
+      "durationSec": 126.3,
+      "lufs": -9.2,
+      "theme": {
+        "primary": "#67e8f9",
+        "secondary": "#818cf8",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Act1 Bells",
+          0.0,
+          25.26
+        ],
+        [
+          "Act2 Climb",
+          25.26,
+          50.53
+        ],
+        [
+          "Act2 Peak",
+          50.53,
+          75.79
+        ],
+        [
+          "Suspended Bridge",
+          75.79,
+          88.42
+        ],
+        [
+          "Act3 D Major Finale",
+          88.42,
+          113.68
+        ],
+        [
+          "Descent Outro",
+          113.68,
+          126.32
+        ]
+      ],
+      "lyrics": [],
+      "credits": [],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-07",
+      "collection": "v5_rave",
+      "title": "Ivory Current",
+      "subtitle": "Grand Piano × Liquid Melodic DnB",
+      "asset": "./v5-showcase/v5-07_ivory_current.mp3",
+      "bpm": 172,
+      "key": "B minor → D major",
+      "durationSec": 145.1,
+      "lufs": -10.4,
+      "theme": {
+        "primary": "#93c5fd",
+        "secondary": "#c4b5fd",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Solo Piano",
+          0.0,
+          22.33
+        ],
+        [
+          "Rolling Breaks Drop 1",
+          22.33,
+          66.98
+        ],
+        [
+          "Inverted Piano Breakdown",
+          66.98,
+          89.3
+        ],
+        [
+          "D Major Drop 2",
+          89.3,
+          133.95
+        ],
+        [
+          "Piano Resolve",
+          133.95,
+          145.12
+        ]
+      ],
+      "lyrics": [],
+      "credits": [
+        "Salamander Grand Piano, Alexander Holm, CC BY 3.0",
+        "Virtuosity Drums, Versilian Studios, CC0"
+      ],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-08",
+      "collection": "v5_rave",
+      "title": "Glass Harbor",
+      "subtitle": "Rhodes & Piano × Warm Sub Liquid DnB",
+      "asset": "./v5-showcase/v5-08_glass_harbor.mp3",
+      "bpm": 170,
+      "key": "D Dorian",
+      "durationSec": 135.5,
+      "lufs": -9.9,
+      "theme": {
+        "primary": "#5eead4",
+        "secondary": "#93c5fd",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Rhodes Groove Intro",
+          0.0,
+          22.59
+        ],
+        [
+          "Piano Drop 1",
+          22.59,
+          67.76
+        ],
+        [
+          "Inverted Breakdown",
+          67.76,
+          90.35
+        ],
+        [
+          "Counter Drop 2",
+          90.35,
+          124.24
+        ],
+        [
+          "Harbor Outro",
+          124.24,
+          135.53
+        ]
+      ],
+      "lyrics": [],
+      "credits": [
+        "Salamander Grand Piano, Alexander Holm, CC BY 3.0",
+        "Virtuosity Drums, Versilian Studios, CC0"
+      ],
+      "listed": true,
+      "status": "published",
+      "updated": true
+    },
+    {
+      "id": "v5-09",
+      "collection": "v5_rave",
+      "title": "Lantern Breaks",
+      "subtitle": "Granular Piano × Reese Liquid DnB",
+      "asset": "./v5-showcase/v5-09_lantern_breaks.mp3",
+      "bpm": 174,
+      "key": "C# minor",
+      "durationSec": 143.4,
+      "lufs": -10.3,
+      "theme": {
+        "primary": "#fcd34d",
+        "secondary": "#86efac",
+        "bg": "#07070d"
+      },
+      "defaultEngine": "tunnel",
+      "sections": [
+        [
+          "Granular Piano Intro",
+          0.0,
+          22.07
+        ],
+        [
+          "Full Speed Drop 1",
+          22.07,
+          66.21
+        ],
+        [
+          "Halftime Middle",
+          66.21,
+          88.28
+        ],
+        [
+          "Full Speed Return",
+          88.28,
+          132.41
+        ],
+        [
+          "Lantern Outro",
+          132.41,
+          143.45
+        ]
+      ],
+      "lyrics": [],
+      "credits": [
+        "Salamander Grand Piano, Alexander Holm, CC BY 3.0",
+        "Virtuosity Drums, Versilian Studios, CC0"
+      ],
       "listed": true,
       "status": "published",
       "updated": true

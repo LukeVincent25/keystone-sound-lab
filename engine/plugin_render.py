@@ -7,7 +7,10 @@ import os
 
 import numpy as np
 
+from engine.dexed_host import render_dexed_stem
 from engine.fluid_host import render_fluid_stem
+from engine.kit_drums import render_kit_drums
+from engine.piano_sampler import render_salamander_stem
 from engine.master import encode_mp3, finalize_club_master, force_mono_sub, measure_lufs_tp, true_peak_limit, write_wav
 from engine.midi_io import parse_smf, song_by_name
 from engine.odin_host import render_odin_stem
@@ -78,14 +81,44 @@ def render_showcase_track(
     for stem_name, mapping in spec["stems"].items():
         track = tracks[stem_name]
         engine = mapping["engine"]
-        if engine == "fluidsynth":
+        loaded_voice = None
+        if engine == "kit":
+            audio = render_kit_drums(
+                track.notes,
+                duration,
+                bpm,
+                kit=spec.get("kit", "cyberfunk"),
+                sections=blueprint.get("sections") or [],
+                virtuosity=bool(spec.get("virtuosity")),
+                sr=SR,
+            )
+            host = "kit/" + str(spec.get("kit"))
+            if spec.get("virtuosity"):
+                host += "+virtuosity"
+        elif engine == "salamander":
+            audio = render_salamander_stem(track.notes, duration, bpm, sr=SR)
+            host = "salamander/Salamander Grand Piano"
+        elif engine == "dexed":
+            audio, loaded_voice = render_dexed_stem(
+                mapping["cart"],
+                mapping["voice"],
+                track.notes,
+                track.ccs,
+                duration,
+                bpm,
+                sr=SR,
+            )
+            host = "pedalboard/Dexed.vst3"
+        elif engine == "fluidsynth":
+            if mapping.get("drums"):
+                raise RuntimeError(f"{track_id} drums must use a genre kit, not FluidR3 GM")
             audio = render_fluid_stem(
                 track.notes,
                 bpm,
                 duration,
                 sr=SR,
                 program=mapping.get("gm_program"),
-                drums=bool(mapping.get("drums")),
+                drums=False,
             )
             host = "fluidsynth"
         elif engine == "surge_xt":
@@ -105,8 +138,9 @@ def render_showcase_track(
         manifest_stems[stem_name] = {
             "engine": engine,
             "host": host,
-            "preset": mapping.get("preset"),
+            "preset": loaded_voice or mapping.get("preset"),
             "gm_program": mapping.get("gm_program"),
+            "cart": mapping.get("cart"),
             "cc_events": len(track.ccs),
             "notes": len(track.notes),
             "fallback_dsp": False,
@@ -142,6 +176,8 @@ def render_showcase_track(
         "stems": manifest_stems,
         "fallback_dsp": False,
         "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+        "credits": spec.get("credits") or [],
+        "kit": spec.get("kit"),
     }
     with open(os.path.join(out_dir, spec["filename"].replace(".mp3", "_manifest.json")), "w", encoding="utf-8") as fh:
         json.dump(result, fh, indent=2)

@@ -107,10 +107,10 @@ def test_feedback_and_voice_prompt_hooks_still_exist():
 def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio():
     html = _html()
     collections = json.loads(re.search(r"const COLLECTIONS = (\[.*?\]);", html).group(1))
-    assert collections[0]["id"] == "v4"
+    assert collections[0]["id"] == "v5"
     assert collections[0]["label"].startswith("Featured:")
     tracks = _tracks()
-    assert tracks[0]["id"].startswith("v4-")
+    assert tracks[0]["id"].startswith("v5-") or tracks[0]["id"] == "v3-01"
     volt = next(t for t in tracks if t["id"] == "v3-01")
     catalog = load_catalog(CATALOG)
     pending = next(t for t in catalog["tracks"] if t["id"] == "v3-01")
@@ -121,8 +121,10 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
     assert "ks-updated" in html
     assert "Updated" in html
     visible_ids = {t["id"] for t in tracks}
-    for track_id in ("fb-01", "fb-02", "fb-03", "v4-07", "v4-08", "v4-09", "v4-10", "v4-11"):
+    for track_id in ("v5-01", "v5-02", "v5-03", "v5-04", "v5-05", "v5-06", "v5-07", "v5-08", "v5-09"):
         assert track_id in visible_ids
+    for track_id in ("v4-01", "v4-02", "v4-04", "v4-05", "v4-06", "fb-01", "fb-02", "fb-03", "v4-07", "v4-08", "v4-09", "v4-10", "v4-11"):
+        assert track_id not in visible_ids
 
 
 def test_manifest_can_replace_retire_and_restore_without_changing_ids(tmp_path):

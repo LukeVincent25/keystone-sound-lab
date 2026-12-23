@@ -35,8 +35,33 @@ if [[ ! -d "$WORKDIR/surge-src" ]]; then
 fi
 python3 -m pip install --user --break-system-packages "$WORKDIR/surge-src/src/surge-python" mido
 
+DEXED_ZIP_URL="${KEYSTONE_DEXED_URL:-https://github.com/asb2m10/dexed/releases/download/v1.1.1/Dexed-1.1.1-lnx.zip}"
+curl -fL --retry 4 --retry-delay 4 -o "$WORKDIR/dexed.zip" "$DEXED_ZIP_URL"
+rm -rf "$WORKDIR/dexed"
+mkdir -p "$WORKDIR/dexed"
+unzip -qo "$WORKDIR/dexed.zip" -d "$WORKDIR/dexed"
+sudo mkdir -p "$PREFIX_VST3"
+sudo cp -a "$WORKDIR/dexed/Dexed.vst3" "$PREFIX_VST3/"
+
+SAMPLE_ROOT="${KEYSTONE_SAMPLE_ROOT:-$HOME/.local/share/keystone-samples}"
+mkdir -p "$SAMPLE_ROOT"
+if [[ ! -d "$SAMPLE_ROOT/salamander/SalamanderGrandPiano-SFZ+FLAC-V3+20200602/samples" ]]; then
+  curl -fL --retry 4 --retry-delay 4 -o "$WORKDIR/salamander.tar.gz" \
+    "http://freepats.zenvoid.org/Piano/SalamanderGrandPiano/SalamanderGrandPiano-SFZ+FLAC-V3+20200602.tar.gz"
+  mkdir -p "$SAMPLE_ROOT/salamander"
+  tar -xzf "$WORKDIR/salamander.tar.gz" -C "$SAMPLE_ROOT/salamander"
+fi
+if [[ ! -d "$SAMPLE_ROOT/virtuosity/Samples" ]]; then
+  curl -fL --retry 4 --retry-delay 4 -o "$WORKDIR/virtuosity.zip" \
+    "https://github.com/sfzinstruments/virtuosity_drums/releases/download/v0.925/Virtuosity_Drums_v0.925.zip"
+  mkdir -p "$SAMPLE_ROOT/virtuosity"
+  unzip -qo "$WORKDIR/virtuosity.zip" -d "$SAMPLE_ROOT/virtuosity"
+fi
+
 echo "VST3 root: $PREFIX_VST3"
-ls -d "$PREFIX_VST3/Surge XT.vst3" "$PREFIX_VST3/Odin2.vst3" "$PREFIX_VST3/DragonflyHallReverb.vst3" || true
+ls -d "$PREFIX_VST3/Surge XT.vst3" "$PREFIX_VST3/Odin2.vst3" "$PREFIX_VST3/Dexed.vst3" "$PREFIX_VST3/DragonflyHallReverb.vst3" || true
 test -f /usr/share/sounds/sf2/FluidR3_GM.sf2
+test -d "$SAMPLE_ROOT/salamander/SalamanderGrandPiano-SFZ+FLAC-V3+20200602/samples"
+test -d "$SAMPLE_ROOT/virtuosity/Samples"
 python3 -c "import surgepy; print('surgepy', surgepy.getVersion())"
 echo "Keystone engine bootstrap complete."

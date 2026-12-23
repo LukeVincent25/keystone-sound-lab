@@ -1,0 +1,87 @@
+{
+  "id": "v5_05_solar_flare",
+  "title": "Solar Flare",
+  "rig": "solar_flare",
+  "note": "",
+  "bpm": 148.0,
+  "duration_sec": 129.73,
+  "wav": "engine/masters/v5/v5-05_solar_flare.wav",
+  "mp3": "engine/masters/v5/v5-05_solar_flare.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/hypertrance",
+      "preset": "electronic/hypertrance",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 871,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Mellow.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 508,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1484,
+      "notes": 508,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 360,
+      "notes": 474,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Argitoth/Leads/Trance Lead 1.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1072,
+      "notes": 347,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Polysynths/Anthemish 1.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 128,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [],
+  "kit": "hypertrance",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -4.8,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.42,
+    "pauses": 4,
+    "evolutionHz": 347.0,
+    "pass": true,
+    "issues": []
+  }
+}

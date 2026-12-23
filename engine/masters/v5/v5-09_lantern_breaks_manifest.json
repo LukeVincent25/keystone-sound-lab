@@ -1,0 +1,90 @@
+{
+  "id": "v5_09_lantern_breaks",
+  "title": "Lantern Breaks",
+  "rig": "lantern_breaks",
+  "note": "",
+  "bpm": 174.0,
+  "duration_sec": 143.45,
+  "wav": "engine/masters/v5/v5-09_lantern_breaks.wav",
+  "mp3": "engine/masters/v5/v5-09_lantern_breaks.mp3",
+  "pauses_applied": 5,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/liquid+virtuosity",
+      "preset": "electronic/liquid + Virtuosity ghost notes",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 1015,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Deep End.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 311,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1580,
+      "notes": 311,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "salamander",
+      "host": "salamander/Salamander Grand Piano",
+      "preset": "Salamander Grand Piano",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 468,
+      "notes": 454,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Nick Moritz/Synths/Moon Piano.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1284,
+      "notes": 398,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "salamander",
+      "host": "salamander/Salamander Grand Piano",
+      "preset": "Salamander Grand Piano",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 165,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [
+    "Salamander Grand Piano, Alexander Holm, CC BY 3.0",
+    "Virtuosity Drums, Versilian Studios, CC0"
+  ],
+  "kit": "liquid",
+  "qa": {
+    "lufs": -10.3,
+    "truePeakDb": -4.8,
+    "subCorr": 0.999,
+    "stereoWidthHi": 0.43,
+    "pauses": 5,
+    "evolutionHz": 744.0,
+    "pass": true,
+    "issues": []
+  }
+}

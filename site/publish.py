@@ -34,13 +34,16 @@ PROTECTED_IDS = {
     "v3-06",
     "v3-07",
     "v3-08",
+}
+HIDDEN_IDS = {
+    "rave-4",
+    "v4-03",
     "v4-01",
     "v4-02",
     "v4-04",
     "v4-05",
     "v4-06",
 }
-HIDDEN_IDS = {"rave-4", "v4-03"}
 PLAYER_FIELDS = (
     "id",
     "collection",
