@@ -1,7 +1,9 @@
-"""Idempotent publisher for verified Rave R&D v4 MP3s.
+"""Data-driven catalog publisher for Keystone Sound Lab.
 
-Updates TRACKS, COLLECTIONS, COLLECTION_NAME, and the header track count
-without rewriting the feedback pipe, visualizers, or existing track IDs.
+The source of truth is site/catalog.json. A manifest can add, replace, or
+retire tracks; the publisher then writes TRACKS / COLLECTIONS into index.html
+without rewriting ratings, the voice-prompt recorder, visualizers, or the
+GitHub PR #1 live feedback pipe.
 """
 
 from __future__ import annotations
@@ -11,15 +13,19 @@ import json
 import os
 import re
 import shutil
-from typing import List
+from copy import deepcopy
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_PATH = os.path.join(REPO_ROOT, "index.html")
+CATALOG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "catalog.json")
+
+# Ratings are keyed by these ids. Keep them stable even when audio is replaced.
+LIKED_IDS = ("v3-01", "rave-3", "v3-02")
 PROTECTED_IDS = {
     "rave-1",
     "rave-2",
     "rave-3",
-    "rave-4",
     "v3-01",
     "v3-02",
     "v3-03",
@@ -28,7 +34,31 @@ PROTECTED_IDS = {
     "v3-06",
     "v3-07",
     "v3-08",
+    "v4-01",
+    "v4-02",
+    "v4-04",
+    "v4-05",
+    "v4-06",
 }
+HIDDEN_IDS = {"rave-4", "v4-03"}
+PLAYER_FIELDS = (
+    "id",
+    "collection",
+    "title",
+    "subtitle",
+    "asset",
+    "bpm",
+    "key",
+    "durationSec",
+    "lufs",
+    "theme",
+    "defaultEngine",
+    "sections",
+    "lyrics",
+    "credits",
+    "updated",
+    "clipStart",
+)
 FEEDBACK_HOOKS = [
     "keystone_feedback_v1",
     "ks-record-btn",
@@ -41,7 +71,83 @@ FEEDBACK_HOOKS = [
     "drawEclipse",
     "drawNebula",
     "drawScope",
+    "ks-prompt",
 ]
+
+
+def load_catalog(path: str = CATALOG_PATH) -> dict:
+    with open(path, encoding="utf-8") as fh:
+        catalog = json.load(fh)
+    if not isinstance(catalog, dict) or "tracks" not in catalog:
+        raise ValueError(f"Catalog must be an object with tracks: {path}")
+    return catalog
+
+
+def save_catalog(catalog: dict, path: str = CATALOG_PATH) -> None:
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(catalog, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def _track_map(catalog: dict) -> Dict[str, dict]:
+    return {t["id"]: t for t in catalog.get("tracks", [])}
+
+
+def _is_listed(track: dict) -> bool:
+    if track.get("listed") is False:
+        return False
+    status = str(track.get("status") or "published")
+    return status not in {"retired", "unpublished", "hidden"}
+
+
+def visible_tracks(catalog: dict) -> List[dict]:
+    featured = catalog.get("featuredCollection") or "v4"
+    listed = [t for t in catalog.get("tracks", []) if _is_listed(t)]
+    featured_tracks = [t for t in listed if _matches_collection(t, featured, catalog)]
+    rest = [t for t in listed if t not in featured_tracks]
+    return featured_tracks + rest
+
+
+def player_track(track: dict) -> dict:
+    out = {}
+    for key in PLAYER_FIELDS:
+        if key in track:
+            out[key] = track[key]
+    out.setdefault("lyrics", [])
+    out.setdefault("credits", [])
+    out.setdefault("updated", False)
+    return out
+
+
+def _matches_collection(track: dict, filt: str, catalog: Optional[dict] = None) -> bool:
+    if filt == "all":
+        return True
+    collections = (catalog or {}).get("collections") or []
+    spec = next((c for c in collections if c.get("id") == filt), None)
+    match = (spec or {}).get("match") or filt
+    collection = str(track.get("collection") or "")
+    if match == "all":
+        return True
+    if isinstance(match, str) and match.startswith("prefix:"):
+        return collection.startswith(match.split(":", 1)[1])
+    if filt == "v3":
+        return collection.startswith("v3_")
+    if filt == "v4":
+        return collection.startswith("v4")
+    return collection == match or collection == filt
+
+
+def collection_payload(catalog: dict, tracks: List[dict]) -> Tuple[list, dict]:
+    collections = []
+    for spec in catalog.get("collections") or []:
+        cid = spec["id"]
+        n = sum(1 for t in tracks if _matches_collection(t, cid, catalog))
+        label = spec.get("label") or cid
+        if spec.get("featured") and not str(label).lower().startswith("featured"):
+            label = "Featured: " + label
+        collections.append({"id": cid, "label": f"{label} ({n})"})
+    names = dict(catalog.get("collectionNames") or {})
+    return collections, names
 
 
 def _extract_tracks(html: str) -> list:
@@ -53,75 +159,56 @@ def _extract_tracks(html: str) -> list:
 
 def _replace_tracks(html: str, tracks: list) -> str:
     payload = json.dumps(tracks, ensure_ascii=False, separators=(",", ":"))
-    return re.sub(
+    updated, n = re.subn(
         r"const TRACKS = \[.*?\];\nconst ENGINES",
         "const TRACKS = " + payload + ";\nconst ENGINES",
         html,
         count=1,
         flags=re.S,
     )
+    if n != 1:
+        raise ValueError("Could not replace TRACKS array in index.html")
+    return updated
 
 
-def _collection_block(tracks: list) -> str:
-    n_all = len(tracks)
-    n_v4 = sum(1 for t in tracks if str(t.get("collection", "")).startswith("v4"))
-    n_v3 = sum(1 for t in tracks if str(t.get("collection", "")).startswith("v3_"))
-    n_rave = sum(1 for t in tracks if t.get("collection") == "rave")
-    n_bass = sum(1 for t in tracks if t.get("collection") == "v3_bass")
-    n_house = sum(1 for t in tracks if t.get("collection") == "v3_house")
-    n_dnb = sum(1 for t in tracks if t.get("collection") == "v3_dnb")
-    collections = [
-        {"id": "all", "label": f"All ({n_all})"},
-        {"id": "v4", "label": f"Featured: Rave R&D v4 ({n_v4})"},
-        {"id": "v3", "label": f"New: Bespoke v3 ({n_v3})"},
-        {"id": "rave", "label": f"Rave Swarm v1 ({n_rave})"},
-        {"id": "v3_bass", "label": f"FM, Comb & Brass Bass ({n_bass})"},
-        {"id": "v3_house", "label": f"UKG, Wavefolder & Prog ({n_house})"},
-        {"id": "v3_dnb", "label": f"Piano DnB & Raw Amen ({n_dnb})"},
-    ]
-    names = {
-        "v4_rave": "Rave R&D v4",
-        "rave": "Rave Swarm v1",
-        "v3_bass": "Keystone v3 · FM, Comb & Brass Bass",
-        "v3_house": "Keystone v3 · UKG, Wavefolder & Prog",
-        "v3_dnb": "Keystone v3 · Piano DnB & Raw Amen",
-    }
-    block = (
+def _collection_block(collections: list, names: dict) -> str:
+    return (
         "const COLLECTIONS = "
         + json.dumps(collections, ensure_ascii=False)
         + ";\nconst COLLECTION_NAME = "
         + json.dumps(names, ensure_ascii=False)
         + ";\n"
     )
-    return block
 
 
-def _replace_collections(html: str, tracks: list) -> str:
-    html = re.sub(
+def _replace_collections(html: str, catalog: dict, tracks: list) -> str:
+    collections, names = collection_payload(catalog, tracks)
+    html, n = re.subn(
         r"const COLLECTIONS = \[.*?\];\nconst COLLECTION_NAME = \{.*?\};\n",
-        _collection_block(tracks),
+        _collection_block(collections, names),
         html,
         count=1,
         flags=re.S,
     )
+    if n != 1:
+        raise ValueError("Could not replace COLLECTIONS in index.html")
     html = re.sub(
-        r'const inFilter = \(t, f\) => f === "all" \? true : f === "v3" \? t\.collection\.startsWith\("v3_"\) : t\.collection === f;',
+        r'const inFilter = \(t, f\) => .*?;',
         'const inFilter = (t, f) => f === "all" ? true : f === "v3" ? t.collection.startsWith("v3_") : f === "v4" ? t.collection.startsWith("v4") : t.collection === f;',
         html,
         count=1,
     )
-    n = len(tracks)
-    collections = len({t["collection"] for t in tracks})
-    repl = f"{n} full-length tracks \\xB7 {collections} collections \\xB7 5 real-time audio-reactive visualizers"
+    n_tracks = len(tracks)
+    n_collections = len({t["collection"] for t in tracks})
     html = re.sub(
         r"\d+ full-length tracks \\xB7 \d+ collections \\xB7 5 real-time audio-reactive visualizers",
-        lambda _m: repl,
+        lambda _m: f"{n_tracks} full-length tracks \\xB7 {n_collections} collections \\xB7 5 real-time audio-reactive visualizers",
         html,
         count=1,
     )
     html = re.sub(
         r"\d+ full-length tracks · \d+ collections · 5 real-time audio-reactive visualizers",
-        lambda _m: f"{n} full-length tracks · {collections} collections · 5 real-time audio-reactive visualizers",
+        lambda _m: f"{n_tracks} full-length tracks · {n_collections} collections · 5 real-time audio-reactive visualizers",
         html,
         count=1,
     )
@@ -143,111 +230,306 @@ def _sections_from_blueprint(item: dict) -> list:
 def track_from_manifest_item(item: dict, lufs: float, duration: float) -> dict:
     site = item.get("site") or {}
     filename = site.get("filename") or f"{item['id']}.mp3"
-    return {
-        "id": site.get("id") or item["id"],
-        "collection": site.get("collection") or "v4_rave",
-        "title": item["title"],
-        "subtitle": item.get("genre") or item.get("subtitle") or "Rave R&D v4",
-        "asset": f"./rave-rnd-v4/{filename}",
+    asset = site.get("asset") or item.get("asset") or f"./rave-rnd-v4/{filename}"
+    track = {
+        "id": site.get("id") or item.get("id"),
+        "collection": site.get("collection") or item.get("collection") or "v4_rave",
+        "title": item.get("title") or site.get("title"),
+        "subtitle": item.get("genre") or item.get("subtitle") or site.get("subtitle") or "Rave R&D v4",
+        "asset": asset,
         "bpm": item["bpm"],
         "key": item.get("key", ""),
         "durationSec": round(float(duration), 2),
         "lufs": round(float(lufs), 2),
-        "theme": site.get("theme") or {"primary": "#ffd166", "secondary": "#00f5d4", "bg": "#05050a"},
-        "defaultEngine": site.get("defaultEngine") or "tunnel",
-        "sections": _sections_from_blueprint(item),
-        "lyrics": [],
-        "credits": [],
+        "theme": site.get("theme") or item.get("theme") or {"primary": "#ffd166", "secondary": "#00f5d4", "bg": "#05050a"},
+        "defaultEngine": site.get("defaultEngine") or item.get("defaultEngine") or "tunnel",
+        "sections": item.get("siteSections") or item.get("playerSections") or _sections_from_blueprint(item),
+        "lyrics": item.get("lyrics") or [],
+        "credits": item.get("credits") or [],
+        "listed": True,
+        "status": "published",
+        "updated": bool(item.get("updated") or site.get("updated")),
     }
+    return track
 
 
-def verify_hooks(html: str) -> List[str]:
-    missing = [hook for hook in FEEDBACK_HOOKS if hook not in html]
-    for track_id in PROTECTED_IDS:
-        if f'"id":"{track_id}"' not in html and f'"id": "{track_id}"' not in html:
-            missing.append(f"track:{track_id}")
-    return missing
-
-
-def publish(manifest_path: str, dry_run: bool = False, index_path: str = INDEX_PATH) -> dict:
-    with open(manifest_path, encoding="utf-8") as fh:
-        manifest = json.load(fh)
-    if isinstance(manifest, dict) and "tracks" in manifest:
-        items = manifest["tracks"]
-        audio_dir = manifest.get("audioDir") or os.path.join(REPO_ROOT, "daw-tracks", "renders")
-    else:
-        items = manifest
-        audio_dir = os.path.join(os.path.dirname(os.path.abspath(manifest_path)), "..", "renders")
-        if not os.path.isdir(audio_dir):
-            audio_dir = os.path.join(REPO_ROOT, "daw-tracks", "renders")
-
-    html = open(index_path, encoding="utf-8").read()
-    existing = _extract_tracks(html)
-    existing_ids = {t["id"] for t in existing}
-    published = []
-    dest_dir = os.path.join(REPO_ROOT, "rave-rnd-v4")
-    if not dry_run:
-        os.makedirs(dest_dir, exist_ok=True)
-
-    new_tracks = []
-    for item in items:
-        site = item.get("site") or {}
-        filename = site.get("filename") or os.path.basename(item.get("mp3") or f"{item['id']}.mp3")
-        src = item.get("mp3") or os.path.join(audio_dir, filename)
-        if not os.path.isfile(src):
-            alt = os.path.join(REPO_ROOT, "rave-rnd-v4", filename)
-            src = alt if os.path.isfile(alt) else src
-        if not os.path.isfile(src):
-            raise FileNotFoundError(f"Verified MP3 missing for {item.get('id')}: {src}")
-        dest = os.path.join(dest_dir, filename)
-        if not dry_run:
-            shutil.copy2(src, dest)
+def _normalize_incoming_track(item: dict) -> dict:
+    if "site" in item or "genre" in item or "duration_sec" in item:
         lufs = item.get("lufs", -10.0)
         duration = item.get("duration_sec") or item.get("durationSec") or 0
         track = track_from_manifest_item(item, lufs=lufs, duration=duration)
-        new_tracks.append(track)
-        published.append({"id": track["id"], "src": src, "dest": dest})
+    else:
+        track = deepcopy(item)
+        track.setdefault("listed", True)
+        track.setdefault("status", "published")
+        track.setdefault("updated", False)
+        track.setdefault("lyrics", [])
+        track.setdefault("credits", [])
+    if not track.get("id"):
+        raise ValueError("Track is missing id")
+    return track
 
-    # Keep original catalog order, then append/replace v4 tracks by id.
-    by_id = {t["id"]: t for t in existing}
-    merged = [t for t in existing if not str(t.get("id", "")).startswith("v4-")]
-    for track in new_tracks:
-        by_id[track["id"]] = track
-        merged.append(track)
 
-    # Featured v4 tracks first in the catalog list so the new collection is immediately visible.
-    v4 = [t for t in merged if str(t.get("collection", "")).startswith("v4")]
-    rest = [t for t in merged if not str(t.get("collection", "")).startswith("v4")]
-    ordered = v4 + rest
+def _upsert_track(catalog: dict, incoming: dict, replace: bool = False) -> str:
+    tracks = catalog.setdefault("tracks", [])
+    by_id = _track_map(catalog)
+    tid = incoming["id"]
+    if tid in by_id:
+        current = by_id[tid]
+        merged = dict(current)
+        for key, value in incoming.items():
+            if value is not None:
+                merged[key] = value
+        # Keep the original id even when audio is replaced.
+        merged["id"] = tid
+        asset_changed = bool(incoming.get("asset") and incoming.get("asset") != current.get("asset"))
+        if incoming.get("updated") is True or asset_changed:
+            merged["updated"] = True
+            merged.pop("revisionPending", None)
+        elif "updated" in incoming:
+            merged["updated"] = bool(incoming.get("updated"))
+        for i, track in enumerate(tracks):
+            if track["id"] == tid:
+                tracks[i] = merged
+                break
+        return "replace"
+    tracks.append(incoming)
+    return "add"
 
-    html2 = _replace_tracks(html, ordered)
-    html2 = _replace_collections(html2, ordered)
-    missing = verify_hooks(html2)
+
+def retire_track(catalog: dict, track_id: str, reason: str = "") -> None:
+    track = _track_map(catalog).get(track_id)
+    if not track:
+        raise KeyError(f"Unknown track id: {track_id}")
+    track["listed"] = False
+    track["status"] = "retired"
+    if reason:
+        track["retiredReason"] = reason
+    retired = catalog.setdefault("retiredIds", [])
+    if track_id not in retired:
+        retired.append(track_id)
+
+
+def restore_track(catalog: dict, track_id: str) -> None:
+    track = _track_map(catalog).get(track_id)
+    if not track:
+        raise KeyError(f"Unknown track id: {track_id}")
+    track["listed"] = True
+    track["status"] = "published"
+    catalog["retiredIds"] = [i for i in catalog.get("retiredIds", []) if i != track_id]
+    catalog["unpublishedIds"] = [i for i in catalog.get("unpublishedIds", []) if i != track_id]
+
+
+def apply_ops(catalog: dict, ops: dict) -> Tuple[dict, dict]:
+    """Apply add / replace / retire / restore operations to a catalog copy."""
+    catalog = deepcopy(catalog)
+    summary = {"added": [], "replaced": [], "retired": [], "restored": [], "skipped": []}
+
+    for track_id in ops.get("retire") or []:
+        retire_track(catalog, track_id)
+        summary["retired"].append(track_id)
+    for track_id in ops.get("restore") or []:
+        restore_track(catalog, track_id)
+        summary["restored"].append(track_id)
+
+    for item in ops.get("replace") or []:
+        incoming = _normalize_incoming_track(item)
+        if incoming["id"] not in _track_map(catalog):
+            raise KeyError(f"Cannot replace missing track id: {incoming['id']}")
+        if incoming.get("updated") is None:
+            incoming["updated"] = True
+        _upsert_track(catalog, incoming, replace=True)
+        summary["replaced"].append(incoming["id"])
+
+    for item in ops.get("add") or []:
+        incoming = _normalize_incoming_track(item)
+        action = _upsert_track(catalog, incoming, replace=False)
+        summary["added" if action == "add" else "replaced"].append(incoming["id"])
+
+    return catalog, summary
+
+
+def _manifest_items(manifest: Any) -> Tuple[List[dict], Optional[str], dict]:
+    if isinstance(manifest, list):
+        return manifest, None, {}
+    if not isinstance(manifest, dict):
+        raise ValueError("Manifest must be a list or object")
+    ops = {
+        "add": list(manifest.get("add") or []),
+        "replace": list(manifest.get("replace") or []),
+        "retire": list(manifest.get("retire") or []),
+        "restore": list(manifest.get("restore") or []),
+    }
+    items = list(manifest.get("tracks") or [])
+    audio_dir = manifest.get("audioDir")
+    return items, audio_dir, ops
+
+
+def _hidden_ids(catalog: dict) -> set:
+    hidden = set(HIDDEN_IDS)
+    hidden.update(catalog.get("retiredIds") or [])
+    hidden.update(catalog.get("unpublishedIds") or [])
+    for track in catalog.get("tracks") or []:
+        if not _is_listed(track):
+            hidden.add(track["id"])
+    return hidden
+
+
+def verify_hooks(html: str, catalog: Optional[dict] = None) -> List[str]:
+    missing = [hook for hook in FEEDBACK_HOOKS if hook not in html]
+    visible = _extract_tracks(html)
+    visible_ids = {t["id"] for t in visible}
+    for track_id in PROTECTED_IDS:
+        if track_id not in visible_ids and f'"id":"{track_id}"' not in html and f'"id": "{track_id}"' not in html:
+            missing.append(f"track:{track_id}")
+    hidden = _hidden_ids(catalog) if catalog else set(HIDDEN_IDS)
+    for track_id in hidden:
+        if track_id in visible_ids:
+            missing.append(f"hidden-listed:{track_id}")
+    for track_id in LIKED_IDS:
+        if track_id not in visible_ids:
+            missing.append(f"liked:{track_id}")
+    return missing
+
+
+def render_index(html: str, catalog: dict) -> str:
+    tracks = [player_track(t) for t in visible_tracks(catalog)]
+    html = _replace_tracks(html, tracks)
+    html = _replace_collections(html, catalog, tracks)
+    return html
+
+
+def _resolve_audio(item: dict, audio_dir: Optional[str], manifest_path: str) -> Tuple[str, str]:
+    site = item.get("site") or {}
+    filename = site.get("filename") or os.path.basename(item.get("mp3") or item.get("asset") or f"{item['id']}.mp3")
+    candidates = []
+    if item.get("mp3"):
+        mp3 = item["mp3"]
+        candidates.append(mp3 if os.path.isabs(mp3) else os.path.join(REPO_ROOT, mp3))
+        candidates.append(mp3)
+    if audio_dir:
+        base = audio_dir if os.path.isabs(audio_dir) else os.path.join(REPO_ROOT, audio_dir)
+        candidates.append(os.path.join(base, filename))
+    candidates.append(os.path.join(os.path.dirname(os.path.abspath(manifest_path)), filename))
+    candidates.append(os.path.join(REPO_ROOT, "rave-rnd-v4", filename))
+    src = next((c for c in candidates if c and os.path.isfile(c)), candidates[0] if candidates else filename)
+    return src, filename
+
+
+def publish(
+    manifest_path: Optional[str] = None,
+    dry_run: bool = False,
+    index_path: str = INDEX_PATH,
+    catalog_path: str = CATALOG_PATH,
+) -> dict:
+    catalog = load_catalog(catalog_path)
+    html = open(index_path, encoding="utf-8").read()
+    existing = _extract_tracks(html)
+    published = []
+    ops_summary = {"added": [], "replaced": [], "retired": [], "restored": [], "skipped": []}
+    dest_dir = os.path.join(REPO_ROOT, "rave-rnd-v4")
+
+    if manifest_path:
+        with open(manifest_path, encoding="utf-8") as fh:
+            manifest = json.load(fh)
+        items, audio_dir, ops = _manifest_items(manifest)
+        if any(ops.values()):
+            catalog, ops_summary = apply_ops(catalog, ops)
+        hidden = _hidden_ids(catalog)
+        if items and not dry_run:
+            os.makedirs(dest_dir, exist_ok=True)
+        for item in items:
+            incoming = _normalize_incoming_track(item)
+            tid = incoming["id"]
+            src, filename = _resolve_audio(item, audio_dir, manifest_path)
+            dest = os.path.join(dest_dir, filename)
+            if os.path.isfile(src) and not dry_run and os.path.abspath(src) != os.path.abspath(dest):
+                shutil.copy2(src, dest)
+            published.append({"id": tid, "src": src, "dest": dest})
+            if tid in hidden or incoming.get("listed") is False or incoming.get("status") in {"retired", "unpublished"}:
+                # Keep catalog metadata, but do not list unpublished/retired tracks.
+                if tid in _track_map(catalog):
+                    current = _track_map(catalog)[tid]
+                    current["listed"] = False
+                    if current.get("status") not in {"retired", "unpublished"}:
+                        current["status"] = "unpublished" if tid in (catalog.get("unpublishedIds") or []) else "retired"
+                ops_summary["skipped"].append(tid)
+                continue
+            if not os.path.isfile(src) and not os.path.isfile(os.path.join(REPO_ROOT, incoming.get("asset", "").lstrip("./"))):
+                # Allow catalog-only metadata updates when audio already lives in the repo.
+                asset_path = os.path.join(REPO_ROOT, str(incoming.get("asset") or "").lstrip("./"))
+                if not os.path.isfile(asset_path):
+                    raise FileNotFoundError(f"Verified MP3 missing for {tid}: {src}")
+            action = _upsert_track(catalog, incoming, replace=tid in _track_map(catalog))
+            ops_summary["added" if action == "add" else "replaced"].append(tid)
+
+    # Enforce hide lists even if a manifest tried to republish them.
+    hidden = _hidden_ids(catalog)
+    for track in catalog.get("tracks") or []:
+        if track["id"] in hidden:
+            track["listed"] = False
+            if track["id"] in (catalog.get("retiredIds") or []) or track["id"] == "rave-4":
+                track["status"] = "retired"
+            elif track.get("status") != "retired":
+                track["status"] = track.get("status") or "unpublished"
+
+    html2 = render_index(html, catalog)
+    missing = verify_hooks(html2, catalog)
     if missing:
         raise RuntimeError(f"Publish would break required hooks/IDs: {missing}")
+    visible_ids = {t["id"] for t in visible_tracks(catalog)}
     for pid in PROTECTED_IDS:
-        if pid not in {t["id"] for t in ordered}:
+        if pid not in visible_ids:
             raise RuntimeError(f"Protected track id lost: {pid}")
+    for hid in hidden:
+        if hid in visible_ids:
+            raise RuntimeError(f"Hidden track id leaked into catalog: {hid}")
+
     if not dry_run:
         with open(index_path, "w", encoding="utf-8") as fh:
             fh.write(html2)
+        if manifest_path or os.path.abspath(catalog_path) == os.path.abspath(CATALOG_PATH):
+            save_catalog(catalog, catalog_path)
+
     return {
         "dryRun": dry_run,
         "published": published,
-        "trackCount": len(ordered),
+        "trackCount": len(visible_tracks(catalog)),
+        "visibleIds": [t["id"] for t in visible_tracks(catalog)],
+        "hiddenIds": sorted(hidden),
         "protectedIds": sorted(PROTECTED_IDS),
+        "likedIds": list(LIKED_IDS),
         "hooksOk": True,
-        "existingBefore": len(existing_ids),
+        "existingBefore": len(existing),
+        "ops": ops_summary,
+        "featuredCollection": catalog.get("featuredCollection") or "v4",
     }
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Publish verified Keystone v4 tracks")
-    parser.add_argument("manifest")
+    parser = argparse.ArgumentParser(description="Publish the Keystone Sound Lab catalog from site/catalog.json")
+    parser.add_argument("manifest", nargs="?", default=None, help="Optional publish or ops manifest")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--index", default=INDEX_PATH)
+    parser.add_argument("--catalog", default=CATALOG_PATH)
+    parser.add_argument("--retire", action="append", default=[], help="Retire a track id without listing it")
+    parser.add_argument("--restore", action="append", default=[], help="Restore a retired track id")
     args = parser.parse_args(argv)
-    result = publish(args.manifest, dry_run=args.dry_run, index_path=args.index)
+
+    if args.retire or args.restore:
+        catalog = load_catalog(args.catalog)
+        catalog, _summary = apply_ops(catalog, {"retire": args.retire, "restore": args.restore})
+        if not args.dry_run:
+            save_catalog(catalog, args.catalog)
+        # Render from the updated in-memory catalog by writing a temp catalog if dry-run.
+        if args.dry_run:
+            result = publish(None, dry_run=True, index_path=args.index, catalog_path=args.catalog)
+        else:
+            result = publish(None, dry_run=False, index_path=args.index, catalog_path=args.catalog)
+        print(json.dumps(result, indent=2))
+        return 0
+
+    result = publish(args.manifest, dry_run=args.dry_run, index_path=args.index, catalog_path=args.catalog)
     print(json.dumps(result, indent=2))
     return 0
 
