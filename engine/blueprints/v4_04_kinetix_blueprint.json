@@ -1,0 +1,140 @@
+{
+  "id": "v4_04_kinetix",
+  "title": "Kinetix",
+  "genre": "Peak-Hour Melodic Tech House",
+  "bpm": 128,
+  "key": "A dorian",
+  "structure_archetype": "Instant DJ Groove \u2192 Evolving FM Bass \u2192 2-Beat Drum-Out Solo Bass Pocket \u2192 Main Festival Groove \u2192 Filter-Sweep Break \u2192 1-Bar Dead Silence \u2192 Stacked Stab Peak",
+  "total_bars": 92,
+  "duration_sec": 172.5,
+  "recommended_engines": [
+    "Dexed (4-Op FM Melodic Bass + Organ/Brass Stabs)",
+    "Surge XT (Sub + Juno Pad)",
+    "909/Latin Perc Kit"
+  ],
+  "vocal_rule": "100% pure instrumental",
+  "motifs_count": 4,
+  "pauses": [
+    {
+      "name": "two_beat_drum_out_pocket",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.938,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "groove_mid_cut",
+      "start_bar": 31,
+      "start_beat": 126.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.703,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "one_bar_dead_silence",
+      "start_bar": 55,
+      "start_beat": 220.0,
+      "dur_beats": 4.0,
+      "dur_sec": 1.875,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "peak_bar16_pocket",
+      "start_bar": 71,
+      "start_beat": 286.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.703,
+      "style": "mid_drop_pocket"
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v4_04_kinetix.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 1265,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 428,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 428,
+      "cc_events": 1970
+    },
+    "chords_pad": {
+      "notes": 189,
+      "cc_events": 0
+    },
+    "lead_melody": {
+      "notes": 390,
+      "cc_events": 2162
+    },
+    "counter_melody": {
+      "notes": 130,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "instant_dj_groove",
+      "bars": 16,
+      "energy": 0.78,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "main_festival_groove",
+      "bars": 24,
+      "energy": 0.94,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "filter_sweep_breakdown",
+      "bars": 16,
+      "energy": 0.46,
+      "motif": "B",
+      "prog": "peak",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "stacked_stab_peak",
+      "bars": 28,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "peak",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "dj_mix_outro",
+      "bars": 8,
+      "energy": 0.55,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}

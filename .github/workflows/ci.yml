@@ -15,7 +15,9 @@ jobs:
       - name: Install system audio engines
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm csound supercollider
+          sudo apt-get install -y ffmpeg fluidsynth fluid-soundfont-gm csound supercollider sox rubberband-cli
+      - name: Bootstrap real synth engines
+        run: bash engine/bootstrap_linux.sh
       - name: Install Python deps
         run: pip install -r requirements.txt
       - name: Run test suite

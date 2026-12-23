@@ -31,6 +31,9 @@ RIG_TILT = {
     "tech_house": [("peak", 140, 1.4), ("peak", 900, 2.2), ("air", 9000, -1.2)],
     "hyper_trance": [("peak", 400, -1.8), ("peak", 3500, 2.0), ("air", 7500, 3.4)],
     "jungle_reese": [("peak", 90, 2.0), ("peak", 700, 1.5), ("air", 5000, -1.6)],
+    "piano_liquid_dnb": [("peak", 2800, 2.8), ("air", 7000, 2.2), ("peak", 180, -1.4)],
+    "fm_cyberfunk_slap": [("peak", 900, 3.0), ("peak", 2200, 2.2), ("air", 8000, -1.5)],
+    "hyper_trance_festival": [("peak", 400, -1.8), ("peak", 3500, 2.0), ("air", 7500, 3.4)],
 }
 
 

@@ -1,0 +1,80 @@
+{
+  "id": "v4_02_warehouse_909",
+  "title": "Warehouse 909",
+  "rig": "acid_techno",
+  "note": "",
+  "bpm": 144.0,
+  "duration_sec": 166.67,
+  "wav": "/workspace/engine/masters/02_warehouse_909_acid_techno.wav",
+  "mp3": "/workspace/engine/masters/02_warehouse_909_acid_techno.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1464,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Cybersoda/Leads/Simple 808.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 500,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Everybody Needs A 303, Really.fxp",
+      "gm_program": null,
+      "cc_events": 2202,
+      "notes": 500,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Inigo Kennedy/Atmospheres/Alone.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 144,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Luna/Leads/JP8K Supersaw.fxp",
+      "gm_program": null,
+      "cc_events": 2350,
+      "notes": 387,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Cybersoda/Basses/Acid Bassline 1.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 111,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -8.8,
+    "truePeakDb": -2.5,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.42,
+    "pauses": 4,
+    "evolutionHz": 352.0,
+    "pass": true,
+    "issues": []
+  },
+  "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+}

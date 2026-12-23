@@ -1,0 +1,80 @@
+{
+  "id": "v4_03_prism_collapse",
+  "title": "Prism Collapse",
+  "rig": "hyper_trance_festival",
+  "note": "Blueprint genre was color-bass; Luke rated alien color-bass/riddim 1 star, so this stem map is hyper-trance festival with piano, supersaw, and trance bass. No growl, comb, or wobble presets.",
+  "bpm": 150.0,
+  "duration_sec": 147.2,
+  "wav": "/workspace/engine/masters/03_prism_collapse_hyper_trance.wav",
+  "mp3": "/workspace/engine/masters/03_prism_collapse_hyper_trance.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 686,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/A.Liv/Basses/Bonsai 808.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 292,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp",
+      "gm_program": null,
+      "cc_events": 1954,
+      "notes": 292,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Acoustic Grand Piano",
+      "gm_program": 0,
+      "cc_events": 0,
+      "notes": 198,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp",
+      "gm_program": null,
+      "cc_events": 2162,
+      "notes": 396,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Argitoth/Leads/Trance Lead 1.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 118,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -4.7,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.39,
+    "pauses": 3,
+    "evolutionHz": 425.0,
+    "pass": true,
+    "issues": []
+  },
+  "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+}

@@ -1,0 +1,127 @@
+"""Showcase renderer that requires real engines and writes a stem manifest."""
+
+from __future__ import annotations
+
+import json
+import os
+
+import numpy as np
+
+from engine.fluid_host import render_fluid_stem
+from engine.master import encode_mp3, finalize_club_master, force_mono_sub, measure_lufs_tp, true_peak_limit, write_wav
+from engine.midi_io import parse_smf, song_by_name
+from engine.odin_host import render_odin_stem
+from engine.render import apply_pauses, load_blueprint
+from engine.tone import apply_rig_tone
+from engine.showcase_maps import SHOWCASE
+from engine.surge_host import render_surge_stem
+
+SR = 48000
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BLUEPRINT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blueprints")
+MASTER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "masters")
+
+GAINS = {
+    "drums": 0.95,
+    "sub_bass": 0.90,
+    "melodic_bass": 0.78,
+    "chords_pad": 0.55,
+    "lead_melody": 0.62,
+    "counter_melody": 0.42,
+}
+
+
+def _fit(stereo: np.ndarray, n: int) -> np.ndarray:
+    if len(stereo) == n:
+        return stereo
+    if len(stereo) > n:
+        return stereo[:n]
+    pad = np.zeros((n - len(stereo), 2), dtype=np.float32)
+    return np.concatenate([stereo, pad], axis=0)
+
+
+def render_showcase_track(track_id: str, out_dir: str = MASTER_DIR, preview_sec: float | None = None) -> dict:
+    spec = SHOWCASE[track_id]
+    blueprint_json = os.path.join(BLUEPRINT_DIR, f"{track_id}_blueprint.json")
+    blueprint = load_blueprint(blueprint_json)
+    midi_path = os.path.join(BLUEPRINT_DIR, f"{track_id}.mid")
+    song = parse_smf(midi_path)
+    tracks = song_by_name(song)
+    bpm = float(blueprint["bpm"])
+    duration = float(blueprint["duration_sec"])
+    if preview_sec:
+        duration = min(duration, float(preview_sec))
+    n = int(round(duration * SR))
+
+    stems = {}
+    manifest_stems = {}
+    for stem_name, mapping in spec["stems"].items():
+        track = tracks[stem_name]
+        engine = mapping["engine"]
+        if engine == "fluidsynth":
+            audio = render_fluid_stem(
+                track.notes,
+                bpm,
+                duration,
+                sr=SR,
+                program=mapping.get("gm_program"),
+                drums=bool(mapping.get("drums")),
+            )
+            host = "fluidsynth"
+        elif engine == "surge_xt":
+            audio = render_surge_stem(mapping["preset"], track.notes, track.ccs, duration, bpm, sr=SR)
+            host = "surgepy/Surge XT"
+        elif engine == "odin2":
+            audio = render_odin_stem(track.notes, duration, bpm, sr=SR)
+            host = "pedalboard/Odin2.vst3"
+        else:
+            raise RuntimeError(f"Unsupported showcase engine {engine}")
+        audible_notes = [
+            note for note in track.notes if note.beat * 60.0 / bpm < duration and (note.beat + note.dur) > 0
+        ]
+        if float(np.max(np.abs(audio))) < 1e-5 and audible_notes:
+            raise RuntimeError(f"{track_id} stem {stem_name} rendered silent on {host}")
+        stems[stem_name] = _fit(audio, n) * GAINS[stem_name]
+        manifest_stems[stem_name] = {
+            "engine": engine,
+            "host": host,
+            "preset": mapping.get("preset"),
+            "gm_program": mapping.get("gm_program"),
+            "cc_events": len(track.ccs),
+            "notes": len(track.notes),
+            "fallback_dsp": False,
+        }
+
+    mix = sum(stems.values())
+    mix = apply_rig_tone(mix.astype(np.float32), SR, spec["rig"])
+    pauses = [p for p in blueprint.get("pauses", []) if float(p["start_beat"]) * 60.0 / bpm < duration]
+    mix = apply_pauses(mix.astype(np.float32), pauses, SR, bpm)
+    mix = finalize_club_master(mix, SR)
+    os.makedirs(out_dir, exist_ok=True)
+    wav = os.path.join(out_dir, spec["filename"].replace(".mp3", ".wav"))
+    mp3 = os.path.join(out_dir, spec["filename"])
+    write_wav(wav, mix, SR)
+    lufs, tp = measure_lufs_tp(wav)
+    if lufs is not None and lufs < -10.3:
+        mix = mix * (10 ** ((-9.9 - lufs) / 20.0))
+        mix = true_peak_limit(mix, -1.05)
+        mix = force_mono_sub(mix, SR, 140.0)
+        write_wav(wav, mix, SR)
+    encode_mp3(wav, mp3)
+    result = {
+        "id": track_id,
+        "title": spec["title"],
+        "rig": spec["rig"],
+        "note": spec.get("note", ""),
+        "bpm": bpm,
+        "duration_sec": duration,
+        "wav": wav,
+        "mp3": mp3,
+        "pauses_applied": len(pauses),
+        "stems": manifest_stems,
+        "fallback_dsp": False,
+        "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+    }
+    with open(os.path.join(out_dir, spec["filename"].replace(".mp3", "_manifest.json")), "w", encoding="utf-8") as fh:
+        json.dump(result, fh, indent=2)
+    return result
