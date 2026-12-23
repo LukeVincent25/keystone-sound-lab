@@ -18,6 +18,16 @@ from engine.render import apply_pauses, load_blueprint
 from engine.tone import apply_rig_tone
 from engine.showcase_maps import SHOWCASE
 from engine.surge_host import render_surge_stem
+from engine.v5_arrange import (
+    BREAKDOWN_DROP_WINDOWS,
+    SOLAR_FLARE_ID,
+    apply_arrangement,
+    apply_solar_drop_motion,
+    apply_solar_mix_drop_motion,
+    deepen_breakdown_if_needed,
+    lift_strips_toward_gap,
+    remap_solar_flare_ccs,
+)
 
 SR = 48000
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -82,6 +92,10 @@ def render_showcase_track(
         track = tracks[stem_name]
         engine = mapping["engine"]
         loaded_voice = None
+        ccs = list(track.ccs)
+        if track_id == SOLAR_FLARE_ID:
+            channel = track.notes[0].channel if track.notes else 0
+            ccs = remap_solar_flare_ccs(stem_name, ccs, channel)
         if engine == "kit":
             audio = render_kit_drums(
                 track.notes,
@@ -103,7 +117,7 @@ def render_showcase_track(
                 mapping["cart"],
                 mapping["voice"],
                 track.notes,
-                track.ccs,
+                ccs,
                 duration,
                 bpm,
                 sr=SR,
@@ -122,10 +136,25 @@ def render_showcase_track(
             )
             host = "fluidsynth"
         elif engine == "surge_xt":
-            audio = render_surge_stem(mapping["preset"], track.notes, track.ccs, duration, bpm, sr=SR)
+            audio = render_surge_stem(
+                mapping["preset"],
+                track.notes,
+                ccs,
+                duration,
+                bpm,
+                sr=SR,
+                full_cutoff=track_id == SOLAR_FLARE_ID and stem_name in {"lead_melody", "chords_pad"},
+            )
             host = "surgepy/Surge XT"
         elif engine == "odin2":
-            audio = render_odin_stem(track.notes, duration, bpm, sr=SR)
+            audio = render_odin_stem(
+                track.notes,
+                duration,
+                bpm,
+                sr=SR,
+                ccs=ccs,
+                patch=mapping.get("patch"),
+            )
             host = "pedalboard/Odin2.vst3"
         else:
             raise RuntimeError(f"Unsupported showcase engine {engine}")
@@ -134,24 +163,41 @@ def render_showcase_track(
         ]
         if float(np.max(np.abs(audio))) < 1e-5 and audible_notes:
             raise RuntimeError(f"{track_id} stem {stem_name} rendered silent on {host}")
-        stems[stem_name] = _fit(audio, n) * GAINS[stem_name]
+        audio = _fit(audio, n)
+        if track_id == SOLAR_FLARE_ID:
+            audio = apply_solar_drop_motion(stem_name, audio, ccs, bpm, SR)
+        stems[stem_name] = audio * GAINS[stem_name]
         manifest_stems[stem_name] = {
             "engine": engine,
             "host": host,
             "preset": loaded_voice or mapping.get("preset"),
             "gm_program": mapping.get("gm_program"),
             "cart": mapping.get("cart"),
-            "cc_events": len(track.ccs),
+            "cc_events": len(ccs),
             "notes": len(track.notes),
             "fallback_dsp": False,
         }
 
+    stems = apply_arrangement(track_id, stems, bpm, SR)
     mix = sum(stems.values())
     mix = apply_rig_tone(mix.astype(np.float32), SR, spec["rig"])
     mix = _tame_ultrasonics(mix, SR)
+    if track_id == SOLAR_FLARE_ID:
+        mix = apply_solar_mix_drop_motion(mix, bpm, SR)
     pauses = [p for p in blueprint.get("pauses", []) if float(p["start_beat"]) * 60.0 / bpm < duration]
     mix = apply_pauses(mix.astype(np.float32), pauses, SR, bpm)
+    if track_id in BREAKDOWN_DROP_WINDOWS:
+        mix = lift_strips_toward_gap(mix, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
+        mix = deepen_breakdown_if_needed(mix, track_id, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
     mix = finalize_club_master(mix, SR)
+    if track_id in BREAKDOWN_DROP_WINDOWS:
+        mix = lift_strips_toward_gap(mix, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
+        mix = deepen_breakdown_if_needed(mix, track_id, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
+        mix = finalize_club_master(mix, SR)
+        mix = lift_strips_toward_gap(mix, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
+        mix = deepen_breakdown_if_needed(mix, track_id, bpm, SR, BREAKDOWN_DROP_WINDOWS[track_id])
+        mix = true_peak_limit(mix, -1.05)
+        mix = force_mono_sub(mix, SR, 140.0)
     os.makedirs(out_dir, exist_ok=True)
     wav = os.path.join(out_dir, spec["filename"].replace(".mp3", ".wav"))
     mp3 = os.path.join(out_dir, spec["filename"])

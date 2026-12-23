@@ -26,11 +26,13 @@ FEEDBACK_KEYS = (
     "keystone_gh_token_v1",
     "keystone_live_sync_v1",
 )
-VISIBLE_NEW = ("v5-01", "v5-03", "v5-04", "v5-06", "v5-07", "v5-08", "v5-09")
+VISIBLE_NEW = ("v5-01", "v5-02", "v5-03", "v5-04", "v5-05", "v5-06", "v5-07", "v5-08", "v5-09")
 LANE_TAGS = {
     "v5-01": ("cyber-funk", "v3-01"),
+    "v5-02": ("cyber-funk", "v3-01"),
     "v5-03": ("cyber-funk", "v3-01"),
     "v5-04": ("hyper-trance", "rave-3"),
+    "v5-05": ("hyper-trance", "rave-3"),
     "v5-06": ("hyper-trance", "rave-3"),
     "v5-07": ("piano-liquid-dnb", "v3-02"),
     "v5-08": ("piano-liquid-dnb", "v3-02"),
@@ -53,12 +55,48 @@ def _listed(html=None):
     return [t for t in _tracks(html) if not t.get("archived")]
 
 
+# Original Volt Funk Protocol bytes from main, used when CI has no origin/main ref.
+ORIGINAL_VOLT_FUNK_SHA256 = "fcced95d009c389d324e65eff8aec16990ac9f3d214d005848ae53ec28440535"
+ORIGINAL_VOLT_FUNK_PATH = "keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+
+
 def _sha256(path):
     digest = hashlib.sha256()
     with open(path, "rb") as fh:
         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _git_show_bytes(ref_path):
+    try:
+        return subprocess.check_output(
+            ["git", "show", ref_path],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return None
+
+
+def _main_original_volt_funk_bytes():
+    """Return main's original Volt Funk MP3 without requiring a checked-out origin/main."""
+    for ref in ("origin/main", "main"):
+        data = _git_show_bytes(f"{ref}:{ORIGINAL_VOLT_FUNK_PATH}")
+        if data:
+            return data
+    subprocess.run(
+        ["git", "fetch", "--depth=1", "origin", "main"],
+        cwd=ROOT,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    for ref in ("origin/main", "FETCH_HEAD"):
+        data = _git_show_bytes(f"{ref}:{ORIGINAL_VOLT_FUNK_PATH}")
+        if data:
+            return data
+    return None
 
 
 def test_index_keeps_feedback_visualizer_and_legacy_ids():
@@ -111,21 +149,50 @@ def test_archive_hides_one_star_lanes_but_keeps_ids_and_audio():
     assert "t.archived" in html
 
 
-def test_held_v5_tracks_keep_audio_and_ids_but_are_not_listed():
+def test_rebuilt_v5_tracks_are_listed_under_revision_filenames():
     catalog = json.load(open(os.path.join(ROOT, "site", "catalog.json"), encoding="utf-8"))
     catalog_ids = {t["id"] for t in catalog["tracks"]}
     listed_ids = {t["id"] for t in _listed()}
-    player_ids = {t["id"] for t in _tracks()}
-    for track_id, filename in (
-        ("v5-02", "v5-showcase/v5-02_static_groove.mp3"),
-        ("v5-05", "v5-showcase/v5-05_solar_flare.mp3"),
-    ):
+    player = {t["id"]: t for t in _tracks()}
+    expected = {
+        "v5-02": (
+            "v5-showcase/v5-02_static_groove_r2.mp3",
+            "v5-showcase/v5-02_static_groove.mp3",
+            "cyber-funk",
+            "v3-01",
+        ),
+        "v5-05": (
+            "v5-showcase/v5-05_solar_flare_r2.mp3",
+            "v5-showcase/v5-05_solar_flare.mp3",
+            "hyper-trance",
+            "rave-3",
+        ),
+    }
+    for track_id, (asset, previous, lane, inspired) in expected.items():
         assert track_id in catalog_ids
-        assert track_id not in listed_ids
-        assert track_id not in player_ids
-        held = next(t for t in catalog["tracks"] if t["id"] == track_id)
-        assert held["listed"] is False
-        assert os.path.isfile(os.path.join(ROOT, filename))
+        assert track_id in listed_ids
+        assert track_id in player
+        published = next(t for t in catalog["tracks"] if t["id"] == track_id)
+        assert published["listed"] is True
+        assert published["status"] == "published"
+        assert published["isNew"] is True
+        assert published["asset"].endswith(asset.split("/", 1)[1])
+        assert "revision" not in published
+        assert "previousAsset" not in published
+        assert published["lane"] == lane
+        assert published["inspiredBy"] == inspired
+        assert player[track_id]["isNew"] is True
+        assert player[track_id]["asset"].endswith(asset.split("/", 1)[1])
+        assert "revision" not in player[track_id]
+        assert "previousAsset" not in player[track_id]
+        assert os.path.isfile(os.path.join(ROOT, asset))
+        assert os.path.isfile(os.path.join(ROOT, previous))
+        assert _sha256(os.path.join(ROOT, asset)) != _sha256(os.path.join(ROOT, previous))
+    volt = next(t for t in catalog["tracks"] if t["id"] == "v3-01")
+    assert "inspiredBy" not in volt
+    assert "inspiredBy" not in player["v3-01"]
+    assert volt["revision"] == 2
+    assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
 
 
 def test_new_section_metadata_and_pauses_are_wired():
@@ -160,12 +227,11 @@ def test_new_section_metadata_and_pauses_are_wired():
     assert volt["asset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
     assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
     assert os.path.isfile(os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3"))
-    original = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk.mp3")
-    main_bytes = subprocess.check_output(
-        ["git", "show", "origin/main:keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"],
-        cwd=ROOT,
-    )
-    assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
+    original = os.path.join(ROOT, ORIGINAL_VOLT_FUNK_PATH)
+    assert _sha256(original) == ORIGINAL_VOLT_FUNK_SHA256
+    main_bytes = _main_original_volt_funk_bytes()
+    if main_bytes is not None:
+        assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
     revised = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
     assert _sha256(revised) != _sha256(original)
 
@@ -332,8 +398,17 @@ def test_publish_writes_optional_metadata_and_keeps_protected_hooks(tmp_path):
     assert tracks["v5-01"]["previousAsset"].endswith("v5-01_chrome_slap.mp3")
     assert tracks["rave-4"]["archived"] is True
     assert tracks["v4-03"]["archived"] is True
-    assert "v5-02" not in tracks
-    assert "v5-05" not in tracks
+    assert tracks["v5-02"]["asset"].endswith("v5-02_static_groove_r2.mp3")
+    assert tracks["v5-05"]["asset"].endswith("v5-05_solar_flare_r2.mp3")
+    assert tracks["v5-02"]["isNew"] is True
+    assert tracks["v5-05"]["isNew"] is True
+    assert "revision" not in tracks["v5-02"]
+    assert "previousAsset" not in tracks["v5-02"]
+    assert "revision" not in tracks["v5-05"]
+    assert "previousAsset" not in tracks["v5-05"]
+    assert "inspiredBy" not in tracks["v3-01"]
+    assert tracks["v3-01"]["revision"] == 2
+    assert tracks["v3-01"]["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
     missing = verify_hooks(html)
     assert missing == []
     for key in FEEDBACK_KEYS:

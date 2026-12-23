@@ -7,7 +7,7 @@
   "genre": "Gated Trance Lead \u00d7 Rolling Offbeat Bass",
   "bpm": 148,
   "key": "A minor",
-  "structure_archetype": "Rolling groove \u2192 Long euphoric breakdown \u2192 Reverse-swell into silence \u2192 Final drop",
+  "structure_archetype": "Rolling groove without lead \u2192 Lead drop \u2192 Drumless bass-free breakdown \u2192 Reverse-swell into silence \u2192 Final drop",
   "total_bars": 80,
   "duration_sec": 129.73,
   "recommended_engines": [
@@ -18,9 +18,9 @@
   "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
   "motifs_count": 4,
   "repetition": {
-    "active_2bar_bass_phrases": 40,
-    "unique_2bar_bass_phrases": 36,
-    "unique_ratio": 0.9,
+    "active_2bar_bass_phrases": 28,
+    "unique_2bar_bass_phrases": 24,
+    "unique_ratio": 0.86,
     "longest_identical_run": 1
   },
   "pauses": [
@@ -65,27 +65,27 @@
       "endSec": 90.81
     }
   ],
-  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_05_solar_flare.mid",
+  "midi_file": "theory/v5/v5_05_solar_flare.mid",
   "track_stats": {
     "drums": {
-      "notes": 871,
+      "notes": 777,
       "cc_events": 0
     },
     "sub_bass": {
-      "notes": 508,
+      "notes": 462,
       "cc_events": 0
     },
     "melodic_bass": {
-      "notes": 508,
-      "cc_events": 1484
+      "notes": 462,
+      "cc_events": 1292
     },
     "chords_pad": {
       "notes": 474,
       "cc_events": 360
     },
     "lead_melody": {
-      "notes": 347,
-      "cc_events": 1072
+      "notes": 249,
+      "cc_events": 864
     },
     "counter_melody": {
       "notes": 128,
@@ -126,7 +126,7 @@
       ]
     },
     {
-      "name": "long_euphoric_breakdown",
+      "name": "sparse_euphoric_breakdown",
       "start_bar": 32,
       "bars": 24,
       "start_sec": 51.89,
@@ -166,7 +166,7 @@
       "start_sec": 116.76,
       "end_sec": 129.73,
       "motif": "B",
-      "drum_mode": "trance_drive",
+      "drum_mode": "trance_break",
       "key": "A natural_minor",
       "evolution": [
         "state",

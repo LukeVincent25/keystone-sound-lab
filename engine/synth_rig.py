@@ -129,3 +129,9 @@ def odin2_vst3_path() -> str:
     if not path:
         raise FileNotFoundError("Odin2.vst3 not found")
     return path
+
+
+def load_odin2_patch(plugin, base_raw_state: bytes, odin_path: str) -> bool:
+    from engine.odin_patch import load_odin2_patch as _load
+
+    return _load(plugin, base_raw_state, odin_path)

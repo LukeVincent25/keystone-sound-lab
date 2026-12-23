@@ -5,8 +5,8 @@
   "note": "",
   "bpm": 104.0,
   "duration_sec": 120.0,
-  "wav": "engine/masters/v5/v5-02_static_groove.wav",
-  "mp3": "engine/masters/v5/v5-02_static_groove.mp3",
+  "wav": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-02_static_groove.wav",
+  "mp3": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-02_static_groove.mp3",
   "pauses_applied": 5,
   "stems": {
     "drums": {
@@ -16,7 +16,7 @@
       "gm_program": null,
       "cart": null,
       "cc_events": 0,
-      "notes": 538,
+      "notes": 421,
       "fallback_dsp": false
     },
     "sub_bass": {
@@ -26,17 +26,17 @@
       "gm_program": null,
       "cart": null,
       "cc_events": 0,
-      "notes": 264,
+      "notes": 256,
       "fallback_dsp": false
     },
     "melodic_bass": {
       "engine": "odin2",
       "host": "pedalboard/Odin2.vst3",
-      "preset": "Odin2 PM-style funk bass, formant off",
+      "preset": "Bass/PM Bass [XR].odin",
       "gm_program": null,
       "cart": null,
-      "cc_events": 818,
-      "notes": 264,
+      "cc_events": 786,
+      "notes": 256,
       "fallback_dsp": false
     },
     "chords_pad": {
@@ -55,8 +55,8 @@
       "preset": "patches_factory/Leads/Rundfunk Funk.fxp",
       "gm_program": null,
       "cart": null,
-      "cc_events": 710,
-      "notes": 230,
+      "cc_events": 638,
+      "notes": 197,
       "fallback_dsp": false
     },
     "counter_melody": {
@@ -75,12 +75,14 @@
   "credits": [],
   "kit": "cyberfunk",
   "qa": {
-    "lufs": -10.5,
-    "truePeakDb": -4.6,
+    "lufs": -10.3,
+    "truePeakDb": -2.8,
     "subCorr": 1.0,
     "stereoWidthHi": 0.42,
-    "pauses": 5,
-    "evolutionHz": 507.0,
+    "pauses": 10,
+    "evolutionHz": 891.0,
+    "centroidStepHz": 348.0,
+    "centroidStdHz": 891.0,
     "pass": true,
     "issues": []
   }

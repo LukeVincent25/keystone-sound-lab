@@ -81,6 +81,36 @@ def soundfont_path() -> str | None:
     )
 
 
+def odin2_patch_roots() -> List[str]:
+    roots = [
+        os.environ.get("KEYSTONE_ODIN2_PATCH_ROOT", ""),
+        os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "engine", "samples", "odin2"),
+        os.path.expanduser("~/.local/share/odin2/Soundbanks/Factory Presets"),
+        os.path.expanduser("~/.local/share/odin2/Soundbanks"),
+        "/usr/share/odin2/Soundbanks/Factory Presets",
+    ]
+    seen = set()
+    out = []
+    for root in roots:
+        if root and root not in seen:
+            seen.add(root)
+            out.append(root)
+    return out
+
+
+def resolve_odin2_patch(patch: str) -> str:
+    if os.path.isabs(patch) and os.path.isfile(patch):
+        return patch
+    for root in odin2_patch_roots():
+        candidate = os.path.join(root, patch)
+        if os.path.isfile(candidate):
+            return candidate
+        nested = os.path.join(root, "Factory Presets", patch)
+        if os.path.isfile(nested):
+            return nested
+    raise FileNotFoundError(f"Odin2 patch not found: {patch}")
+
+
 def resolve_surge_preset(preset: str) -> str:
     if os.path.isabs(preset) and os.path.isfile(preset):
         return preset
