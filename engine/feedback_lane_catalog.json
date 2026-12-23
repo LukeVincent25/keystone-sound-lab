@@ -1,0 +1,128 @@
+{
+  "pass": "live-feedback-2026-12-22",
+  "rules": {
+    "vocals": "Default 100% instrumental. Any vocal must be a natural human voice only in the intro or right before a drop.",
+    "banned": [
+      "talk-formant / vowel bandpass sweeps on bass or lead",
+      "Surge factory Leads/Vocal Lead.fxp and Vocoder folder",
+      "Odin2 Pads/Choir* and Pads/Female aah* and Leads/Random Voices",
+      "alien color-bass / riddim / growl-dubstep lane"
+    ],
+    "mid_melody": "Automate cutoff, resonance, FM index or osc shape with non-repeating curves per section, not a fixed 2-8 bar LFO loop.",
+    "drums": "Change the drum pattern and at least one kit voice at every section.",
+    "pauses": "At least 3 real silence or vacuum pauses of 0.4 s or longer."
+  },
+  "rig": {
+    "module": "/workspace/daw-engine/synth_rig.py",
+    "loaders": {
+      "surge": "load_surge_fxp(plugin, base_raw_state, fxp_path)  # now primes the plugin so the first render is not silent",
+      "dexed": "load_dexed_voice(plugin, base_raw_state, syx_path, voice_name_or_index)",
+      "odin2": "load_odin2_patch(plugin, base_raw_state, odin_path)",
+      "piano": "/workspace/daw-engine/piano_sampler.py Salamander",
+      "drums": "/workspace/daw-engine/drum_kits.py"
+    },
+    "samples": {
+      "salamander_grand_piano": {"path": "/workspace/daw-engine/samples/salamander", "license": "CC BY 3.0, Alexander Holm", "layers": [4, 8, 12], "roots": 30},
+      "virtuosity_drums": {"path": "/workspace/daw-engine/samples/virtuosity", "license": "CC0-1.0"},
+      "electronic_kits": {"path": "/workspace/daw-engine/samples/electronic", "license": "procedurally generated, no third-party samples", "kits": ["cyberfunk", "hypertrance", "liquid"]}
+    }
+  },
+  "volt_funk_revision": {
+    "id": "v3-01",
+    "finding": "No lyrics and no recorded vocal. The vocal-like sound is the Drop 2 talk-formant bandpass on the FM slap bass (Q 2.6, about 420-1770 Hz).",
+    "fix": "Remove the talk-formant blend. Keep the dry FM slap body and add a short highpassed pop transient (2-5 kHz, 8-15 ms) on note onsets.",
+    "second_source": "Surge patches_3rdparty/Zoozither/Keys/Clavish.fxp or Dexed SynprezFM/SynprezFM_02.syx POWERCLAV, entering only in alternating sections",
+    "drums": "electronic/cyberfunk, with a new pattern per section"
+  },
+  "lanes": {
+    "cyber-funk": {
+      "inspired_by": "v3-01",
+      "drums": "/workspace/daw-engine/samples/electronic/cyberfunk",
+      "tracks": {
+        "Chrome Slap": {
+          "lead_engine": "Dexed",
+          "bass": {"engine": "dexed", "cart": "SynprezFM/SynprezFM_03.syx", "voice": "> FM.BASS"},
+          "bass_alt": {"engine": "dexed", "cart": "SynprezFM/SynprezFM_06.syx", "voice": "*DISCOBASS"},
+          "keys": {"engine": "dexed", "cart": "SynprezFM/SynprezFM_02.syx", "voice": "POWERCLAV"},
+          "stabs": {"engine": "surge", "fxp": "patches_factory/Brass/Toto Brass.fxp"},
+          "movement": "Modulate Dexed modulator output level and cutoff per phrase so the FM index changes through the melody."
+        },
+        "Static Groove": {
+          "lead_engine": "Odin2",
+          "bass": {"engine": "odin2", "patch": "Bass/PM Bass [XR].odin"},
+          "keys": {"engine": "odin2", "patch": "Keys/Funky-D6 [Photonic].odin"},
+          "clav": {"engine": "odin2", "patch": "Keys/PhasClavi (AT) [Photonic].odin"},
+          "stabs": {"engine": "surge", "fxp": "patches_factory/Brass/Toto Brass.fxp"},
+          "lead": {"engine": "surge", "fxp": "patches_3rdparty/Cybersoda/Leads/Funky Sine.fxp"},
+          "note": "PM Bass is very sub-heavy (centroid ~117 Hz). Layer a brighter upper bass above 150 Hz."
+        },
+        "Circuit Breaker": {
+          "lead_engine": "Surge XT wavefold + Csound modal pluck",
+          "bass": {"engine": "surge", "fxp": "patches_3rdparty/Kinsey Dulcet/Basses/Wavetable FM Slapper.fxp"},
+          "bass_alt": {"engine": "surge", "fxp": "patches_3rdparty/John Valentine/Basses/Guitarp Slap Bass.fxp"},
+          "pluck": {"engine": "csound", "model": "modal / Karplus-Strong pluck"},
+          "lead": {"engine": "surge", "fxp": "patches_factory/Leads/Rundfunk Funk.fxp"},
+          "note": "Rundfunk Funk is bright (centroid ~7.2 kHz). Lowpass it to sit under the bass."
+        }
+      }
+    },
+    "hyper-trance": {
+      "inspired_by": "rave-3",
+      "drums": "/workspace/daw-engine/samples/electronic/hypertrance",
+      "tracks": {
+        "Aurelia": {
+          "lead_engine": "Odin2",
+          "lead": {"engine": "odin2", "patch": "Leads/Unison Glide Lead.odin"},
+          "lead_alt": {"engine": "odin2", "patch": "Leads/EDM Synth Projektor.odin"},
+          "bass": {"engine": "odin2", "patch": "Bass/BS PWM Bass XY.odin"},
+          "strings": {"engine": "fluidsynth", "gm_program": 48},
+          "kick": "electronic/hypertrance/kick.wav (hardstyle-style)"
+        },
+        "Solar Flare": {
+          "lead_engine": "Surge XT",
+          "lead": {"engine": "surge", "fxp": "patches_3rdparty/Argitoth/Leads/Trance Lead 1.fxp"},
+          "supersaw": {"engine": "surge", "fxp": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp"},
+          "bass": {"engine": "surge", "fxp": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp"},
+          "pluck": {"engine": "surge", "fxp": "patches_3rdparty/Stefan Singer/Plucks/Trance Pluck.fxp"},
+          "chords": {"engine": "surge", "fxp": "patches_factory/Polysynths/Anthemish 1.fxp"}
+        },
+        "Midnight Ascent": {
+          "lead_engine": "Dexed FM bells",
+          "bells": {"engine": "dexed", "cart": "SynprezFM/SynprezFM_01.syx", "voice": "glassbell"},
+          "bass": {"engine": "surge", "fxp": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp"},
+          "lead": {"engine": "surge", "fxp": "patches_factory/Polysynths/Anthemish 1.fxp"},
+          "arp": {"engine": "odin2", "patch": "Arps & Sequences/Dreamy ARP [psylion].odin"},
+          "note": "glassbell and Dreamy ARP are very bright. Lowpass both and keep the anthem chords in the midrange."
+        }
+      }
+    },
+    "piano-liquid-dnb": {
+      "inspired_by": "v3-02",
+      "drums": ["/workspace/daw-engine/samples/electronic/liquid", "/workspace/daw-engine/samples/virtuosity"],
+      "tracks": {
+        "Ivory Current": {
+          "lead_engine": "Salamander Grand Piano",
+          "piano": {"engine": "salamander"},
+          "bass": {"engine": "surge", "fxp": "patches_3rdparty/Kinsey Dulcet/Bass/From Subs To Reeses & Back Again.fxp"},
+          "pad": {"engine": "surge", "fxp": "patches_3rdparty/Giana Brotherz/Organs/Liquid Steel.fxp"},
+          "breaks": "electronic/liquid layered with virtuosity overhead snare and hats"
+        },
+        "Glass Harbor": {
+          "lead_engine": "Dexed FM Rhodes + Salamander",
+          "rhodes": {"engine": "dexed", "cart": "SynprezFM/SynprezFM_02.syx", "voice": "FmRhodes18"},
+          "piano": {"engine": "salamander"},
+          "sub": {"engine": "odin2", "patch": "Bass/DeepBass [Photonic].odin"},
+          "breaks": "virtuosity acoustic kit, chopped"
+        },
+        "Lantern Breaks": {
+          "lead_engine": "Salamander + Csound granular piano",
+          "piano": {"engine": "salamander"},
+          "texture": {"engine": "csound", "model": "granular resynthesis of Salamander piano phrases"},
+          "bass": {"engine": "surge", "fxp": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp"},
+          "keys": {"engine": "surge", "fxp": "patches_3rdparty/Nick Moritz/Synths/Moon Piano.fxp"},
+          "breaks": "electronic/liquid with virtuosity ghost notes"
+        }
+      }
+    }
+  }
+}

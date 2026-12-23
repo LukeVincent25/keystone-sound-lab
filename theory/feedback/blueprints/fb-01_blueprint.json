@@ -1,0 +1,217 @@
+{
+  "id": "fb-01",
+  "title": "Chrome Relay",
+  "genre": "FM Cyber-Funk \u00d7 Midtempo Slap-Bass",
+  "bpm": 114,
+  "key": "C Phrygian",
+  "structure_archetype": "Instant Pocket Opener \u2192 Half-Time Fakeout \u2192 Slap Drop 1 \u2192 Clav/Rhodes Break \u2192 Octave Slap Peak \u2192 Relay Outro",
+  "total_bars": 84,
+  "duration_sec": 176.84,
+  "recommended_engines": [
+    "FluidSynth (GM Slap Bass 1 + Rhodes)",
+    "Surge XT (FM stab bass + Juno chorus pad)",
+    "Odin2 (wavetable funk lead)",
+    "Dry midtempo kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_factory/Basses/Sine Sub.fxp"
+    },
+    "melodic_bass": {
+      "engine": "fluidsynth",
+      "gm_program": 36,
+      "note": "Slap Bass 1, clean instrumental pops"
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "gm_program": 4,
+      "note": "Electric Piano Rhodes"
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Luna/Leads/FM Relay Lead.fxp"
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "note": "Odin2 wavetable funk answer phrases"
+    },
+    "drums": {
+      "engine": "internal_kit",
+      "note": "Dry pocket kit with rim ghosts"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 5,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D"
+  ],
+  "pauses": [
+    {
+      "name": "opener_pocket",
+      "start_bar": 15,
+      "start_beat": 62.5,
+      "dur_beats": 1.5,
+      "dur_sec": 0.789,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "fakeout_vacuum",
+      "start_bar": 23,
+      "start_beat": 93.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.316,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "drop1_cut",
+      "start_bar": 35,
+      "start_beat": 142.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.053,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "pre_peak_dead_air",
+      "start_bar": 55,
+      "start_beat": 221.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.316,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "peak_tape_stop",
+      "start_bar": 67,
+      "start_beat": 270.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.053,
+      "style": "tape_stop"
+    }
+  ],
+  "midi_file": "fb-01.mid",
+  "rig": "tech_house",
+  "role": "new",
+  "replaces": null,
+  "feedback_notes": "New cyber-funk song related to Volt Funk, different key, tempo, palette, and form.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1478,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 473,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 473,
+      "cc_events": 3695
+    },
+    "chords_pad": {
+      "notes": 155,
+      "cc_events": 2730
+    },
+    "lead_melody": {
+      "notes": 317,
+      "cc_events": 3364
+    },
+    "counter_melody": {
+      "notes": 106,
+      "cc_events": 2836
+    }
+  },
+  "sections": [
+    {
+      "name": "instant_pocket_opener",
+      "bars": 16,
+      "energy": 0.8,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "halftime_fakeout",
+      "bars": 8,
+      "energy": 0.72,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "halftime_dubstep",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "slap_drop_1",
+      "bars": 20,
+      "energy": 0.98,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "clav_rhodes_break",
+      "bars": 12,
+      "energy": 0.44,
+      "motif": "B",
+      "prog": "break",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "octave_slap_peak",
+      "bars": 20,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "peak",
+      "mod_root": "F",
+      "mod_scale": "phrygian",
+      "drum_mode": "midtempo_funk",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "relay_outro",
+      "bars": 8,
+      "energy": 0.5,
+      "motif": "D",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": true
+    }
+  ]
+}

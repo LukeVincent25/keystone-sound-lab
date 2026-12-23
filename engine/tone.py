@@ -31,6 +31,23 @@ RIG_TILT = {
     "tech_house": [("peak", 140, 1.4), ("peak", 900, 2.2), ("air", 9000, -1.2)],
     "hyper_trance": [("peak", 400, -1.8), ("peak", 3500, 2.0), ("air", 7500, 3.4)],
     "jungle_reese": [("peak", 90, 2.0), ("peak", 700, 1.5), ("air", 5000, -1.6)],
+    "piano_liquid_dnb": [("peak", 2800, 2.8), ("air", 7000, 2.2), ("peak", 180, -1.4)],
+    "fm_cyberfunk_slap": [("peak", 900, 3.0), ("peak", 2200, 2.2), ("air", 8000, -1.5)],
+    "hyper_trance_festival": [("peak", 400, -1.8), ("peak", 3500, 2.0), ("air", 7500, 3.4)],
+    "chrome_relay_funk": [("peak", 700, 2.4), ("peak", 1800, 1.6), ("air", 6500, -1.0)],
+    "prism_piano_trance": [("peak", 500, -1.2), ("peak", 4200, 2.4), ("air", 8500, 2.8)],
+    "blackout_piano_dnb": [("peak", 2500, 2.2), ("air", 7500, 1.8), ("peak", 160, -1.0)],
+    "kinetix_fm_house": [("peak", 1100, 2.6), ("peak", 2400, 1.4), ("air", 9000, -1.2)],
+    "volt_funk_r2": [("peak", 900, 3.0), ("peak", 2200, 2.0), ("air", 8000, -1.4)],
+    "chrome_slap": [("peak", 500, 2.2), ("peak", 1600, 2.6), ("air", 7000, -0.8)],
+    "static_groove": [("peak", 300, 1.8), ("peak", 1200, 2.4), ("air", 6000, -1.6)],
+    "circuit_breaker": [("peak", 1800, 2.8), ("peak", 4200, 1.6), ("air", 9000, 1.2)],
+    "aurelia_trance": [("peak", 350, -1.4), ("peak", 2800, 2.2), ("air", 8000, 3.0)],
+    "solar_flare": [("peak", 700, -1.0), ("peak", 4500, 2.6), ("air", 10000, 2.4)],
+    "midnight_ascent": [("peak", 1200, 1.4), ("peak", 5200, 2.8), ("air", 7500, 1.6)],
+    "ivory_current": [("peak", 2400, 2.6), ("air", 7000, 2.4), ("peak", 180, -1.2)],
+    "glass_harbor": [("peak", 800, 1.8), ("peak", 3200, 2.0), ("air", 6500, 1.0)],
+    "lantern_breaks": [("peak", 200, 1.2), ("peak", 1800, 2.2), ("air", 5500, -0.6)],
 }
 
 

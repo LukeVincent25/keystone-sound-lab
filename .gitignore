@@ -6,4 +6,8 @@ __pycache__/
 daw-tracks/renders/
 daw-tracks/rave-blueprints/*.mid
 *.wav
+!engine/samples/electronic/**/*.wav
+engine/masters/*.wav
+engine/samples/salamander/
+engine/samples/virtuosity/
 .DS_Store

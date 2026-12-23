@@ -1,0 +1,188 @@
+{
+  "id": "v5_02_static_groove",
+  "site_id": "v5-02",
+  "title": "Static Groove",
+  "lane": "Cyber-Funk",
+  "inspiredBy": "v3-01",
+  "genre": "Phase-Distortion Cyber-Funk \u00d7 Brass Stabs",
+  "bpm": 104,
+  "key": "C Phrygian",
+  "structure_archetype": "Stop-start funk \u2192 Half-time pocket \u2192 Double-time closer",
+  "total_bars": 52,
+  "duration_sec": 120.0,
+  "recommended_engines": [
+    "Odin2 phase-distortion bass",
+    "Surge XT brass stabs",
+    "FluidSynth muted guitar (GM 28)"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 26,
+    "unique_2bar_bass_phrases": 24,
+    "unique_ratio": 0.92,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "stop_start_1",
+      "start_bar": 3,
+      "start_beat": 14.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.154,
+      "style": "mid_drop_pocket",
+      "startSec": 8.08,
+      "endSec": 9.23
+    },
+    {
+      "name": "stop_start_2",
+      "start_bar": 7,
+      "start_beat": 29.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.731,
+      "style": "vacuum_pre_drop",
+      "startSec": 16.73,
+      "endSec": 18.46
+    },
+    {
+      "name": "halftime_breath",
+      "start_bar": 19,
+      "start_beat": 78.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.154,
+      "style": "vacuum_pre_drop",
+      "startSec": 45.0,
+      "endSec": 46.15
+    },
+    {
+      "name": "closer_slam",
+      "start_bar": 27,
+      "start_beat": 110.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.154,
+      "style": "fakeout_stop",
+      "startSec": 63.46,
+      "endSec": 64.62
+    },
+    {
+      "name": "closer_pocket",
+      "start_bar": 35,
+      "start_beat": 142.0,
+      "dur_beats": 2.0,
+      "dur_sec": 1.154,
+      "style": "mid_drop_pocket",
+      "startSec": 81.92,
+      "endSec": 83.08
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_02_static_groove.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 538,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 264,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 264,
+      "cc_events": 818
+    },
+    "chords_pad": {
+      "notes": 476,
+      "cc_events": 234
+    },
+    "lead_melody": {
+      "notes": 230,
+      "cc_events": 710
+    },
+    "counter_melody": {
+      "notes": 55,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "stop_start_intro",
+      "start_bar": 0,
+      "bars": 8,
+      "start_sec": 0.0,
+      "end_sec": 18.46,
+      "motif": "B",
+      "drum_mode": "funk_a",
+      "key": "C phrygian",
+      "evolution": [
+        "state",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "brass_funk_drop",
+      "start_bar": 8,
+      "bars": 12,
+      "start_sec": 18.46,
+      "end_sec": 46.15,
+      "motif": "A",
+      "drum_mode": "funk_a",
+      "key": "C phrygian",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop"
+      ]
+    },
+    {
+      "name": "halftime_pocket",
+      "start_bar": 20,
+      "bars": 8,
+      "start_sec": 46.15,
+      "end_sec": 64.62,
+      "motif": "C",
+      "drum_mode": "funk_halftime",
+      "key": "C phrygian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "double_time_closer",
+      "start_bar": 28,
+      "bars": 16,
+      "start_sec": 64.62,
+      "end_sec": 101.54,
+      "motif": "D",
+      "drum_mode": "funk_double",
+      "key": "C phrygian",
+      "evolution": [
+        "answer",
+        "octave_pop",
+        "retro_bar2",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "phrygian_outro",
+      "start_bar": 44,
+      "bars": 8,
+      "start_sec": 101.54,
+      "end_sec": 120.0,
+      "motif": "B",
+      "drum_mode": "perc_only",
+      "key": "C phrygian",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

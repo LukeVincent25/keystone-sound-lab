@@ -1,0 +1,140 @@
+{
+  "id": "v4_02_warehouse_909",
+  "title": "Warehouse 909",
+  "genre": "Peak-Time Acid / Hard Techno",
+  "bpm": 144,
+  "key": "C# phrygian",
+  "structure_archetype": "Cold Kick/Rumble Start \u2192 Acid Unmute \u2192 1.04s Reverb-Cut Slam \u2192 Bass-Only Tribal Bridge \u2192 Stop-Start Stutter \u2192 Warehouse Overdrive",
+  "total_bars": 100,
+  "duration_sec": 166.67,
+  "recommended_engines": [
+    "Surge XT (303 Acid + Distorted 909 Rumble)",
+    "Odin2 (Rave Stabs)",
+    "Industrial 909 Kit"
+  ],
+  "vocal_rule": "100% pure instrumental",
+  "motifs_count": 4,
+  "pauses": [
+    {
+      "name": "hard_reverb_cut_slam",
+      "start_bar": 15,
+      "start_beat": 61.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.042,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "climax1_pocket_cut",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.833,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "stutter_stop_1",
+      "start_bar": 54,
+      "start_beat": 218.0,
+      "dur_beats": 1.5,
+      "dur_sec": 0.625,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "stutter_stop_2_slam",
+      "start_bar": 55,
+      "start_beat": 222.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.833,
+      "style": "vacuum_pre_drop"
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v4_02_warehouse_909.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 1464,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 500,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 500,
+      "cc_events": 2202
+    },
+    "chords_pad": {
+      "notes": 144,
+      "cc_events": 0
+    },
+    "lead_melody": {
+      "notes": 387,
+      "cc_events": 2350
+    },
+    "counter_melody": {
+      "notes": 111,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "cold_rumble_opener",
+      "bars": 16,
+      "energy": 0.88,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "rave_stab_climax_1",
+      "bars": 24,
+      "energy": 1.0,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "tribal_bass_bridge",
+      "bars": 16,
+      "energy": 0.62,
+      "motif": "B",
+      "prog": "tension",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    },
+    {
+      "name": "warehouse_overdrive",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "dj_outro",
+      "bars": 12,
+      "energy": 0.55,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "four_on_floor",
+      "chords_on": false,
+      "bass_on": true,
+      "lead_on": false,
+      "counter_on": false
+    }
+  ]
+}

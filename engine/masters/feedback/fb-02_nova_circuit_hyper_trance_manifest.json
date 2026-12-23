@@ -1,0 +1,79 @@
+{
+  "id": "fb-02",
+  "title": "Nova Circuit",
+  "rig": "hyper_trance_festival",
+  "note": "",
+  "bpm": 150.0,
+  "duration_sec": 179.2,
+  "wav": "engine/masters/feedback/fb-02_nova_circuit_hyper_trance.wav",
+  "mp3": "engine/masters/feedback/fb-02_nova_circuit_hyper_trance.mp3",
+  "pauses_applied": 5,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1078,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Rumble.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 768,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Stefan Singer/Basses/Sequenced Psy Bass.fxp",
+      "gm_program": null,
+      "cc_events": 4638,
+      "notes": 768,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp",
+      "gm_program": null,
+      "cc_events": 3640,
+      "notes": 230,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 festival lead, formant off",
+      "gm_program": null,
+      "cc_events": 4828,
+      "notes": 594,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Glockenspiel",
+      "gm_program": 9,
+      "cc_events": 3891,
+      "notes": 251,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.4,
+    "truePeakDb": -6.0,
+    "subCorr": 0.999,
+    "stereoWidthHi": 0.41,
+    "pauses": 5,
+    "evolutionHz": 301.0,
+    "pass": true,
+    "issues": []
+  }
+}

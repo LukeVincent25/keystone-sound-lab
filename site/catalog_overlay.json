@@ -1,10 +1,51 @@
 {
-  "archived": ["rave-4", "v4-03"],
+  "archived": [
+    "rave-4",
+    "v4-03"
+  ],
+  "held": [
+    "v5-02",
+    "v5-05"
+  ],
   "tracks": {
-    "v4-01": { "isNew": true },
-    "v4-02": { "isNew": true },
-    "v4-04": { "isNew": true },
-    "v4-05": { "isNew": true, "lane": "hyper-trance", "inspiredBy": "rave-3" },
-    "v4-06": { "isNew": true }
+    "v3-01": {
+      "revision": 2,
+      "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+    },
+    "v5-01": {
+      "isNew": true,
+      "lane": "cyber-funk",
+      "inspiredBy": "v3-01"
+    },
+    "v5-03": {
+      "isNew": true,
+      "lane": "cyber-funk",
+      "inspiredBy": "v3-01"
+    },
+    "v5-04": {
+      "isNew": true,
+      "lane": "hyper-trance",
+      "inspiredBy": "rave-3"
+    },
+    "v5-06": {
+      "isNew": true,
+      "lane": "hyper-trance",
+      "inspiredBy": "rave-3"
+    },
+    "v5-07": {
+      "isNew": true,
+      "lane": "piano-liquid-dnb",
+      "inspiredBy": "v3-02"
+    },
+    "v5-08": {
+      "isNew": true,
+      "lane": "piano-liquid-dnb",
+      "inspiredBy": "v3-02"
+    },
+    "v5-09": {
+      "isNew": true,
+      "lane": "piano-liquid-dnb",
+      "inspiredBy": "v3-02"
+    }
   }
 }

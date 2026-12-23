@@ -1,0 +1,90 @@
+{
+  "id": "v5_08_glass_harbor",
+  "title": "Glass Harbor",
+  "rig": "glass_harbor",
+  "note": "",
+  "bpm": 170.0,
+  "duration_sec": 135.53,
+  "wav": "engine/masters/v5/v5-08_glass_harbor.wav",
+  "mp3": "engine/masters/v5/v5-08_glass_harbor.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/liquid+virtuosity",
+      "preset": "Virtuosity Drums + electronic/liquid",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 948,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 deep bass, formant off",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 334,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Fingered.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1560,
+      "notes": 334,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "dexed",
+      "host": "pedalboard/Dexed.vst3",
+      "preset": "FmRhodes18",
+      "gm_program": null,
+      "cart": "SynprezFM/SynprezFM_02.syx",
+      "cc_events": 432,
+      "notes": 408,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "salamander",
+      "host": "salamander/Salamander Grand Piano",
+      "preset": "Salamander Grand Piano",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 1136,
+      "notes": 345,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "salamander",
+      "host": "salamander/Salamander Grand Piano",
+      "preset": "Salamander Grand Piano",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 114,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [
+    "Salamander Grand Piano, Alexander Holm, CC BY 3.0",
+    "Virtuosity Drums, Versilian Studios, CC0"
+  ],
+  "kit": "liquid",
+  "qa": {
+    "lufs": -9.9,
+    "truePeakDb": -2.7,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.47,
+    "pauses": 9,
+    "evolutionHz": 502.0,
+    "pass": true,
+    "issues": []
+  }
+}

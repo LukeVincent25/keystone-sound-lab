@@ -1,0 +1,218 @@
+{
+  "id": "fb-02",
+  "title": "Nova Circuit",
+  "genre": "Hyper-Trance \u00d7 Hardstyle Festival Anthem",
+  "bpm": 150,
+  "key": "A minor \u2192 C major",
+  "structure_archetype": "Cold Supersaw Hook \u2192 Rolling Drop 1 \u2192 Bell/Piano Breakdown \u2192 C-Major Key-Lift Drop 2 \u2192 Anthem Fill \u2192 Afterglow Outro",
+  "total_bars": 112,
+  "duration_sec": 179.2,
+  "recommended_engines": [
+    "Surge XT (rolling psy-bass + 96-osc supersaw)",
+    "Odin2 (festival anthem lead)",
+    "FluidSynth (glockenspiel / tubular bells)",
+    "Hardstyle/trance kit"
+  ],
+  "preset_palette": {
+    "sub_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_factory/Basses/Trance Sub.fxp"
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Cybersoda/Basses/Rolling Psy Bass.fxp"
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp"
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "note": "Odin2 stereo unison festival lead"
+    },
+    "counter_melody": {
+      "engine": "fluidsynth",
+      "gm_program": 9,
+      "note": "Glockenspiel hook answers"
+    },
+    "drums": {
+      "engine": "internal_kit",
+      "note": "Hardstyle kick + clap stack"
+    }
+  },
+  "vocal_rule": "100% pure instrumental \u2014 no synthetic, robotic, formant-shifted, or talk-box vocals",
+  "motifs_count": 5,
+  "motifs": [
+    "A",
+    "A2",
+    "B",
+    "C",
+    "D"
+  ],
+  "pauses": [
+    {
+      "name": "hook_to_drop_vacuum",
+      "start_bar": 15,
+      "start_beat": 61.5,
+      "dur_beats": 2.5,
+      "dur_sec": 1.0,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "mid_drop_pocket"
+    },
+    {
+      "name": "keylift_dead_air",
+      "start_bar": 55,
+      "start_beat": 221.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.2,
+      "style": "vacuum_pre_drop"
+    },
+    {
+      "name": "drop2_fakeout",
+      "start_bar": 71,
+      "start_beat": 286.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "fakeout_stop"
+    },
+    {
+      "name": "fill_tape_stop",
+      "start_bar": 95,
+      "start_beat": 382.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.8,
+      "style": "tape_stop"
+    }
+  ],
+  "midi_file": "fb-02.mid",
+  "rig": "hyper_trance",
+  "role": "new",
+  "replaces": null,
+  "feedback_notes": "New hyper-trance festival track in the Solar Euphoria lane, different key and form.",
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  },
+  "cc_contract": {
+    "74": "cutoff",
+    "71": "resonance",
+    "1": "morph",
+    "11": "drive",
+    "65": "glide"
+  },
+  "track_stats": {
+    "drums": {
+      "notes": 1078,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 768,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 768,
+      "cc_events": 4638
+    },
+    "chords_pad": {
+      "notes": 230,
+      "cc_events": 3640
+    },
+    "lead_melody": {
+      "notes": 594,
+      "cc_events": 4828
+    },
+    "counter_melody": {
+      "notes": 251,
+      "cc_events": 3891
+    }
+  },
+  "sections": [
+    {
+      "name": "cold_supersaw_hook",
+      "bars": 16,
+      "energy": 0.58,
+      "motif": "A",
+      "prog": "main",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "rolling_drop_1",
+      "bars": 24,
+      "energy": 0.96,
+      "motif": "A2",
+      "prog": "main",
+      "drum_mode": "hardstyle",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "bell_piano_breakdown",
+      "bars": 16,
+      "energy": 0.44,
+      "motif": "B",
+      "prog": "anthem",
+      "drum_mode": "none",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": false
+    },
+    {
+      "name": "c_major_keylift_drop_2",
+      "bars": 32,
+      "energy": 1.0,
+      "motif": "C",
+      "prog": "lift",
+      "mod_root": "C",
+      "mod_scale": "major",
+      "drum_mode": "hardstyle",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "anthem_fill",
+      "bars": 16,
+      "energy": 0.9,
+      "motif": "D",
+      "prog": "lift",
+      "mod_root": "C",
+      "mod_scale": "major",
+      "drum_mode": "four_on_floor",
+      "chords_on": true,
+      "bass_on": true,
+      "lead_on": true,
+      "counter_on": true
+    },
+    {
+      "name": "afterglow_outro",
+      "bars": 8,
+      "energy": 0.42,
+      "motif": "A",
+      "prog": "anthem",
+      "drum_mode": "minimal_perc",
+      "chords_on": true,
+      "bass_on": false,
+      "lead_on": true,
+      "counter_on": false
+    }
+  ]
+}

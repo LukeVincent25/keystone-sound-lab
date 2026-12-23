@@ -1,0 +1,80 @@
+{
+  "id": "v4_01_blackout_siren",
+  "title": "Blackout Siren",
+  "rig": "piano_liquid_dnb",
+  "note": "",
+  "bpm": 174.0,
+  "duration_sec": 148.97,
+  "wav": "/workspace/engine/masters/01_blackout_siren_piano_liquid_dnb.wav",
+  "mp3": "/workspace/engine/masters/01_blackout_siren_piano_liquid_dnb.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1237,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/A.Liv/Basses/808er Than 808.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 380,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Altenberg/Basses/Neuro.fxp",
+      "gm_program": null,
+      "cc_events": 2376,
+      "notes": 380,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Acoustic Grand Piano",
+      "gm_program": 0,
+      "cc_events": 0,
+      "notes": 207,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Damon Armani/Leads/Golden Chord.fxp",
+      "gm_program": null,
+      "cc_events": 2538,
+      "notes": 442,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Odin2 default unison lead",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 159,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -1.9,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.35,
+    "pauses": 4,
+    "evolutionHz": 310.0,
+    "pass": true,
+    "issues": []
+  },
+  "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+}

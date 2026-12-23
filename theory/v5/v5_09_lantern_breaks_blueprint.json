@@ -1,0 +1,197 @@
+{
+  "id": "v5_09_lantern_breaks",
+  "site_id": "v5-09",
+  "title": "Lantern Breaks",
+  "lane": "Piano Liquid DnB",
+  "inspiredBy": "v3-02",
+  "genre": "Granular Piano \u00d7 Reese Liquid DnB",
+  "bpm": 174,
+  "key": "C# minor",
+  "structure_archetype": "Granular piano intro \u2192 Full-speed breaks \u2192 Half-time middle \u2192 Full-speed return",
+  "total_bars": 104,
+  "duration_sec": 143.45,
+  "recommended_engines": [
+    "FluidSynth piano (GM 0)",
+    "Csound granular piano textures",
+    "Surge XT Reese"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 3,
+  "repetition": {
+    "active_2bar_bass_phrases": 40,
+    "unique_2bar_bass_phrases": 30,
+    "unique_ratio": 0.75,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "intro_silence",
+      "start_bar": 15,
+      "start_beat": 61.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.034,
+      "style": "vacuum_pre_drop",
+      "startSec": 21.03,
+      "endSec": 22.07
+    },
+    {
+      "name": "drop1_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "mid_drop_pocket",
+      "startSec": 43.45,
+      "endSec": 44.14
+    },
+    {
+      "name": "halftime_entry",
+      "start_bar": 47,
+      "start_beat": 190.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "fakeout_stop",
+      "startSec": 65.52,
+      "endSec": 66.21
+    },
+    {
+      "name": "return_vacuum",
+      "start_bar": 63,
+      "start_beat": 253.0,
+      "dur_beats": 3.0,
+      "dur_sec": 1.034,
+      "style": "vacuum_pre_drop",
+      "startSec": 87.24,
+      "endSec": 88.28
+    },
+    {
+      "name": "return_pocket",
+      "start_bar": 79,
+      "start_beat": 318.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.69,
+      "style": "mid_drop_pocket",
+      "startSec": 109.66,
+      "endSec": 110.34
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_09_lantern_breaks.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 1015,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 311,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 311,
+      "cc_events": 1580
+    },
+    "chords_pad": {
+      "notes": 454,
+      "cc_events": 468
+    },
+    "lead_melody": {
+      "notes": 398,
+      "cc_events": 1284
+    },
+    "counter_melody": {
+      "notes": 165,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "granular_piano_intro",
+      "start_bar": 0,
+      "bars": 16,
+      "start_sec": 0.0,
+      "end_sec": 22.07,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "C# natural_minor",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "full_speed_drop_1",
+      "start_bar": 16,
+      "bars": 32,
+      "start_sec": 22.07,
+      "end_sec": 66.21,
+      "motif": "A",
+      "drum_mode": "liquid_amen",
+      "key": "C# natural_minor",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill",
+        "retro_bar2",
+        "invert_tail",
+        "lift"
+      ]
+    },
+    {
+      "name": "halftime_middle",
+      "start_bar": 48,
+      "bars": 16,
+      "start_sec": 66.21,
+      "end_sec": 88.28,
+      "motif": "C",
+      "drum_mode": "liquid_half",
+      "key": "C# natural_minor",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "full_speed_return",
+      "start_bar": 64,
+      "bars": 32,
+      "start_sec": 88.28,
+      "end_sec": 132.41,
+      "motif": "D",
+      "drum_mode": "liquid_roll",
+      "key": "C# natural_minor",
+      "evolution": [
+        "lift",
+        "answer",
+        "invert_tail",
+        "gap_fill",
+        "octave_pop"
+      ]
+    },
+    {
+      "name": "lantern_outro",
+      "start_bar": 96,
+      "bars": 8,
+      "start_sec": 132.41,
+      "end_sec": 143.45,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "C# natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

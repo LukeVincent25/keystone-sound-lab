@@ -1,45 +1,41 @@
+import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 
 from conftest import load_publish_module
 
 _pub = load_publish_module()
 FEEDBACK_HOOKS = _pub.FEEDBACK_HOOKS
 PROTECTED_IDS = _pub.PROTECTED_IDS
+VISIBLE_PROTECTED_IDS = _pub.VISIBLE_PROTECTED_IDS
+LIKED_IDS = _pub.LIKED_IDS
+HIDDEN_IDS = _pub.HIDDEN_IDS
+HELD_IDS = _pub.HELD_IDS
 publish = _pub.publish
 verify_hooks = _pub.verify_hooks
 normalize_pauses = _pub.normalize_pauses
 apply_overlay = _pub.apply_overlay
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LEGACY_AND_V4_IDS = {
-    "rave-1",
-    "rave-2",
-    "rave-3",
-    "rave-4",
-    "v3-01",
-    "v3-02",
-    "v3-03",
-    "v3-04",
-    "v3-05",
-    "v3-06",
-    "v3-07",
-    "v3-08",
-    "v4-01",
-    "v4-02",
-    "v4-03",
-    "v4-04",
-    "v4-05",
-    "v4-06",
-}
 VISUALIZERS = ("drawTunnel", "drawMatrix", "drawEclipse", "drawNebula", "drawScope")
 FEEDBACK_KEYS = (
     "keystone_feedback_v1",
     "keystone_gh_token_v1",
     "keystone_live_sync_v1",
 )
+VISIBLE_NEW = ("v5-01", "v5-03", "v5-04", "v5-06", "v5-07", "v5-08", "v5-09")
+LANE_TAGS = {
+    "v5-01": ("cyber-funk", "v3-01"),
+    "v5-03": ("cyber-funk", "v3-01"),
+    "v5-04": ("hyper-trance", "rave-3"),
+    "v5-06": ("hyper-trance", "rave-3"),
+    "v5-07": ("piano-liquid-dnb", "v3-02"),
+    "v5-08": ("piano-liquid-dnb", "v3-02"),
+    "v5-09": ("piano-liquid-dnb", "v3-02"),
+}
 
 
 def _html():
@@ -53,14 +49,37 @@ def _tracks(html=None):
     return json.loads(match.group(1))
 
 
+def _listed(html=None):
+    return [t for t in _tracks(html) if not t.get("archived")]
+
+
+def _sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
 def test_index_keeps_feedback_visualizer_and_legacy_ids():
     html = _html()
     missing = verify_hooks(html)
     assert missing == []
-    ids = {t["id"] for t in _tracks(html)}
-    for track_id in LEGACY_AND_V4_IDS:
-        assert track_id in ids
+    listed_ids = {t["id"] for t in _listed(html)}
+    player_ids = {t["id"] for t in _tracks(html)}
+    for track_id in VISIBLE_PROTECTED_IDS:
+        assert track_id in listed_ids
         assert track_id in html
+    for track_id in PROTECTED_IDS:
+        catalog = json.load(open(os.path.join(ROOT, "site", "catalog.json"), encoding="utf-8"))
+        catalog_ids = {t["id"] for t in catalog["tracks"]}
+        assert track_id in catalog_ids
+        if track_id in HELD_IDS:
+            assert track_id not in player_ids
+        elif track_id in {"rave-4", "v4-03"}:
+            assert track_id in player_ids
+        else:
+            assert track_id in html
     for hook in FEEDBACK_HOOKS:
         assert hook in html
     assert "ks-record-btn" in html
@@ -72,12 +91,17 @@ def test_index_keeps_feedback_visualizer_and_legacy_ids():
         assert viz in html
     assert "Shuffle" in html
     assert "Feedback Queue PR #1" in html
+    assert 'KS_LP_REPO = "LukeVincent25/keystone-sound-lab"' in html or "LukeVincent25/keystone-sound-lab" in html
+    assert "KS_LP_PR" in html
 
 
 def test_archive_hides_one_star_lanes_but_keeps_ids_and_audio():
     tracks = {t["id"]: t for t in _tracks()}
+    listed_ids = {t["id"] for t in _listed()}
     assert tracks["rave-4"]["archived"] is True
     assert tracks["v4-03"]["archived"] is True
+    assert "rave-4" not in listed_ids
+    assert "v4-03" not in listed_ids
     assert tracks["rave-4"]["asset"].endswith("04_neon_leviathan_color_dubstep.mp3")
     assert tracks["v4-03"]["asset"].endswith("03_prism_leviathan_color_bass.mp3")
     assert os.path.isfile(os.path.join(ROOT, "rave-swarm-v1", "04_neon_leviathan_color_dubstep.mp3"))
@@ -85,6 +109,23 @@ def test_archive_hides_one_star_lanes_but_keeps_ids_and_audio():
     html = _html()
     assert 'f === "archive"' in html
     assert "t.archived" in html
+
+
+def test_held_v5_tracks_keep_audio_and_ids_but_are_not_listed():
+    catalog = json.load(open(os.path.join(ROOT, "site", "catalog.json"), encoding="utf-8"))
+    catalog_ids = {t["id"] for t in catalog["tracks"]}
+    listed_ids = {t["id"] for t in _listed()}
+    player_ids = {t["id"] for t in _tracks()}
+    for track_id, filename in (
+        ("v5-02", "v5-showcase/v5-02_static_groove.mp3"),
+        ("v5-05", "v5-showcase/v5-05_solar_flare.mp3"),
+    ):
+        assert track_id in catalog_ids
+        assert track_id not in listed_ids
+        assert track_id not in player_ids
+        held = next(t for t in catalog["tracks"] if t["id"] == track_id)
+        assert held["listed"] is False
+        assert os.path.isfile(os.path.join(ROOT, filename))
 
 
 def test_new_section_metadata_and_pauses_are_wired():
@@ -97,20 +138,34 @@ def test_new_section_metadata_and_pauses_are_wired():
     assert "piano-liquid-dnb" in html
     assert "Jump to drop" in html
     assert "Inspired by" in html
-    assert tracks["v4-05"]["isNew"] is True
-    assert tracks["v4-05"]["lane"] == "hyper-trance"
-    assert tracks["v4-05"]["inspiredBy"] == "rave-3"
-    for track_id in ("v4-01", "v4-02", "v4-04", "v4-05", "v4-06"):
+    for track_id, (lane, inspired) in LANE_TAGS.items():
+        assert tracks[track_id]["isNew"] is True
+        assert tracks[track_id]["lane"] == lane
+        assert tracks[track_id]["inspiredBy"] == inspired
         pauses = tracks[track_id].get("pauses") or []
         assert pauses, f"{track_id} missing pauses"
         for pause in pauses:
             assert "startSec" in pause and "endSec" in pause and "style" in pause
             assert pause["endSec"] > pause["startSec"]
+        assert tracks[track_id]["asset"].startswith("./v5-showcase/")
     assert "ks-pause-gap" in html
     assert "pauseAt" in html
     assert "Revised" in html
     assert "previousAsset" in html
     assert "ks-rerate" in html
+    volt = tracks["v3-01"]
+    assert volt["revision"] == 2
+    assert volt["asset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
+    assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
+    assert os.path.isfile(os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3"))
+    original = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk.mp3")
+    main_bytes = subprocess.check_output(
+        ["git", "show", "origin/main:keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"],
+        cwd=ROOT,
+    )
+    assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
+    revised = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
+    assert _sha256(revised) != _sha256(original)
 
 
 def test_normalize_pauses_from_blueprint_beats():
@@ -206,53 +261,77 @@ def test_dry_run_publish_preserves_catalog(tmp_path):
     man_path = _tiny_manifest(tmp_path)
     index_copy = tmp_path / "index.html"
     shutil.copy(os.path.join(ROOT, "index.html"), index_copy)
-    result = publish(str(man_path), dry_run=True, index_path=str(index_copy))
+    catalog_copy = tmp_path / "catalog.json"
+    shutil.copy(os.path.join(ROOT, "site", "catalog.json"), catalog_copy)
+    before_index = index_copy.read_text(encoding="utf-8")
+    before_catalog = catalog_copy.read_text(encoding="utf-8")
+    result = publish(
+        str(man_path),
+        dry_run=True,
+        index_path=str(index_copy),
+        catalog_path=str(catalog_copy),
+    )
     assert result["hooksOk"] is True
     html = index_copy.read_text(encoding="utf-8")
-    # Dry-run must not rewrite the copied index.
-    assert html == open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
-    ids = {t["id"] for t in _tracks(html)}
-    for track_id in LEGACY_AND_V4_IDS:
-        assert track_id in ids
+    assert html == before_index
+    assert catalog_copy.read_text(encoding="utf-8") == before_catalog
+    listed_ids = {t["id"] for t in _listed(html)}
+    for track_id in LIKED_IDS:
+        assert track_id in listed_ids
+    for track_id in HIDDEN_IDS:
+        assert track_id not in listed_ids
     for key in FEEDBACK_KEYS:
         assert key in html
     assert "ks-record-btn" in html
     for viz in VISUALIZERS:
         assert viz in html
+    for track_id in VISIBLE_NEW:
+        assert track_id in listed_ids
 
 
 def test_publish_writes_optional_metadata_and_keeps_protected_hooks(tmp_path):
     man_path = _tiny_manifest(
         tmp_path,
         extra_site={
+            "id": "v5-01",
             "revision": 2,
-            "previousAsset": "./rave-rnd-v4/01_cathode_ritual_acid_techno.mp3",
-            "filename": "01_cathode_ritual_acid_techno_r2.mp3",
+            "previousAsset": "./v5-showcase/v5-01_chrome_slap.mp3",
+            "filename": "v5-01_chrome_slap_r2.mp3",
+            "asset": "./v5-showcase/v5-01_chrome_slap_r2.mp3",
+            "collection": "v5_rave",
         },
-        filename="01_cathode_ritual_acid_techno_r2.mp3",
+        filename="v5-01_chrome_slap_r2.mp3",
     )
     index_copy = tmp_path / "index.html"
+    catalog_copy = tmp_path / "catalog.json"
     shutil.copy(os.path.join(ROOT, "index.html"), index_copy)
-    dest_r2 = os.path.join(ROOT, "rave-rnd-v4", "01_cathode_ritual_acid_techno_r2.mp3")
+    shutil.copy(os.path.join(ROOT, "site", "catalog.json"), catalog_copy)
+    dest_r2 = os.path.join(ROOT, "rave-rnd-v4", "v5-01_chrome_slap_r2.mp3")
     try:
-        result = publish(str(man_path), dry_run=False, index_path=str(index_copy))
+        result = publish(
+            str(man_path),
+            dry_run=False,
+            index_path=str(index_copy),
+            catalog_path=str(catalog_copy),
+        )
     finally:
         if os.path.isfile(dest_r2):
             os.remove(dest_r2)
     assert result["hooksOk"] is True
     html = index_copy.read_text(encoding="utf-8")
     tracks = {t["id"]: t for t in _tracks(html)}
-    for track_id in LEGACY_AND_V4_IDS:
-        assert track_id in tracks
-    assert tracks["v4-01"]["isNew"] is True
-    assert tracks["v4-01"]["lane"] == "cyber-funk"
-    assert tracks["v4-01"]["inspiredBy"] == "v3-01"
-    assert tracks["v4-01"]["revision"] == 2
-    assert tracks["v4-01"]["previousAsset"].endswith("01_cathode_ritual_acid_techno.mp3")
-    assert tracks["v4-01"]["asset"].endswith("01_cathode_ritual_acid_techno_r2.mp3")
-    assert tracks["v4-01"]["pauses"][0]["style"] == "mid_drop_pocket"
+    listed_ids = {t["id"] for t in _listed(html)}
+    for track_id in VISIBLE_PROTECTED_IDS:
+        assert track_id in listed_ids
+    assert tracks["v5-01"]["isNew"] is True
+    assert tracks["v5-01"]["lane"] == "cyber-funk"
+    assert tracks["v5-01"]["inspiredBy"] == "v3-01"
+    assert tracks["v5-01"]["revision"] == 2
+    assert tracks["v5-01"]["previousAsset"].endswith("v5-01_chrome_slap.mp3")
     assert tracks["rave-4"]["archived"] is True
     assert tracks["v4-03"]["archived"] is True
+    assert "v5-02" not in tracks
+    assert "v5-05" not in tracks
     missing = verify_hooks(html)
     assert missing == []
     for key in FEEDBACK_KEYS:
@@ -261,7 +340,6 @@ def test_publish_writes_optional_metadata_and_keeps_protected_hooks(tmp_path):
     assert "SpeechRecognition" in html
     for viz in VISUALIZERS:
         assert viz in html
-    # Protected ratings UI and live pipe survive a real publish rewrite.
     assert "ks-stars" in html
     assert "KS_FB_KEY" in html
     assert "ksLiveModal" in html

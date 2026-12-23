@@ -1,0 +1,197 @@
+{
+  "id": "v5_06_midnight_ascent",
+  "site_id": "v5-06",
+  "title": "Midnight Ascent",
+  "lane": "Hyper-Trance",
+  "inspiredBy": "rave-3",
+  "genre": "FM Bell Trance \u00d7 Progressive Ascent",
+  "bpm": 152,
+  "key": "B minor \u2192 D major",
+  "structure_archetype": "Three-act progressive climb \u2192 D major finale",
+  "total_bars": 80,
+  "duration_sec": 126.32,
+  "recommended_engines": [
+    "Dexed FM bells",
+    "Surge XT trance bass",
+    "FluidSynth synth strings (GM 50)"
+  ],
+  "vocal_rule": "100% pure instrumental. No talk-formant or vowel-like bass.",
+  "motifs_count": 4,
+  "repetition": {
+    "active_2bar_bass_phrases": 28,
+    "unique_2bar_bass_phrases": 28,
+    "unique_ratio": 1.0,
+    "longest_identical_run": 1
+  },
+  "pauses": [
+    {
+      "name": "act1_cut",
+      "start_bar": 15,
+      "start_beat": 62.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.789,
+      "style": "vacuum_pre_drop",
+      "startSec": 24.47,
+      "endSec": 25.26
+    },
+    {
+      "name": "climb_pocket",
+      "start_bar": 31,
+      "start_beat": 126.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.789,
+      "style": "fakeout_stop",
+      "startSec": 49.74,
+      "endSec": 50.53
+    },
+    {
+      "name": "finale_silence",
+      "start_bar": 55,
+      "start_beat": 220.5,
+      "dur_beats": 3.5,
+      "dur_sec": 1.382,
+      "style": "vacuum_pre_drop",
+      "startSec": 87.04,
+      "endSec": 88.42
+    },
+    {
+      "name": "finale_pocket",
+      "start_bar": 63,
+      "start_beat": 254.0,
+      "dur_beats": 2.0,
+      "dur_sec": 0.789,
+      "style": "mid_drop_pocket",
+      "startSec": 100.26,
+      "endSec": 101.05
+    }
+  ],
+  "midi_file": "/workspace/daw-tracks/rave-rnd-v4/theory/v5/v5_06_midnight_ascent.mid",
+  "track_stats": {
+    "drums": {
+      "notes": 876,
+      "cc_events": 0
+    },
+    "sub_bass": {
+      "notes": 521,
+      "cc_events": 0
+    },
+    "melodic_bass": {
+      "notes": 521,
+      "cc_events": 1420
+    },
+    "chords_pad": {
+      "notes": 386,
+      "cc_events": 360
+    },
+    "lead_melody": {
+      "notes": 389,
+      "cc_events": 1152
+    },
+    "counter_melody": {
+      "notes": 162,
+      "cc_events": 0
+    }
+  },
+  "sections": [
+    {
+      "name": "act1_bells",
+      "start_bar": 0,
+      "bars": 16,
+      "start_sec": 0.0,
+      "end_sec": 25.26,
+      "motif": "C",
+      "drum_mode": "trance_break",
+      "key": "B natural_minor",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "act2_climb",
+      "start_bar": 16,
+      "bars": 16,
+      "start_sec": 25.26,
+      "end_sec": 50.53,
+      "motif": "A",
+      "drum_mode": "trance_drive",
+      "key": "B natural_minor",
+      "evolution": [
+        "state",
+        "answer",
+        "octave_pop",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "act2_peak",
+      "start_bar": 32,
+      "bars": 16,
+      "start_sec": 50.53,
+      "end_sec": 75.79,
+      "motif": "B",
+      "drum_mode": "trance_drive",
+      "key": "B natural_minor",
+      "evolution": [
+        "answer",
+        "octave_pop",
+        "lift",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "suspended_bridge",
+      "start_bar": 48,
+      "bars": 8,
+      "start_sec": 75.79,
+      "end_sec": 88.42,
+      "motif": "C",
+      "drum_mode": "none",
+      "key": "B natural_minor",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    },
+    {
+      "name": "act3_d_major_finale",
+      "start_bar": 56,
+      "bars": 16,
+      "start_sec": 88.42,
+      "end_sec": 113.68,
+      "motif": "D",
+      "drum_mode": "trance_hardstyle",
+      "key": "D major",
+      "evolution": [
+        "lift",
+        "state",
+        "invert_tail",
+        "gap_fill"
+      ]
+    },
+    {
+      "name": "descent_outro",
+      "start_bar": 72,
+      "bars": 8,
+      "start_sec": 113.68,
+      "end_sec": 126.32,
+      "motif": "A",
+      "drum_mode": "trance_break",
+      "key": "D major",
+      "evolution": [
+        "state",
+        "answer"
+      ]
+    }
+  ],
+  "channel_contract": {
+    "drums": 9,
+    "sub_bass": 1,
+    "melodic_bass": 2,
+    "chords_pad": 3,
+    "lead_melody": 4,
+    "counter_melody": 5
+  }
+}

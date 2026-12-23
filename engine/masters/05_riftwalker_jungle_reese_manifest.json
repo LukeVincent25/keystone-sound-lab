@@ -1,0 +1,80 @@
+{
+  "id": "v4_05_riftwalker",
+  "title": "Riftwalker",
+  "rig": "jungle_reese",
+  "note": "",
+  "bpm": 170.0,
+  "duration_sec": 163.76,
+  "wav": "/workspace/engine/masters/05_riftwalker_jungle_reese.wav",
+  "mp3": "/workspace/engine/masters/05_riftwalker_jungle_reese.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "FluidR3 GM drum kit",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 1240,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/From Subs To Reeses & Back Again.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 411,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp",
+      "gm_program": null,
+      "cc_events": 2732,
+      "notes": 411,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Electric Piano Rhodes",
+      "gm_program": 4,
+      "cc_events": 0,
+      "notes": 243,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp",
+      "gm_program": null,
+      "cc_events": 2726,
+      "notes": 355,
+      "fallback_dsp": false
+    },
+    "counter_melody": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp",
+      "gm_program": null,
+      "cc_events": 0,
+      "notes": 159,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "qa": {
+    "lufs": -10.4,
+    "truePeakDb": -4.9,
+    "subCorr": 0.999,
+    "stereoWidthHi": 0.39,
+    "pauses": 8,
+    "evolutionHz": 186.0,
+    "pass": true,
+    "issues": []
+  },
+  "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+}

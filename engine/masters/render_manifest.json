@@ -1,0 +1,408 @@
+{
+  "tracks": [
+    {
+      "id": "v4_01_blackout_siren",
+      "title": "Blackout Siren",
+      "rig": "piano_liquid_dnb",
+      "note": "",
+      "bpm": 174.0,
+      "duration_sec": 148.97,
+      "wav": "/workspace/engine/masters/01_blackout_siren_piano_liquid_dnb.wav",
+      "mp3": "/workspace/engine/masters/01_blackout_siren_piano_liquid_dnb.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1237,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/A.Liv/Basses/808er Than 808.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 380,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Altenberg/Basses/Neuro.fxp",
+          "gm_program": null,
+          "cc_events": 2376,
+          "notes": 380,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Acoustic Grand Piano",
+          "gm_program": 0,
+          "cc_events": 0,
+          "notes": 207,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Damon Armani/Leads/Golden Chord.fxp",
+          "gm_program": null,
+          "cc_events": 2538,
+          "notes": 442,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "odin2",
+          "host": "pedalboard/Odin2.vst3",
+          "preset": "Odin2 default unison lead",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 159,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -1.9,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.35,
+        "pauses": 4,
+        "evolutionHz": 310.0,
+        "pass": true,
+        "issues": []
+      },
+      "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+    },
+    {
+      "id": "v4_02_warehouse_909",
+      "title": "Warehouse 909",
+      "rig": "acid_techno",
+      "note": "",
+      "bpm": 144.0,
+      "duration_sec": 166.67,
+      "wav": "/workspace/engine/masters/02_warehouse_909_acid_techno.wav",
+      "mp3": "/workspace/engine/masters/02_warehouse_909_acid_techno.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1464,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Cybersoda/Leads/Simple 808.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 500,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Everybody Needs A 303, Really.fxp",
+          "gm_program": null,
+          "cc_events": 2202,
+          "notes": 500,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Inigo Kennedy/Atmospheres/Alone.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 144,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Luna/Leads/JP8K Supersaw.fxp",
+          "gm_program": null,
+          "cc_events": 2350,
+          "notes": 387,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Cybersoda/Basses/Acid Bassline 1.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 111,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -8.8,
+        "truePeakDb": -2.5,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.42,
+        "pauses": 4,
+        "evolutionHz": 352.0,
+        "pass": true,
+        "issues": []
+      },
+      "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+    },
+    {
+      "id": "v4_03_prism_collapse",
+      "title": "Prism Collapse",
+      "rig": "hyper_trance_festival",
+      "note": "Blueprint genre was color-bass; Luke rated alien color-bass/riddim 1 star, so this stem map is hyper-trance festival with piano, supersaw, and trance bass. No growl, comb, or wobble presets.",
+      "bpm": 150.0,
+      "duration_sec": 147.2,
+      "wav": "/workspace/engine/masters/03_prism_collapse_hyper_trance.wav",
+      "mp3": "/workspace/engine/masters/03_prism_collapse_hyper_trance.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 686,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/A.Liv/Basses/Bonsai 808.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 292,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Rozzer/Basses/Trance Seq Bass.fxp",
+          "gm_program": null,
+          "cc_events": 1954,
+          "notes": 292,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Acoustic Grand Piano",
+          "gm_program": 0,
+          "cc_events": 0,
+          "notes": 198,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Luna/Leads/96 Osc Supersaw.fxp",
+          "gm_program": null,
+          "cc_events": 2162,
+          "notes": 396,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Argitoth/Leads/Trance Lead 1.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 118,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.5,
+        "truePeakDb": -4.7,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.39,
+        "pauses": 3,
+        "evolutionHz": 425.0,
+        "pass": true,
+        "issues": []
+      },
+      "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+    },
+    {
+      "id": "v4_04_kinetix",
+      "title": "Kinetix",
+      "rig": "fm_cyberfunk_slap",
+      "note": "Steered toward Luke's 5-star Volt Funk FM cyber-funk / slap-bass direction, with continuous CC motion so the bass does not sit static.",
+      "bpm": 128.0,
+      "duration_sec": 172.5,
+      "wav": "/workspace/engine/masters/04_kinetix_fm_cyberfunk_slap.wav",
+      "mp3": "/workspace/engine/masters/04_kinetix_fm_cyberfunk_slap.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1265,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Rozzer/Basses/Tight FM Bass.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 428,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_factory/Basses/FM Slap.fxp",
+          "gm_program": null,
+          "cc_events": 1970,
+          "notes": 428,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Damon Armani/Pads/House Of Chords.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 189,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Classic Organ Bass + Bonus Organ.fxp",
+          "gm_program": null,
+          "cc_events": 2162,
+          "notes": 390,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Fresh FM Bass.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 130,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.3,
+        "truePeakDb": -4.1,
+        "subCorr": 1.0,
+        "stereoWidthHi": 0.42,
+        "pauses": 4,
+        "evolutionHz": 861.0,
+        "pass": true,
+        "issues": []
+      },
+      "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+    },
+    {
+      "id": "v4_05_riftwalker",
+      "title": "Riftwalker",
+      "rig": "jungle_reese",
+      "note": "",
+      "bpm": 170.0,
+      "duration_sec": 163.76,
+      "wav": "/workspace/engine/masters/05_riftwalker_jungle_reese.wav",
+      "mp3": "/workspace/engine/masters/05_riftwalker_jungle_reese.mp3",
+      "pauses_applied": 4,
+      "stems": {
+        "drums": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "FluidR3 GM drum kit",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 1240,
+          "fallback_dsp": false
+        },
+        "sub_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Kinsey Dulcet/Basses/From Subs To Reeses & Back Again.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 411,
+          "fallback_dsp": false
+        },
+        "melodic_bass": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Vospi/Basses/Primitive Reese.fxp",
+          "gm_program": null,
+          "cc_events": 2732,
+          "notes": 411,
+          "fallback_dsp": false
+        },
+        "chords_pad": {
+          "engine": "fluidsynth",
+          "host": "fluidsynth",
+          "preset": "Electric Piano Rhodes",
+          "gm_program": 4,
+          "cc_events": 0,
+          "notes": 243,
+          "fallback_dsp": false
+        },
+        "lead_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/Bluelight/Pads/Shimmer Glimmer Goes Dirt.fxp",
+          "gm_program": null,
+          "cc_events": 2726,
+          "notes": 355,
+          "fallback_dsp": false
+        },
+        "counter_melody": {
+          "engine": "surge_xt",
+          "host": "surgepy/Surge XT",
+          "preset": "patches_3rdparty/A.Liv/Plucks/Taped Plucks.fxp",
+          "gm_program": null,
+          "cc_events": 0,
+          "notes": 159,
+          "fallback_dsp": false
+        }
+      },
+      "fallback_dsp": false,
+      "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+      "qa": {
+        "lufs": -10.4,
+        "truePeakDb": -4.9,
+        "subCorr": 0.999,
+        "stereoWidthHi": 0.39,
+        "pauses": 8,
+        "evolutionHz": 186.0,
+        "pass": true,
+        "issues": []
+      },
+      "post_master_note": "Showcase masters were loudness-trimmed after the real-engine render so MP3 integrated loudness stayed inside the QA window. No stem used internal oscillator DSP."
+    }
+  ],
+  "excluded": {
+    "prism_leviathan": "Unpublished alien color-bass / riddim lane. Luke rated Neon Leviathan 1 star.",
+    "rave_bp_03_color_bass_dubstep": "Previous v4 color-bass showcase master. Not re-rendered."
+  }
+}
