@@ -83,5 +83,9 @@
     "evolutionHz": 401.0,
     "pass": true,
     "issues": []
-  }
+  },
+  "site_id": "v3-01",
+  "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
+  "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+  "revision": 2
 }

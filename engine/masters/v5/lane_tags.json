@@ -1,0 +1,290 @@
+{
+  "source": "theory/v5/manifest.json",
+  "tracks": [
+    {
+      "id": "v5-01",
+      "title": "Chrome Slap",
+      "lane": "Cyber-Funk",
+      "inspiredBy": "v3-01",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 8.04,
+          "endSec": 8.57,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 33.21,
+          "endSec": 34.29,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 58.93,
+          "endSec": 60.0,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 67.23,
+          "endSec": 68.57,
+          "style": "fakeout_stop"
+        },
+        {
+          "startSec": 84.91,
+          "endSec": 85.71,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-02",
+      "title": "Static Groove",
+      "lane": "Cyber-Funk",
+      "inspiredBy": "v3-01",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 8.08,
+          "endSec": 9.23,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 16.73,
+          "endSec": 18.46,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 45.0,
+          "endSec": 46.15,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 63.46,
+          "endSec": 64.62,
+          "style": "fakeout_stop"
+        },
+        {
+          "startSec": 81.92,
+          "endSec": 83.08,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "listed": false
+    },
+    {
+      "id": "v5-03",
+      "title": "Circuit Breaker",
+      "lane": "Cyber-Funk",
+      "inspiredBy": "v3-01",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 15.25,
+          "endSec": 16.27,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 31.78,
+          "endSec": 32.54,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 55.42,
+          "endSec": 56.95,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 80.34,
+          "endSec": 81.36,
+          "style": "fakeout_stop"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-04",
+      "title": "Aurelia",
+      "lane": "Hyper-Trance",
+      "inspiredBy": "rave-3",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 24.0,
+          "endSec": 25.6,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 37.6,
+          "endSec": 38.4,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 75.6,
+          "endSec": 76.8,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 88.8,
+          "endSec": 89.6,
+          "style": "fakeout_stop"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-05",
+      "title": "Solar Flare",
+      "lane": "Hyper-Trance",
+      "inspiredBy": "rave-3",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 12.16,
+          "endSec": 12.97,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 24.93,
+          "endSec": 25.95,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 70.54,
+          "endSec": 71.35,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 89.59,
+          "endSec": 90.81,
+          "style": "vacuum_pre_drop"
+        }
+      ],
+      "listed": false
+    },
+    {
+      "id": "v5-06",
+      "title": "Midnight Ascent",
+      "lane": "Hyper-Trance",
+      "inspiredBy": "rave-3",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 24.47,
+          "endSec": 25.26,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 49.74,
+          "endSec": 50.53,
+          "style": "fakeout_stop"
+        },
+        {
+          "startSec": 87.04,
+          "endSec": 88.42,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 100.26,
+          "endSec": 101.05,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-07",
+      "title": "Ivory Current",
+      "lane": "Piano Liquid DnB",
+      "inspiredBy": "v3-02",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 21.28,
+          "endSec": 22.33,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 43.95,
+          "endSec": 44.65,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 88.26,
+          "endSec": 89.3,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 110.93,
+          "endSec": 111.63,
+          "style": "fakeout_stop"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-08",
+      "title": "Glass Harbor",
+      "lane": "Piano Liquid DnB",
+      "inspiredBy": "v3-02",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 21.88,
+          "endSec": 22.59,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 44.47,
+          "endSec": 45.18,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 89.29,
+          "endSec": 90.35,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 106.59,
+          "endSec": 107.29,
+          "style": "tape_stop"
+        }
+      ],
+      "listed": true
+    },
+    {
+      "id": "v5-09",
+      "title": "Lantern Breaks",
+      "lane": "Piano Liquid DnB",
+      "inspiredBy": "v3-02",
+      "isNew": true,
+      "pauses": [
+        {
+          "startSec": 21.03,
+          "endSec": 22.07,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 43.45,
+          "endSec": 44.14,
+          "style": "mid_drop_pocket"
+        },
+        {
+          "startSec": 65.52,
+          "endSec": 66.21,
+          "style": "fakeout_stop"
+        },
+        {
+          "startSec": 87.24,
+          "endSec": 88.28,
+          "style": "vacuum_pre_drop"
+        },
+        {
+          "startSec": 109.66,
+          "endSec": 110.34,
+          "style": "mid_drop_pocket"
+        }
+      ],
+      "listed": true
+    }
+  ]
+}
