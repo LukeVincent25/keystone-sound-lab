@@ -139,13 +139,27 @@ def test_featured_showcase_is_first_and_volt_funk_updated_marker_waits_for_audio
         assert track_id not in visible_ids
     volt = catalog_by_id["v3-01"]
     assert volt["id"] == "v3-01"
-    assert volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
-    assert volt["previousAsset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
-    assert volt["revision"] == 2
+    assert volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r3.mp3"
+    assert volt["previousAsset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
+    assert volt["originalAsset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+    assert volt["revision"] == 3
     index_volt = next(t for t in tracks if t["id"] == "v3-01")
-    assert index_volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
-    assert index_volt.get("previousAsset") == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
-    assert index_volt.get("revision") == 2
+    assert index_volt["asset"] == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r3.mp3"
+    assert index_volt.get("previousAsset") == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3"
+    assert index_volt.get("originalAsset") == "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3"
+    assert index_volt.get("revision") == 3
+    for track_id, asset, previous in (
+        ("v5-03", "./v5-showcase/v5-03_circuit_breaker_r2.mp3", "./v5-showcase/v5-03_circuit_breaker.mp3"),
+        ("v5-04", "./v5-showcase/v5-04_aurelia_r2.mp3", "./v5-showcase/v5-04_aurelia.mp3"),
+        ("v5-06", "./v5-showcase/v5-06_midnight_ascent_r2.mp3", "./v5-showcase/v5-06_midnight_ascent.mp3"),
+        ("v5-08", "./v5-showcase/v5-08_glass_harbor_r2.mp3", "./v5-showcase/v5-08_glass_harbor.mp3"),
+    ):
+        assert catalog_by_id[track_id]["asset"] == asset
+        assert catalog_by_id[track_id]["previousAsset"] == previous
+        assert catalog_by_id[track_id]["revision"] == 2
+        index_track = next(t for t in tracks if t["id"] == track_id)
+        assert index_track["asset"] == asset
+        assert index_track.get("previousAsset") == previous
 
 
 def test_manifest_can_replace_retire_and_restore_without_changing_ids(tmp_path):

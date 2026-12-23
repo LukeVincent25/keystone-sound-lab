@@ -1,0 +1,94 @@
+{
+  "id": "v5_03_circuit_breaker",
+  "title": "Circuit Breaker",
+  "rig": "circuit_breaker",
+  "note": "",
+  "bpm": 118.0,
+  "duration_sec": 113.9,
+  "wav": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-03_circuit_breaker_r2.wav",
+  "mp3": "/agent/repos/keystone-sound-lab/engine/masters/v5/v5-03_circuit_breaker_r2.mp3",
+  "pauses_applied": 4,
+  "stems": {
+    "drums": {
+      "engine": "kit",
+      "host": "kit/cyberfunk",
+      "preset": "electronic/cyberfunk, section voice swaps",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 500,
+      "fallback_dsp": false
+    },
+    "sub_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_factory/Basses/Plain.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 224,
+      "fallback_dsp": false
+    },
+    "melodic_bass": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/Kinsey Dulcet/Basses/Wavetable FM Slapper.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 744,
+      "notes": 224,
+      "fallback_dsp": false
+    },
+    "chords_pad": {
+      "engine": "surge_xt",
+      "host": "surgepy/Surge XT",
+      "preset": "patches_3rdparty/John Valentine/Basses/Guitarp Slap Bass.fxp",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 252,
+      "notes": 544,
+      "fallback_dsp": false
+    },
+    "lead_melody": {
+      "engine": "odin2",
+      "host": "pedalboard/Odin2.vst3",
+      "preset": "Leads/Karplus Lead.odin",
+      "gm_program": null,
+      "cart": null,
+      "cc_events": 728,
+      "notes": 232,
+      "fallback_dsp": false,
+      "patch": "Leads/Karplus Lead.odin",
+      "patch_loaded": true,
+      "patch_path": "/agent/repos/keystone-sound-lab/engine/samples/odin2/Leads/Karplus Lead.odin",
+      "cc_applied": 728,
+      "cc_param_updates": 6834
+    },
+    "counter_melody": {
+      "engine": "fluidsynth",
+      "host": "fluidsynth",
+      "preset": "Marimba pluck",
+      "gm_program": 12,
+      "cart": null,
+      "cc_events": 0,
+      "notes": 39,
+      "fallback_dsp": false
+    }
+  },
+  "fallback_dsp": false,
+  "vocal_rule": "100% instrumental; no synthetic, formant, talk-box, or robotic vocal-like sounds",
+  "credits": [],
+  "kit": "cyberfunk",
+  "qa": {
+    "lufs": -10.5,
+    "truePeakDb": -3.2,
+    "subCorr": 1.0,
+    "stereoWidthHi": 0.44,
+    "pauses": 7,
+    "evolutionHz": 620.0,
+    "centroidStepHz": 246.0,
+    "centroidStdHz": 620.0,
+    "pass": true,
+    "issues": []
+  }
+}

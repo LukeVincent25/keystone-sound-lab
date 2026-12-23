@@ -192,17 +192,33 @@ def test_new_section_metadata_and_pauses_are_wired():
     assert "previousAsset" in html
     assert "ks-rerate" in html
     volt = tracks["v3-01"]
-    assert volt["revision"] == 2
-    assert volt["asset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
-    assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
+    assert volt["revision"] == 3
+    assert volt["asset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r3.mp3")
+    assert volt["previousAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
+    assert volt["originalAsset"].endswith("01_volt_funk_protocol_fm_cyberfunk.mp3")
+    assert os.path.isfile(os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r3.mp3"))
     assert os.path.isfile(os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3"))
     original = os.path.join(ROOT, ORIGINAL_VOLT_FUNK_PATH)
     assert _sha256(original) == ORIGINAL_VOLT_FUNK_SHA256
     main_bytes = _main_original_volt_funk_bytes()
     if main_bytes is not None:
         assert hashlib.sha256(main_bytes).hexdigest() == _sha256(original)
-    revised = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
+    revised = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r3.mp3")
+    previous = os.path.join(ROOT, "keystone-v3", "01_volt_funk_protocol_fm_cyberfunk_r2.mp3")
     assert _sha256(revised) != _sha256(original)
+    assert _sha256(revised) != _sha256(previous)
+    for track_id, asset, previous_asset in (
+        ("v5-03", "v5-showcase/v5-03_circuit_breaker_r2.mp3", "v5-showcase/v5-03_circuit_breaker.mp3"),
+        ("v5-04", "v5-showcase/v5-04_aurelia_r2.mp3", "v5-showcase/v5-04_aurelia.mp3"),
+        ("v5-06", "v5-showcase/v5-06_midnight_ascent_r2.mp3", "v5-showcase/v5-06_midnight_ascent.mp3"),
+        ("v5-08", "v5-showcase/v5-08_glass_harbor_r2.mp3", "v5-showcase/v5-08_glass_harbor.mp3"),
+    ):
+        assert tracks[track_id]["asset"].endswith(os.path.basename(asset))
+        assert tracks[track_id]["previousAsset"].endswith(os.path.basename(previous_asset))
+        assert os.path.isfile(os.path.join(ROOT, asset))
+        assert os.path.isfile(os.path.join(ROOT, previous_asset))
+    assert os.path.isfile(os.path.join(ROOT, "v5-showcase", "v5-02_static_groove.mp3"))
+    assert os.path.isfile(os.path.join(ROOT, "v5-showcase", "v5-05_solar_flare.mp3"))
 
 
 def test_normalize_pauses_from_blueprint_beats():
@@ -222,14 +238,15 @@ def test_revision_requires_new_filename():
         [
             {
                 "id": "v3-01",
-                "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
-                "revision": 2,
-                "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
+                "asset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r3.mp3",
+                "revision": 3,
+                "previousAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk_r2.mp3",
+                "originalAsset": "./keystone-v3/01_volt_funk_protocol_fm_cyberfunk.mp3",
             }
         ],
         overlay={"archived": [], "tracks": {}},
     )
-    assert kept[0]["revision"] == 2
+    assert kept[0]["revision"] == 3
     assert kept[0]["id"] == "v3-01"
     try:
         apply_overlay(

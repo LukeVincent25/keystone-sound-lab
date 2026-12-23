@@ -110,6 +110,7 @@ OPTIONAL_TRACK_KEYS = (
     "pauses",
     "revision",
     "previousAsset",
+    "originalAsset",
     "archived",
 )
 LANE_SLUG = {
